@@ -64,8 +64,8 @@ export default function ServicesPage() {
           </article>
           <article id="real-estate-financing" className="scroll-mt-32 rounded-2xl border border-line bg-surface p-7">
             <h2 className="text-2xl font-semibold text-ink">Real estate investor financing</h2>
-            <p className="mt-3 leading-relaxed text-ink-soft">Planning a rental purchase, renovation, or refinance? Tell us the property type, state, and timeline to start a financing conversation.</p>
-            <p className="mt-3 text-sm text-muted">Use the contact form for a general inquiry. Please leave out financial documents and account numbers.</p>
+            <p className="mt-3 leading-relaxed text-ink-soft">We help real estate investors with loan brokerage and referrals to lending partners for property purchases, renovations, and refinances. Tell us the property type, state, and timeline to get started.</p>
+            <p className="mt-3 text-sm text-muted">Lending partners make credit decisions and set loan terms. Please leave financial documents and account numbers out of the inquiry form.</p>
             <div className="mt-6"><Button href="/contact">Ask about financing</Button></div>
           </article>
         </Container>
