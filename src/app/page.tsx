@@ -1,5 +1,5 @@
 import { Button, Container, CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
-import { PipelineVisual } from "@/components/PipelineVisual";
+import { ServicesHero } from "@/components/ServicesHero";
 import { ServiceAssistant } from "@/components/ServiceAssistant";
 
 const problems = [
@@ -32,21 +32,9 @@ const faqs = [
 
 export default function Home() {
   return <>
-    <section className="hero-section">
-      <Container className="hero-layout">
-        <div className="hero-copy">
-          <Eyebrow>Custom apps, automation, and investor financing</Eyebrow>
-          <h1>Build your next app.<br /><span className="text-brand">Run your business better.</span></h1>
-          <p className="hero-description">We build web apps for customers and teams, automate repetitive work, and take financing inquiries from real estate investors.</p>
-          <div className="hero-actions"><Button href="/contact">Request a Free Consultation</Button><a href="/services" className="text-link">Explore services <span aria-hidden="true">↗</span></a></div>
-          <div className="hero-reassurance"><span className="status-dot" /> Direct access to your engineer <span className="reassurance-divider">/</span> You own the solution</div>
-        </div>
-        <PipelineVisual />
-      </Container>
-      <Container><div className="hero-footer"><p>Based in Miramar, Florida.<br /><strong>Built for South Florida &amp; remote US teams.</strong></p><p className="hero-footer-note">YOUR TOOLS. CONNECTED.<br /><span>Documents · CRM · Accounting · ERP</span></p></div></Container>
-    </section>
+    <ServicesHero />
 
-    <section className="section-space bg-white" aria-label="Apps and financing">
+    <section className="section-space" aria-label="Apps and financing">
       <Container className="grid gap-5 md:grid-cols-2">
         <article className="rounded-2xl border border-line bg-surface p-7">
           <h2 className="text-2xl font-semibold text-ink">Custom app development</h2>
@@ -54,8 +42,8 @@ export default function Home() {
           <a href="/services#custom-apps" className="mt-5 inline-block text-link">Explore custom apps</a>
         </article>
         <article className="rounded-2xl border border-line bg-surface p-7">
-          <h2 className="text-2xl font-semibold text-ink">Real estate investor financing</h2>
-          <p className="mt-3 text-ink-soft">We broker loans and refer investors to lending partners for investment property purchases, renovations, and refinances.</p>
+          <h2 className="text-2xl font-semibold text-ink">Real estate loan brokerage</h2>
+          <p className="mt-3 text-ink-soft">We broker loans for investment property purchases, renovations, and refinances. We also offer referrals to lending partners.</p>
           <a href="/services#real-estate-financing" className="mt-5 inline-block text-link">Explore financing inquiries</a>
         </article>
       </Container>
