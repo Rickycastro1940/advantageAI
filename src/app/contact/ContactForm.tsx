@@ -8,7 +8,55 @@ type Status = "idle" | "sending" | "sent" | "error";
 const input =
   "mt-1.5 block w-full rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-ink placeholder:text-muted/70 focus:border-sky focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky/20";
 
-export function ContactForm() {
+function FinancingFields() {
+  return (
+    <fieldset className="space-y-5">
+      <legend className="mb-4 text-xl font-semibold text-ink">Your project</legend>
+      <label className="block text-sm font-medium text-ink">
+        What kind of project are you looking to finance?
+        <textarea name="project" required maxLength={2000} rows={3} className={input}
+          placeholder="For example, buying a rental property or renovating a duplex" />
+      </label>
+      <label className="block text-sm font-medium text-ink">
+        How much are you looking to borrow?
+        <input name="loanAmount" required maxLength={80} className={input} placeholder="Estimated loan amount in USD, e.g. $250,000" />
+      </label>
+      <label className="block text-sm font-medium text-ink">
+        How much total capital are you looking for? (optional)
+        <span className="mt-1 block font-normal text-muted">If your project needs funding beyond the loan, include it in this total.</span>
+        <input name="totalCapital" maxLength={80} className={input} placeholder="Estimated total in USD" />
+      </label>
+    </fieldset>
+  );
+}
+
+function WorkflowFields() {
+  return (
+    <>
+      <label className="block text-sm font-medium text-ink">
+        What would you like to automate? <span className="text-sky">*</span>
+        <textarea
+          name="message"
+          required
+          rows={5}
+          placeholder="What manual process is costing your team the most time?"
+          className={input}
+        />
+      </label>
+
+      <details className="rounded-lg border border-line px-4 py-3">
+        <summary className="cursor-pointer text-sm font-medium text-ink">Add company details <span className="font-normal text-muted">(optional)</span></summary>
+        <div className="mt-4 space-y-4">
+          <label className="block text-sm font-medium text-ink">Company<input name="company" autoComplete="organization" className={input} /></label>
+          <label className="block text-sm font-medium text-ink">Direct phone<input name="phone" type="tel" autoComplete="tel" className={input} /></label>
+          <label className="block text-sm font-medium text-ink">Current software<input name="stack" placeholder="e.g. QuickBooks, HubSpot, Google Workspace" className={input} /></label>
+        </div>
+      </details>
+    </>
+  );
+}
+
+export function ContactForm({ financing = false }: { financing?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
@@ -37,9 +85,9 @@ export function ContactForm() {
   if (status === "sent") {
     return (
       <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6" role="status">
-        <h3 className="text-lg font-semibold text-emerald-900">Your evaluation request is received</h3>
+        <h3 className="text-lg font-semibold text-emerald-900">{financing ? "Your financing inquiry was sent" : "Your evaluation request is received"}</h3>
         <p className="mt-1 text-sm text-emerald-800">
-          Your request is with our team. An engineer will review it and reply {site.responseTime.toLowerCase()}.
+          {financing ? "Our team will follow up using the email you provided." : `Your request is with our team. An engineer will review it and reply ${site.responseTime.toLowerCase()}.`}
         </p>
       </div>
     );
@@ -47,36 +95,29 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="mt-8 space-y-5" noValidate={false}>
-      <div className="grid gap-5 sm:grid-cols-2">
+      {financing && <>
+        <input type="hidden" name="inquiryType" value="financing" />
+        <FinancingFields />
+      </>}
+      <fieldset className="grid gap-5 sm:grid-cols-2">
+        {financing && <legend className="mb-4 text-xl font-semibold text-ink">Your contact details</legend>}
         <label className="block text-sm font-medium text-ink">
           Full name <span className="text-sky">*</span>
           <input name="name" required autoComplete="name" className={input} />
         </label>
         <label className="block text-sm font-medium text-ink">
-          Work email <span className="text-sky">*</span>
+          {financing ? "Email address" : "Work email"} <span className="text-sky">*</span>
           <input name="email" type="email" required autoComplete="email" className={input} />
         </label>
-      </div>
+        {financing && (
+          <label className="block text-sm font-medium text-ink sm:col-span-2">
+            Phone number (optional)
+            <input name="phone" type="tel" autoComplete="tel" maxLength={40} className={input} />
+          </label>
+        )}
+      </fieldset>
 
-      <label className="block text-sm font-medium text-ink">
-        What would you like to automate? <span className="text-sky">*</span>
-        <textarea
-          name="message"
-          required
-          rows={5}
-          placeholder="What manual process is costing your team the most time?"
-          className={input}
-        />
-      </label>
-
-      <details className="rounded-lg border border-line px-4 py-3">
-        <summary className="cursor-pointer text-sm font-medium text-ink">Add company details <span className="font-normal text-muted">(optional)</span></summary>
-        <div className="mt-4 space-y-4">
-          <label className="block text-sm font-medium text-ink">Company<input name="company" autoComplete="organization" className={input} /></label>
-          <label className="block text-sm font-medium text-ink">Direct phone<input name="phone" type="tel" autoComplete="tel" className={input} /></label>
-          <label className="block text-sm font-medium text-ink">Current software<input name="stack" placeholder="e.g. QuickBooks, HubSpot, Google Workspace" className={input} /></label>
-        </div>
-      </details>
+      {!financing && <WorkflowFields />}
 
       {/* Honeypot — hidden from people, catches bots */}
       <div className="hidden" aria-hidden="true">
@@ -101,7 +142,7 @@ export function ContactForm() {
         disabled={status === "sending"}
         className="w-full rounded-lg bg-brand px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-deep disabled:opacity-60"
       >
-        {status === "sending" ? "Sending…" : "Request a Systems Evaluation"}
+        {status === "sending" ? "Sending…" : financing ? "Send financing inquiry" : "Request a Systems Evaluation"}
       </button>
     </form>
   );

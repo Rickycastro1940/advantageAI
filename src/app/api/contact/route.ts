@@ -28,20 +28,36 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
   // Bots fill the hidden field — pretend success.
   if (clean(body.website, 200)) return NextResponse.json({ ok: true });
 
-  const lead = {
-    name: clean(body.name, MAX.name),
-    email: clean(body.email, MAX.email),
-    phone: clean(body.phone, MAX.phone),
-    company: clean(body.company, MAX.company),
+  const financing = body.inquiryType === "financing";
+  const name = clean(body.name, MAX.name);
+  const email = clean(body.email, MAX.email);
+  const phone = clean(body.phone, MAX.phone);
+  const company = clean(body.company, MAX.company);
+  const project = clean(body.project, 2000);
+  const loanAmount = clean(body.loanAmount, 80);
+  const totalCapital = clean(body.totalCapital, 80);
+  const message = clean(body.message, MAX.message);
+
+  const lead: Record<string, string> = financing ? {
+    name, email, phone,
+    "Project to finance": project,
+    "Requested loan (USD)": loanAmount,
+    "Total capital sought (USD)": totalCapital,
+  } : {
+    name, email, phone, company,
     stack: clean(body.stack, MAX.stack),
-    message: clean(body.message, MAX.message),
+    message,
   };
 
-  if (!lead.name || !lead.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
-    return NextResponse.json({ error: "Please add your name, a valid email and your workflow bottleneck." }, { status: 422 });
+  if (!name || (financing ? !project || !loanAmount : !message) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
+    return NextResponse.json({ error: financing ? "Please add your project, requested loan amount, name and a valid email." : "Please add your name, a valid email and your workflow bottleneck." }, { status: 422 });
   }
 
   const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || site.email;
@@ -49,7 +65,7 @@ export async function POST(req: Request) {
   // Accept the lowercase name too (the Vercel variable was created as resend_api_key).
   const RESEND_API_KEY = process.env.RESEND_API_KEY || process.env.resend_api_key;
   if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
-    console.warn("[contact] Email delivery not configured. Lead:", JSON.stringify(lead));
+    console.warn("[contact] Email delivery not configured.");
     return NextResponse.json({ error: "Our form is being set up." }, { status: 503 });
   }
 
@@ -67,7 +83,7 @@ export async function POST(req: Request) {
       from: CONTACT_FROM_EMAIL || `${site.name} <onboarding@resend.dev>`,
       to: CONTACT_TO_EMAIL.split(",").map((s) => s.trim()),
       reply_to: lead.email,
-      subject: `New operations review request — ${lead.name}${lead.company ? ` (${lead.company})` : ""}`,
+      subject: financing ? `Real estate financing inquiry — ${name}` : `New operations review request — ${name}${company ? ` (${company})` : ""}`,
       html: `<h2 style="font-family:sans-serif">New website inquiry</h2><table style="font-family:sans-serif;font-size:14px">${rows}</table>`,
     }),
     });
