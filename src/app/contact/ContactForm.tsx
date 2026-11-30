@@ -18,12 +18,7 @@ function FinancingFields() {
           placeholder="For example, buying a rental property or renovating a duplex" />
       </label>
       <label className="block text-sm font-medium text-ink">
-        How much are you looking to borrow?
-        <input name="loanAmount" required maxLength={80} className={input} placeholder="Estimated loan amount in USD, e.g. $250,000" />
-      </label>
-      <label className="block text-sm font-medium text-ink">
         How much total capital are you looking for? (optional)
-        <span className="mt-1 block font-normal text-muted">If your project needs funding beyond the loan, include it in this total.</span>
         <input name="totalCapital" maxLength={80} className={input} placeholder="Estimated total in USD" />
       </label>
     </fieldset>

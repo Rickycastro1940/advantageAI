@@ -56,8 +56,8 @@ export async function POST(req: Request) {
     message,
   };
 
-  if (!name || (financing ? !project || !loanAmount : !message) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
-    return NextResponse.json({ error: financing ? "Please add your project, requested loan amount, name and a valid email." : "Please add your name, a valid email and your workflow bottleneck." }, { status: 422 });
+  if (!name || (financing ? !project : !message) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
+    return NextResponse.json({ error: financing ? "Please add your project, name and a valid email." : "Please add your name, a valid email and your workflow bottleneck." }, { status: 422 });
   }
 
   const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || site.email;
