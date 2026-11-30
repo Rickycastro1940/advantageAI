@@ -35,15 +35,30 @@ export default function Home() {
     <section className="hero-section">
       <Container className="hero-layout">
         <div className="hero-copy">
-          <Eyebrow>AI engineering for real operations</Eyebrow>
-          <h1>Less busywork.<br />More <span className="text-brand">forward.</span></h1>
-          <p className="hero-description">Production-ready AI, built into the tools you already use. Turn document intake, manual handoffs and disconnected data into workflows your team can rely on.</p>
-          <div className="hero-actions"><Button href="/contact">Request a Systems Evaluation</Button><a href="#capabilities" className="text-link">Explore what we build <span aria-hidden="true">↗</span></a></div>
+          <Eyebrow>Custom apps, automation, and investor financing</Eyebrow>
+          <h1>Build your next app.<br /><span className="text-brand">Run your business better.</span></h1>
+          <p className="hero-description">We build web apps for customers and teams, automate repetitive work, and take financing inquiries from real estate investors.</p>
+          <div className="hero-actions"><Button href="/contact">Request a Free Consultation</Button><a href="/services" className="text-link">Explore services <span aria-hidden="true">↗</span></a></div>
           <div className="hero-reassurance"><span className="status-dot" /> Direct access to your engineer <span className="reassurance-divider">/</span> You own the solution</div>
         </div>
         <PipelineVisual />
       </Container>
       <Container><div className="hero-footer"><p>Based in Miramar, Florida.<br /><strong>Built for South Florida &amp; remote US teams.</strong></p><p className="hero-footer-note">YOUR TOOLS. CONNECTED.<br /><span>Documents · CRM · Accounting · ERP</span></p></div></Container>
+    </section>
+
+    <section className="section-space bg-white" aria-label="Apps and financing">
+      <Container className="grid gap-5 md:grid-cols-2">
+        <article className="rounded-2xl border border-line bg-surface p-7">
+          <h2 className="text-2xl font-semibold text-ink">Custom app development</h2>
+          <p className="mt-3 text-ink-soft">Give customers a place to book, request quotes, or manage their accounts. Build a tool your team can use every day.</p>
+          <a href="/services#custom-apps" className="mt-5 inline-block text-link">Explore custom apps</a>
+        </article>
+        <article className="rounded-2xl border border-line bg-surface p-7">
+          <h2 className="text-2xl font-semibold text-ink">Real estate investor financing</h2>
+          <p className="mt-3 text-ink-soft">We broker loans and refer investors to lending partners for investment property purchases, renovations, and refinances.</p>
+          <a href="/services#real-estate-financing" className="mt-5 inline-block text-link">Explore financing inquiries</a>
+        </article>
+      </Container>
     </section>
 
     <section className="section-space bg-white" id="problems">

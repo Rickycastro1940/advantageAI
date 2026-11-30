@@ -4,7 +4,7 @@ import { Button, Container, CtaBand, Eyebrow, SectionHeading } from "@/component
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Automated document parsing, pipeline orchestration and custom forecasting models that connect to your existing accounting, CRM and ERP software.",
+    "Explore custom app development, real estate investor financing inquiries, and automation for your existing business systems.",
   alternates: { canonical: "/services" },
 };
 
@@ -42,16 +42,32 @@ export default function ServicesPage() {
       <section id="integrations" className="relative overflow-hidden">
         <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
         <Container className="relative py-16 sm:py-24">
-          <Eyebrow>Operational Automation</Eyebrow>
+          <Eyebrow>Advantage AI Solutions</Eyebrow>
           <h1 className="mt-5 max-w-3xl text-4xl font-light leading-[1.1] text-ink sm:text-5xl">
-            Production-ready <span className="font-bold">systems integration</span> for modern operations
+            Custom apps, automation, and real estate financing inquiries
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            We deploy measurable automated workflows that connect to your existing accounting, CRM and ERP software.
+            Build a web app for your customers or team, connect the systems you already use, or start a conversation about financing an investment property.
           </p>
           <div className="mt-8">
             <Button href="/contact">Request a Systems Evaluation</Button>
           </div>
+        </Container>
+      </section>
+
+      <section className="section-space">
+        <Container className="grid gap-5 md:grid-cols-2">
+          <article id="custom-apps" className="scroll-mt-32 rounded-2xl border border-line bg-surface p-7">
+            <h2 className="text-2xl font-semibold text-ink">Custom app development</h2>
+            <p className="mt-3 leading-relaxed text-ink-soft">Build a customer portal, quote tool, booking app, dashboard, or internal tool. We can start with a focused prototype and agree on what the first release should do.</p>
+            <div className="mt-6"><Button href="/contact">Discuss your app</Button></div>
+          </article>
+          <article id="real-estate-financing" className="scroll-mt-32 rounded-2xl border border-line bg-surface p-7">
+            <h2 className="text-2xl font-semibold text-ink">Real estate investor financing</h2>
+            <p className="mt-3 leading-relaxed text-ink-soft">We help real estate investors with loan brokerage and referrals to lending partners for property purchases, renovations, and refinances. Tell us the property type, state, and timeline to get started.</p>
+            <p className="mt-3 text-sm text-muted">Lending partners make credit decisions and set loan terms. Please leave financial documents and account numbers out of the inquiry form.</p>
+            <div className="mt-6"><Button href="/contact">Ask about financing</Button></div>
+          </article>
         </Container>
       </section>
 
