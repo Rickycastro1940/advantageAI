@@ -55,7 +55,7 @@ export default function Home() {
         </article>
         <article className="rounded-2xl border border-line bg-surface p-7">
           <h2 className="text-2xl font-semibold text-ink">Real estate investor financing</h2>
-          <p className="mt-3 text-ink-soft">Start a financing conversation about an investment property purchase, renovation, or refinance.</p>
+          <p className="mt-3 text-ink-soft">We broker loans and refer investors to lending partners for investment property purchases, renovations, and refinances.</p>
           <a href="/services#real-estate-financing" className="mt-5 inline-block text-link">Explore financing inquiries</a>
         </article>
       </Container>
