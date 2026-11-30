@@ -53,20 +53,25 @@ export function ContactForm() {
           <input name="name" required autoComplete="name" className={input} />
         </label>
         <label className="block text-sm font-medium text-ink">
-          Work email <span className="text-sky">*</span>
+          Email address <span className="text-sky">*</span>
           <input name="email" type="email" required autoComplete="email" className={input} />
         </label>
       </div>
 
       <label className="block text-sm font-medium text-ink">
-        What would you like to automate? <span className="text-sky">*</span>
+        What would you like help with? <span className="text-sky">*</span>
         <textarea
           name="message"
           required
           rows={5}
-          placeholder="What manual process is costing your team the most time?"
+          maxLength={5000}
+          aria-describedby="quote-message-hint"
+          placeholder="Example: We copy invoice details into QuickBooks by hand."
           className={input}
         />
+        <span id="quote-message-hint" className="mt-2 block text-sm font-normal text-muted">
+          Tell us what takes time today and what you’d like to improve. A few sentences are enough.
+        </span>
       </label>
 
       <details className="rounded-lg border border-line px-4 py-3">
@@ -101,7 +106,7 @@ export function ContactForm() {
         disabled={status === "sending"}
         className="w-full rounded-lg bg-brand px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-deep disabled:opacity-60"
       >
-        {status === "sending" ? "Sending…" : "Request a Systems Evaluation"}
+        {status === "sending" ? "Sending…" : "Request a Free Consultation"}
       </button>
     </form>
   );
