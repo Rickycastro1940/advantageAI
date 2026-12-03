@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Production AI for Operational Workflows`,
+    default: `${site.name} | AI Engineering & Media Production`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -16,8 +16,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     url: site.url,
-    title: `${site.name} | Production AI for Operational Workflows`,
+    title: `${site.name} | AI Engineering & Media Production`,
     description: site.description,
+    images: [{ url: "/images/miramar-listing.png", alt: "Illustrative South Florida home from the Advantage AI Solutions listing workflow" }],
   },
   twitter: { card: "summary_large_image" },
 };
@@ -55,7 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             Based in <strong>{site.location.city}, {site.location.region}</strong>
             {" · "}An engineer replies within one business day
             {" · "}
-            <Link href="/contact">Request a systems evaluation</Link>
+            <Link href="/contact">Request an AI Consultation</Link>
           </div>
           <Header />
         </div>

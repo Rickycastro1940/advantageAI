@@ -1,87 +1,122 @@
-import { Button, Container, CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
-import { ServicesHero } from "@/components/ServicesHero";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { Container } from "@/components/ui";
 import { ServiceAssistant } from "@/components/ServiceAssistant";
+import { ClientProfiles } from "@/components/ClientProfiles";
 
-const problems = [
-  ["01", "Invoice intake", "/services#document-parsing"],
-  ["02", "Purchase orders", "/services#document-parsing"],
-  ["03", "Contract fields", "/services#document-parsing"],
-  ["04", "CRM sync", "/services#pipeline-orchestration"],
-  ["05", "Accounting handoff", "/services#pipeline-orchestration"],
-  ["06", "Exception review", "/contact"],
-  ["07", "Audit trail", "/services#pipeline-orchestration"],
-  ["08", "Operational forecasts", "/services#forecasting"],
-] as const;
-const capabilities = [
-  { number: "01", tag: "Document intelligence", title: "From document to usable data.", body: "Extract the fields that matter from invoices, purchase orders and contracts. Validate them before they reach your systems.", path: "Documents → Validation → Your database", href: "/services#document-parsing" },
-  { number: "02", tag: "Workflow automation", title: "Let the handoffs handle themselves.", body: "Connect repetitive tasks with event-driven pipelines, clear exception handling and a record of what happened.", path: "Trigger → Process → Human review", href: "/services#pipeline-orchestration" },
-  { number: "03", tag: "Systems integration", title: "Make your existing tools work together.", body: "Move information between your CRM, accounting software and databases, without replacing the systems your team knows.", path: "CRM ↔ Operations ↔ Reporting", href: "/services#integrations" },
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const consultation = "Request an AI Consultation";
+const services = [
+  { title: "Automated Document Parsing", description: "Pull the details you need from invoices, contracts, and forms. Send exceptions to a person for review.", href: "/services#document-parsing" },
+  { title: "Pipeline Orchestration", description: "Pass new inquiries, orders, and tasks to the right person, with a record of each handoff.", href: "/services#pipeline-orchestration" },
+  { title: "Systems Integration", description: "Connect the tools you use for sales, scheduling, and accounting so your team enters information once.", href: "/services#integrations" },
+  { title: "Custom Forecasting Models", description: "Use your sales and operating history to plan for busy weeks, inventory, and staffing.", href: "/services#forecasting" },
+  { title: "Custom App Development", description: "Build a customer portal, booking tool, or dashboard around the work your team does every day.", href: "/services#custom-apps" },
 ];
-const steps = [
-  { title: "Find the right workflow", body: "Review the manual work, software dependencies and business value. Start with one clearly defined problem." },
-  { title: "Design the handoffs", body: "Map your data, validation rules and human checkpoints before building the integration." },
-  { title: "Test before going live", body: "Compare a staged pipeline with verified records. Review exceptions and agree on success criteria." },
-  { title: "Launch with ownership", body: "Receive source code, documentation, monitoring and a walkthrough your team can use." },
-];
-const faqs = [
-  ["Do we need to replace our current software?", "The focus is connecting to the software you already use. We assess APIs, data access and integration constraints during the evaluation, before agreeing on a scope."],
-  ["Where should we start?", "Choose one repetitive workflow with clear inputs and outputs: invoice intake, record synchronization or a recurring reporting handoff. The evaluation helps determine feasibility and what to measure."],
-  ["What happens after I request an evaluation?", "An engineer reviews your request and replies within one business day. We clarify the workflow and arrange next steps together. The form requests a conversation; it does not reserve a calendar slot."],
-  ["Who owns the finished system?", "You retain the code, data and documentation. Engagements use defined milestones, with scope and pricing agreed before implementation."],
-];
+
+const action = "inline-flex min-h-12 items-center justify-center rounded-sm bg-[#a3e5ad] px-5 py-3 text-center text-sm font-bold text-[#14231a] hover:bg-[#c1f2c9]";
+const rule = "border-[#35443a]";
+
+function ListingReplay() {
+  return (
+    <figure className="mt-12 lg:mt-16" aria-labelledby="listing-example">
+      <figcaption id="listing-example" className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#45594a] pb-3">
+        <h2 className="font-display text-lg font-semibold">From listing video to showing request</h2>
+        <span className="text-sm text-[#b5c0b6]">Illustrative example</span>
+      </figcaption>
+      <ol aria-label="Listing workflow" className="mt-3 grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
+        <li className="flex min-w-0 flex-col overflow-hidden rounded-sm bg-[#22372b]">
+          <div className="relative min-h-44 flex-1 overflow-hidden bg-[#e0ded1]">
+            <Image src="/images/miramar-listing.png" alt="Illustrative South Florida home with a shaded front porch and palms" fill sizes="(min-width: 1280px) 470px, (min-width: 768px) 40vw, 100vw" className="object-cover object-center" preload />
+          </div>
+          <h3 className="flex gap-2 px-4 py-3 text-sm font-semibold"><span className="text-[#a3e5ad]">01</span> Listing video</h3>
+        </li>
+        <li className="flex min-w-0 flex-col rounded-sm border border-[#405448] bg-[#202a23]">
+          <div className="flex flex-1 flex-col justify-center gap-2 px-5 py-6 sm:px-6">
+            <p className="text-sm text-[#b5c0b6]">Message from a buyer</p>
+            <blockquote className="font-display text-xl font-medium leading-snug">“Can I see it Saturday?”</blockquote>
+          </div>
+          <h3 className="flex gap-2 border-t border-[#405448] px-4 py-3 text-sm font-semibold"><span className="text-[#a3e5ad]">02</span> Buyer inquiry</h3>
+        </li>
+        <li className="flex min-w-0 flex-col rounded-sm bg-[#dcebdc] text-[#14231a]">
+          <div className="flex flex-1 flex-col justify-center px-5 py-6 sm:px-6">
+            <p className="font-display text-xl font-semibold leading-snug">Showing request saved</p>
+            <dl className="mt-3 space-y-1 text-sm text-[#345341]">
+              <div className="flex flex-wrap gap-x-2"><dt className="font-bold">Requested</dt><dd>Saturday</dd></div>
+              <div className="flex flex-wrap gap-x-2"><dt className="font-bold">Next step</dt><dd>Agent confirms time</dd></div>
+            </dl>
+          </div>
+          <h3 className="flex gap-2 border-t border-[#a9bead] px-4 py-3 text-sm font-semibold"><span>03</span> Agent follow-up</h3>
+        </li>
+      </ol>
+    </figure>
+  );
+}
 
 export default function Home() {
-  return <>
-    <ServicesHero />
+  return (
+    <div className="bg-[#141816] text-[#f1f2ea] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#a3e5ad]">
+      <section aria-labelledby="home-title">
+        <Container className="py-12 sm:py-16 lg:py-20">
+          <div className="grid items-end gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+            <h1 id="home-title" className="max-w-[13ch] font-display text-[clamp(2.55rem,6.4vw,5.55rem)] font-semibold leading-[1.02] tracking-[-.066em]">
+              Give your next listing a follow-up plan.
+            </h1>
+            <div>
+              <p className="max-w-[43ch] text-base leading-relaxed text-[#d2dcd3] sm:text-lg">We help Miramar realtors turn listing footage into short videos and capture showing requests in one place, so the agent can follow up.</p>
+              <Link className={`${action} mt-5`} href="/contact">{consultation}</Link>
+            </div>
+          </div>
+          <ListingReplay />
+        </Container>
+      </section>
 
-    <section className="section-space" aria-label="Apps and financing">
-      <Container className="grid gap-5 md:grid-cols-2">
-        <article className="rounded-2xl border border-line bg-surface p-7">
-          <h2 className="text-2xl font-semibold text-ink">Custom app development</h2>
-          <p className="mt-3 text-ink-soft">Give customers a place to book, request quotes, or manage their accounts. Build a tool your team can use every day.</p>
-          <a href="/services#custom-apps" className="mt-5 inline-block text-link">Explore custom apps</a>
-        </article>
-        <article className="rounded-2xl border border-line bg-surface p-7">
-          <h2 className="text-2xl font-semibold text-ink">Real estate loan brokerage</h2>
-          <p className="mt-3 text-ink-soft">We broker loans for investment property purchases, renovations, and refinances. We also offer referrals to lending partners.</p>
-          <a href="/services#real-estate-financing" className="mt-5 inline-block text-link">Explore financing inquiries</a>
-        </article>
+      <section aria-label="About Advantage AI Solutions" className={`border-y ${rule} bg-[#22372b]`}>
+        <Container className="grid gap-4 py-8 md:grid-cols-[1.4fr_1fr] md:items-baseline md:gap-14">
+          <h2 className="max-w-[29ch] font-display text-xl font-semibold leading-snug sm:text-2xl">20+ years in advertising, radio, and media production. AI engineering for the work that follows.</h2>
+          <p className="max-w-[42ch] text-[#d2dcd3]">Based in Miramar, we help South Florida businesses make the video or radio spot, then build the forms and follow-up their team needs to handle the response.</p>
+        </Container>
+      </section>
+
+      <section id="capabilities" aria-labelledby="consulting-title" className="scroll-mt-32">
+        <Container className="grid gap-8 py-14 sm:py-20 md:grid-cols-[.65fr_1.35fr] md:gap-14">
+          <div>
+            <h2 id="consulting-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">AI Consulting</h2>
+            <p className="mt-4 max-w-[35ch] leading-relaxed text-[#b5c0b6]">Start with a job your team does by hand. We’ll map what software can handle and where a person should make the call.</p>
+          </div>
+          <ul className={`border-t ${rule}`}>
+            {services.map(({ title, description, href }) => (
+              <li key={title} className={`border-b ${rule}`}>
+                <Link href={href} className="block py-5 hover:text-[#a3e5ad]">
+                  <h3 className="font-display text-lg font-semibold underline decoration-[#607265] underline-offset-4">{title}</h3>
+                  <p className="mt-1 max-w-[60ch] leading-relaxed text-[#b5c0b6]">{description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <ClientProfiles />
+      <div className="[&_.assistant-showcase]:bg-none [&_.assistant-showcase]:bg-[#141816] [&_.assistant-showcase]:before:hidden [&_.assistant-card]:before:hidden [&_.assistant-card-heading]:bg-none [&_.assistant-card-heading]:bg-[#22372b]">
+        <ServiceAssistant />
+      </div>
+
+      <section aria-labelledby="consultation-title" className={`border-y ${rule} bg-[#22372b]`}>
+        <Container className="flex flex-wrap items-center justify-between gap-5 py-10">
+          <div>
+            <h2 id="consultation-title" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">What happens after someone reaches out?</h2>
+            <p className="mt-2 text-[#d2dcd3]">Tell us where inquiries come in and where follow-up gets stuck.</p>
+          </div>
+          <Link className={action} href="/contact">{consultation}</Link>
+        </Container>
+      </section>
+      <Container className="flex flex-wrap gap-x-5 gap-y-1 py-5 text-sm text-[#b5c0b6]">
+        <span>Also from Advantage</span>
+        <Link href="/services#real-estate-financing" className="text-[#a3e5ad] underline underline-offset-4">Real estate loan brokerage</Link>
       </Container>
-    </section>
-
-    <section className="section-space bg-white" id="problems">
-      <Container>
-        <div className="section-intro">
-          <SectionHeading eyebrow="Where to start" title={<>What should your team<br />stop doing manually?</>} />
-          <p>Pick one repetitive handoff. We connect it to the software you already run, with validation and a person on the exceptions.</p>
-        </div>
-        <div className="problem-grid">
-          {problems.map(([n, label, href]) => (
-            <a key={n} href={href}><small>{n}</small><strong>{label}</strong></a>
-          ))}
-        </div>
-      </Container>
-    </section>
-
-    <section id="capabilities" className="section-space bg-white">
-      <Container>
-        <div className="section-intro"><SectionHeading eyebrow="What we build" title={<>Practical systems.<br />A clearer way to work.</>} /><p>Start where the friction is. We connect AI to a specific business process, with the validation, visibility and human oversight it needs.</p></div>
-        <div className="capability-grid">{capabilities.map(c=><article className="capability-card" key={c.number}><div className="capability-top"><span>{c.number}</span><span>{c.tag}</span></div><h3>{c.title}</h3><p>{c.body}</p><div className="capability-path">{c.path}</div><a href={c.href} className="text-link">Explore service <span aria-hidden="true">↗</span></a></article>)}</div>
-      </Container>
-    </section>
-
-    <ServiceAssistant />
-
-    <section className="ownership-section section-space">
-      <Container className="ownership-grid">
-        <div><Eyebrow>Built to be operated</Eyebrow><h2>Automation should make work simpler.<br /><span>Including the work of managing it.</span></h2><p>Useful AI is more than a model. It is a system that fits your operations and stays understandable after launch.</p><Button href="/services" variant="light">See our approach</Button></div>
-        <div className="ownership-list">{[["01", "Human checkpoints", "Review exceptions and keep consequential decisions in the right hands."],["02","Defined milestones", "Agree on deliverables and fixed-price scope before the build begins."],["03","Your code. Your control.","Keep the source, documentation and runbooks your team needs to operate the system."]].map(([n,t,b])=><div key={n}><span>{n}</span><div><h3>{t}</h3><p>{b}</p></div></div>)}</div>
-      </Container>
-    </section>
-
-    <section className="section-space process-section" id="approach"><Container><div className="section-intro"><SectionHeading eyebrow="From first conversation to production" title="One workflow. A clear path." /><p>A focused first integration gives you something concrete to evaluate, before expanding to the rest of your operations.</p></div><ol className="process-grid">{steps.map((s,i)=><li key={s.title}><span className="step-number">0{i+1}</span><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol></Container></section>
-
-    <section className="section-space bg-white"><Container className="faq-layout"><SectionHeading eyebrow="A few things to know" title="Clear answers before we build." /><div className="faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></Container></section>
-    <CtaBand title="What could your team stop doing manually?" body="Tell us about one workflow. We’ll help you understand where AI fits, what it would take to build, and what to measure." cta="Request a Systems Evaluation" />
-  </>;
+    </div>
+  );
 }
