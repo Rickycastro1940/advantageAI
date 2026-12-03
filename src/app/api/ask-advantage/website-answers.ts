@@ -14,7 +14,7 @@ const topics = [
   {
     matches: (message: string) =>
       /\b(?:client (?:work|profiles?|campaigns?)|campaign examples?|mobil\s*1|lube express|andre barrett|barrett group)\b/i.test(message),
-    answer: "The Client Work section shows two examples: a still ad and a short motion spot for Mobil 1 Lube Express in Lauderhill, and two homebuyer campaign flyers for Andre Barrett of The Barrett Group. Open either profile to see the work.",
+    answer: "The Client Work section shows two examples: a still ad and a short motion spot for Mobil 1 Lube Express in Lauderhill, and two homebuyer campaign flyers for Andre Barrett of The Barrett Group. The homepage shows the client images, with the motion spot and full real estate flyers available in each profile.",
     sources: [{ title: "Client work", path: "/#client-work" }],
   },
   {
