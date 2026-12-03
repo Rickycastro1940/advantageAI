@@ -37,7 +37,7 @@ export function Header() {
             href="/contact"
             className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-deep"
           >
-            Request an Evaluation
+            {pathname === "/" ? "Request an AI Consultation" : "Request an Evaluation"}
           </Link>
         </nav>
 
@@ -82,7 +82,7 @@ export function Header() {
             onClick={close}
             className="block rounded-lg bg-ink px-4 py-3 text-center text-sm font-medium text-white"
           >
-            Request an Evaluation
+            {pathname === "/" ? "Request an AI Consultation" : "Request an Evaluation"}
           </Link>
         </nav>
       )}

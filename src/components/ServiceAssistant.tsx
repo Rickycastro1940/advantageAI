@@ -65,7 +65,7 @@ export function ServiceAssistant() {
       if (!response.ok) throw new Error("Service request failed");
       setAnswer(readAnswer(await response.json()));
     } catch {
-      setError("We couldn’t reach the service assistant. Please try again, or request a Systems Evaluation below.");
+      setError("We couldn’t reach the service assistant. Please try again, or request an AI consultation below.");
     } finally {
       window.clearTimeout(timeout);
       active.current = null;
@@ -83,14 +83,12 @@ export function ServiceAssistant() {
       <div className="assistant-intro">
         <Eyebrow>Ask Advantage</Eyebrow>
         <h2 id="assistant-heading" className="mt-4 text-3xl font-semibold text-ink sm:text-4xl">See where automation<br className="hidden sm:block" /> fits your work.</h2>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-soft">Ask about document intake, connected systems or your first project. Get a clear starting point, with links to the service information behind the answer.</p>
-        <div className="assistant-benefits" aria-label="How the assistant helps"><span>Explore your workflow</span><span>Read the sources</span><span>Talk to an engineer</span></div>
+        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-soft">Could the invoice example work with your documents or accounting tools? Ask how it might fit your workflow and get links to the relevant services.</p>
       </div>
       <div className="assistant-card min-w-0 overflow-hidden rounded-2xl border border-line bg-white">
         <div className="assistant-card-heading flex items-center gap-3 border-b border-line px-5 py-5 sm:px-7">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/5" aria-hidden="true"><LogoMark className="h-8 w-8" /></span>
           <div><h3 className="text-sm font-semibold text-ink">Advantage service assistant</h3><p className="mt-1 text-xs text-muted">Public information. Sources included.</p></div>
-          <span className="assistant-source-badge">Source-linked answers</span>
         </div>
         <div className="px-5 pt-5 sm:px-7">
           <p className="text-xs font-medium text-muted">Start with a question</p>
@@ -112,7 +110,7 @@ export function ServiceAssistant() {
       </div>
       <div className="assistant-followthrough">
         <p className="mx-auto max-w-xl text-xs leading-relaxed text-muted">Answers are retrieved from Advantage’s reviewed public information. This assistant does not use a generative AI model.</p>
-        <div className="mt-7"><Button href="/contact" variant="secondary">Request a Systems Evaluation</Button></div>
+        <div className="mt-7"><Button href="/contact" variant="secondary">Request an AI Consultation</Button></div>
         <p className="mt-3 text-xs text-muted">A real engineer. A focused conversation about your workflow.</p>
       </div>
     </Container>

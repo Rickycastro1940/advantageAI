@@ -1,87 +1,121 @@
-import { Button, Container, CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
-import { ServicesHero } from "@/components/ServicesHero";
+import Link from "next/link";
+import { Container } from "@/components/ui";
 import { ServiceAssistant } from "@/components/ServiceAssistant";
+import styles from "./invoice-home.module.css";
 
-const problems = [
-  ["01", "Invoice intake", "/services#document-parsing"],
-  ["02", "Purchase orders", "/services#document-parsing"],
-  ["03", "Contract fields", "/services#document-parsing"],
-  ["04", "CRM sync", "/services#pipeline-orchestration"],
-  ["05", "Accounting handoff", "/services#pipeline-orchestration"],
-  ["06", "Exception review", "/contact"],
-  ["07", "Audit trail", "/services#pipeline-orchestration"],
-  ["08", "Operational forecasts", "/services#forecasting"],
-] as const;
-const capabilities = [
-  { number: "01", tag: "Document intelligence", title: "From document to usable data.", body: "Extract the fields that matter from invoices, purchase orders and contracts. Validate them before they reach your systems.", path: "Documents → Validation → Your database", href: "/services#document-parsing" },
-  { number: "02", tag: "Workflow automation", title: "Let the handoffs handle themselves.", body: "Connect repetitive tasks with event-driven pipelines, clear exception handling and a record of what happened.", path: "Trigger → Process → Human review", href: "/services#pipeline-orchestration" },
-  { number: "03", tag: "Systems integration", title: "Make your existing tools work together.", body: "Move information between your CRM, accounting software and databases, without replacing the systems your team knows.", path: "CRM ↔ Operations ↔ Reporting", href: "/services#integrations" },
+const consultation = "Request an AI Consultation";
+
+const services = [
+  { title: "Automated Document Parsing", description: "Extract and validate fields from invoices, purchase orders, contracts, and forms.", href: "/services#document-parsing" },
+  { title: "Pipeline Orchestration", description: "Automate handoffs with review queues, retries, and a record of what happened.", href: "/services#pipeline-orchestration" },
+  { title: "Systems Integration", description: "Connect your accounting, CRM, and operations tools so records move between them.", href: "/services#integrations" },
+  { title: "Custom Forecasting Models", description: "Use your own operating data to anticipate demand, inventory, and resource needs.", href: "/services#forecasting" },
+  { title: "Custom App Development", description: "Build a focused internal tool, dashboard, or customer portal around the way your team works.", href: "/services#custom-apps" },
 ];
-const steps = [
-  { title: "Find the right workflow", body: "Review the manual work, software dependencies and business value. Start with one clearly defined problem." },
-  { title: "Design the handoffs", body: "Map your data, validation rules and human checkpoints before building the integration." },
-  { title: "Test before going live", body: "Compare a staged pipeline with verified records. Review exceptions and agree on success criteria." },
-  { title: "Launch with ownership", body: "Receive source code, documentation, monitoring and a walkthrough your team can use." },
-];
-const faqs = [
-  ["Do we need to replace our current software?", "The focus is connecting to the software you already use. We assess APIs, data access and integration constraints during the evaluation, before agreeing on a scope."],
-  ["Where should we start?", "Choose one repetitive workflow with clear inputs and outputs: invoice intake, record synchronization or a recurring reporting handoff. The evaluation helps determine feasibility and what to measure."],
-  ["What happens after I request an evaluation?", "An engineer reviews your request and replies within one business day. We clarify the workflow and arrange next steps together. The form requests a conversation; it does not reserve a calendar slot."],
-  ["Who owns the finished system?", "You retain the code, data and documentation. Engagements use defined milestones, with scope and pricing agreed before implementation."],
-];
+
+function InvoiceWorkflow() {
+  return (
+    <figure id="invoice-workflow" className={styles.workflow}>
+      <figcaption className={styles.workflowHead}>
+        <h2>Follow the invoice</h2>
+        <span>Example · Synthetic data</span>
+      </figcaption>
+      <ol className={styles.stages} aria-label="Invoice workflow">
+        <li className={styles.capture}>
+          <h3><span>01</span> Invoice received</h3>
+          <div className={styles.invoice}>
+            <div className={styles.invoiceTop}><strong>INVOICE</strong><span>INV-1042</span></div>
+            <p><strong>Aster Office Supply</strong><br />Bill to Harbor Studio</p>
+            <dl>
+              <div><dt>Invoice date</dt><dd>Dec 1, 2026</dd></div>
+              <div><dt>Purchase order</dt><dd>PO-0387</dd></div>
+            </dl>
+            <table>
+              <thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
+              <tbody><tr><td>Office supplies</td><td>$480.00</td></tr></tbody>
+            </table>
+            <div className={styles.total}><strong>Total due</strong><strong>$480.00</strong></div>
+          </div>
+        </li>
+        <li className={styles.extract}>
+          <h3><span>02</span> Fields extracted</h3>
+          <dl className={styles.fields}>
+            <div><dt>Vendor</dt><dd>Aster Office Supply</dd></div>
+            <div><dt>Invoice</dt><dd>INV-1042</dd></div>
+            <div><dt>Total</dt><dd>$480.00</dd></div>
+            <div><dt>PO</dt><dd>PO-0381</dd></div>
+          </dl>
+        </li>
+        <li className={styles.review}>
+          <h3><span>03</span> Human review</h3>
+          <div className={styles.exception}>
+            <strong><span aria-hidden="true">!</span> PO mismatch flagged</strong>
+            <p>Accounts payable checks the invoice and corrects the PO to <b>PO-0387</b>.</p>
+          </div>
+        </li>
+        <li className={styles.post}>
+          <h3><span>04</span> Posted to accounting</h3>
+          <div className={styles.record}>
+            <span className={styles.check} aria-hidden="true">✓</span>
+            <div><strong>Vendor bill validated</strong><p>INV-1042 · PO-0387</p></div>
+            <strong className={styles.amount}>$480.00</strong>
+          </div>
+        </li>
+      </ol>
+    </figure>
+  );
+}
 
 export default function Home() {
-  return <>
-    <ServicesHero />
+  return (
+    <div className={styles.home}>
+      <section aria-labelledby="home-title">
+        <Container className={styles.hero}>
+          <div className={styles.pitch}>
+            <p className={styles.kicker}>AI consulting &amp; automation</p>
+            <h1 id="home-title">Less manual work.<br /><em>Fewer errors.</em></h1>
+            <p>We build AI workflows that move documents into the systems you already use and bring in your team when something needs a closer look.</p>
+            <Link className={styles.cta} href="/contact">{consultation} <span aria-hidden="true">↗</span></Link>
+            <a className={styles.jump} href="#capabilities">Explore AI consulting <span aria-hidden="true">↓</span></a>
+          </div>
+          <InvoiceWorkflow />
+        </Container>
+      </section>
 
-    <section className="section-space" aria-label="Apps and financing">
-      <Container className="grid gap-5 md:grid-cols-2">
-        <article className="rounded-2xl border border-line bg-surface p-7">
-          <h2 className="text-2xl font-semibold text-ink">Custom app development</h2>
-          <p className="mt-3 text-ink-soft">Give customers a place to book, request quotes, or manage their accounts. Build a tool your team can use every day.</p>
-          <a href="/services#custom-apps" className="mt-5 inline-block text-link">Explore custom apps</a>
-        </article>
-        <article className="rounded-2xl border border-line bg-surface p-7">
-          <h2 className="text-2xl font-semibold text-ink">Real estate loan brokerage</h2>
-          <p className="mt-3 text-ink-soft">We broker loans for investment property purchases, renovations, and refinances. We also offer referrals to lending partners.</p>
-          <a href="/services#real-estate-financing" className="mt-5 inline-block text-link">Explore financing inquiries</a>
-        </article>
+      <section id="capabilities" className={styles.consulting} aria-labelledby="consulting-title">
+        <Container className={styles.editorial}>
+          <div>
+            <h2 id="consulting-title">AI Consulting</h2>
+            <p>Start with one workflow that slows your team down. We’ll map what can be automated and where a person should review the work.</p>
+          </div>
+          <ul className={styles.services}>
+            {services.map(({ title, description, href }) => (
+              <li key={title}>
+                <Link href={href}>
+                  <div><h3>{title}</h3><p>{description}</p></div>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <ServiceAssistant />
+
+      <section className={styles.contact} aria-labelledby="consultation-title">
+        <Container className={styles.contactInner}>
+          <div>
+            <h2 id="consultation-title">Which handoff would you automate first?</h2>
+            <p>Tell us what arrives, who handles it, and where it needs to go.</p>
+          </div>
+          <Link className={styles.cta} href="/contact">{consultation} <span aria-hidden="true">↗</span></Link>
+        </Container>
+      </section>
+      <Container className={styles.related}>
+        <span>Also from Advantage</span>
+        <Link href="/services#real-estate-financing">Real estate loan brokerage <span aria-hidden="true">↗</span></Link>
       </Container>
-    </section>
-
-    <section className="section-space bg-white" id="problems">
-      <Container>
-        <div className="section-intro">
-          <SectionHeading eyebrow="Where to start" title={<>What should your team<br />stop doing manually?</>} />
-          <p>Pick one repetitive handoff. We connect it to the software you already run, with validation and a person on the exceptions.</p>
-        </div>
-        <div className="problem-grid">
-          {problems.map(([n, label, href]) => (
-            <a key={n} href={href}><small>{n}</small><strong>{label}</strong></a>
-          ))}
-        </div>
-      </Container>
-    </section>
-
-    <section id="capabilities" className="section-space bg-white">
-      <Container>
-        <div className="section-intro"><SectionHeading eyebrow="What we build" title={<>Practical systems.<br />A clearer way to work.</>} /><p>Start where the friction is. We connect AI to a specific business process, with the validation, visibility and human oversight it needs.</p></div>
-        <div className="capability-grid">{capabilities.map(c=><article className="capability-card" key={c.number}><div className="capability-top"><span>{c.number}</span><span>{c.tag}</span></div><h3>{c.title}</h3><p>{c.body}</p><div className="capability-path">{c.path}</div><a href={c.href} className="text-link">Explore service <span aria-hidden="true">↗</span></a></article>)}</div>
-      </Container>
-    </section>
-
-    <ServiceAssistant />
-
-    <section className="ownership-section section-space">
-      <Container className="ownership-grid">
-        <div><Eyebrow>Built to be operated</Eyebrow><h2>Automation should make work simpler.<br /><span>Including the work of managing it.</span></h2><p>Useful AI is more than a model. It is a system that fits your operations and stays understandable after launch.</p><Button href="/services" variant="light">See our approach</Button></div>
-        <div className="ownership-list">{[["01", "Human checkpoints", "Review exceptions and keep consequential decisions in the right hands."],["02","Defined milestones", "Agree on deliverables and fixed-price scope before the build begins."],["03","Your code. Your control.","Keep the source, documentation and runbooks your team needs to operate the system."]].map(([n,t,b])=><div key={n}><span>{n}</span><div><h3>{t}</h3><p>{b}</p></div></div>)}</div>
-      </Container>
-    </section>
-
-    <section className="section-space process-section" id="approach"><Container><div className="section-intro"><SectionHeading eyebrow="From first conversation to production" title="One workflow. A clear path." /><p>A focused first integration gives you something concrete to evaluate, before expanding to the rest of your operations.</p></div><ol className="process-grid">{steps.map((s,i)=><li key={s.title}><span className="step-number">0{i+1}</span><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol></Container></section>
-
-    <section className="section-space bg-white"><Container className="faq-layout"><SectionHeading eyebrow="A few things to know" title="Clear answers before we build." /><div className="faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></Container></section>
-    <CtaBand title="What could your team stop doing manually?" body="Tell us about one workflow. We’ll help you understand where AI fits, what it would take to build, and what to measure." cta="Request a Systems Evaluation" />
-  </>;
+    </div>
+  );
 }
