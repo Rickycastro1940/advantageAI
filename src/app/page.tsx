@@ -67,6 +67,10 @@ export default function Home() {
             <div>
               <p className="max-w-[43ch] text-base leading-relaxed text-[#d2dcd3] sm:text-lg">We help realtors turn listing footage into short videos and capture showing requests in one place, so the agent can follow up.</p>
               <Link className={`${action} mt-5`} href="/contact">{consultation}</Link>
+              <nav aria-label="Explore Advantage" className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+                <a href="#client-work" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">Client work</a>
+                <a href="#commercial-real-estate" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">Commercial real estate</a>
+              </nav>
             </div>
           </div>
           <ListingReplay />
@@ -85,6 +89,18 @@ export default function Home() {
           <div>
             <h2 id="consulting-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">AI Consulting</h2>
             <p className="mt-4 max-w-[35ch] leading-relaxed text-[#b5c0b6]">Start with a job your team does by hand. We’ll map what software can handle and where a person should make the call.</p>
+            <figure className="mt-6">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-[#22372b]">
+                <Image
+                  src="/images/production-and-ai-workflow.png"
+                  alt="Broadcast microphone beside a workstation showing the steps of an automation workflow"
+                  fill
+                  sizes="(min-width: 1280px) 360px, (min-width: 768px) 33vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-2 text-sm text-[#b5c0b6]">Illustrative production and workflow setup</figcaption>
+            </figure>
           </div>
           <ul className={`border-t ${rule}`}>
             {services.map(({ title, description, href }) => (
@@ -100,6 +116,31 @@ export default function Home() {
       </section>
 
       <ClientProfiles />
+      <section id="commercial-real-estate" aria-labelledby="commercial-title" className="scroll-mt-32 border-b border-[#35443a] bg-[#22372b]">
+        <Container className="grid items-center gap-7 py-12 sm:py-16 md:grid-cols-[1fr_1.05fr] md:gap-12">
+          <div>
+            <h2 id="commercial-title" className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Commercial real estate investment financing</h2>
+            <p className="mt-4 max-w-[50ch] leading-relaxed text-[#d2dcd3]">Buying, renovating, or refinancing an investment property? Tell us about the property and the funding you need. We can follow up about loan brokerage or a referral to a lending partner.</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Link className={action} href="/contact/financing">Ask about financing</Link>
+              <Link href="/services#real-estate-financing" className="text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">About loan brokerage</Link>
+            </div>
+            <p className="mt-4 text-sm text-[#b5c0b6]">Lending partners determine eligibility and terms.</p>
+          </div>
+          <figure>
+            <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-[#141816]">
+              <Image
+                src="/images/south-florida-commercial-property.png"
+                alt="One-story South Florida retail plaza with shaded storefronts and palm trees"
+                fill
+                sizes="(min-width: 1280px) 570px, (min-width: 768px) 48vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-2 text-sm text-[#b5c0b6]">Illustrative commercial property in South Florida</figcaption>
+          </figure>
+        </Container>
+      </section>
       <div className="[&_.assistant-showcase]:bg-none [&_.assistant-showcase]:bg-[#141816] [&_.assistant-showcase]:before:hidden [&_.assistant-card]:before:hidden [&_.assistant-card-heading]:bg-none [&_.assistant-card-heading]:bg-[#22372b]">
         <ServiceAssistant />
       </div>
@@ -113,10 +154,6 @@ export default function Home() {
           <Link className={action} href="/contact">{consultation}</Link>
         </Container>
       </section>
-      <Container className="flex flex-wrap gap-x-5 gap-y-1 py-5 text-sm text-[#b5c0b6]">
-        <span>Also from Advantage</span>
-        <Link href="/services#real-estate-financing" className="text-[#a3e5ad] underline underline-offset-4">Real estate loan brokerage</Link>
-      </Container>
     </div>
   );
 }

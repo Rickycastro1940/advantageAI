@@ -24,31 +24,52 @@ function CampaignImage({ file, alt, label, width, height }: {
 export function ClientProfiles() {
   return (
     <section id="client-work" aria-labelledby="clients-title" className="scroll-mt-32 border-y border-[#35443a] bg-[#1c2821]">
-      <Container className="grid gap-7 py-12 sm:py-16 md:grid-cols-[.65fr_1.35fr] md:gap-14">
-        <div>
-          <h2 id="clients-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Client work</h2>
-          <p className="mt-4 max-w-[30ch] leading-relaxed text-[#b5c0b6]">Campaign creative for South Florida businesses and real estate.</p>
-        </div>
-        <div className="divide-y divide-[#485c4e] border-y border-[#485c4e]">
-          <article className="py-6" aria-labelledby="mobil1-profile">
-            <h3 id="mobil1-profile" className="font-display text-lg font-semibold sm:text-xl">Mobil 1 Lube Express</h3>
+      <Container className="py-12 sm:py-16">
+        <h2 id="clients-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Client work</h2>
+        <p className="mt-3 max-w-[48ch] leading-relaxed text-[#b5c0b6]">Campaigns for a Lauderhill auto shop and a South Florida real estate team.</p>
+
+        <article aria-labelledby="mobil1-profile" className="mt-8 grid items-center gap-6 border-t border-[#485c4e] py-8 md:grid-cols-[1.15fr_.85fr] md:gap-10">
+          <figure>
+            <Image
+              src={`${mediaPath}/mobil1-campaign.webp`}
+              alt="Mobil 1 Lube Express oil-change campaign featuring technicians and cars"
+              width={1000}
+              height={666}
+              sizes="(min-width: 1280px) 590px, (min-width: 768px) 52vw, 100vw"
+              className="h-auto w-full rounded-sm"
+            />
+            <figcaption className="mt-2 text-sm text-[#b5c0b6]">Mobil 1 Lube Express campaign artwork</figcaption>
+          </figure>
+          <div>
+            <h3 id="mobil1-profile" className="font-display text-2xl font-semibold">Mobil 1 Lube Express</h3>
             <p className="mt-1 text-sm text-[#b5c0b6]">Auto service in Lauderhill, Florida</p>
-            <p className="mt-3 max-w-[53ch] leading-relaxed">A still ad and a vertical motion spot promoting the Lauderhill shop’s oil-change service.</p>
+            <p className="mt-3 max-w-[48ch] leading-relaxed">A still ad and a vertical motion spot promoting the Lauderhill shop’s oil-change service.</p>
             <details className="mt-3">
-              <summary className="w-fit cursor-pointer rounded-sm py-2 text-sm font-semibold text-[#a3e5ad] focus-visible:outline-2 focus-visible:outline-offset-4">View ad and motion spot</summary>
-              <div className="mt-4 grid items-start gap-5 sm:grid-cols-[1.3fr_.7fr]">
-                <CampaignImage file="mobil1-campaign.webp" label="Oil-change campaign artwork" alt="Mobil 1 Lube Express ad featuring technicians, cars, and an oil-change promotion." width={1000} height={666} />
-                <figure>
-                  <video controls playsInline preload="none" width={360} height={640} src={`${mediaPath}/mobil1-motion.mp4`} aria-label="Mobil 1 Lube Express oil-change motion ad" className="aspect-[9/16] h-auto max-h-96 w-full rounded-sm bg-[#141816]" />
-                  <figcaption className="mt-2 text-sm text-[#b5c0b6]">10-second silent motion spot based on the oil-change ad.</figcaption>
-                </figure>
-              </div>
+              <summary className="w-fit cursor-pointer rounded-sm py-2 text-sm font-semibold text-[#a3e5ad] focus-visible:outline-2 focus-visible:outline-offset-4">Watch the motion spot</summary>
+              <figure className="mt-3 max-w-[240px]">
+                <video controls playsInline preload="none" width={360} height={640} src={`${mediaPath}/mobil1-motion.mp4`} aria-label="Mobil 1 Lube Express oil-change motion ad" className="h-auto w-full rounded-sm bg-[#141816]" />
+                <figcaption className="mt-2 text-sm text-[#b5c0b6]">10-second silent motion spot based on the oil-change ad.</figcaption>
+              </figure>
             </details>
-          </article>
-          <article className="py-6" aria-labelledby="barrett-profile">
-            <h3 id="barrett-profile" className="font-display text-lg font-semibold sm:text-xl">Andre Barrett, The Barrett Group</h3>
+          </div>
+        </article>
+
+        <article aria-labelledby="barrett-profile" className="grid items-start gap-6 border-t border-[#485c4e] pt-8 md:grid-cols-[.72fr_1.28fr] md:items-center md:gap-10">
+          <figure className="w-full max-w-[300px] md:justify-self-center">
+            <Image
+              src={`${mediaPath}/andre-barrett-portrait.webp`}
+              alt="Andre Barrett in a blue suit, from his new-construction home tours campaign"
+              width={369}
+              height={483}
+              sizes="(min-width: 640px) 300px, 90vw"
+              className="h-auto w-full rounded-sm"
+            />
+            <figcaption className="mt-2 text-sm text-[#b5c0b6]">Andre Barrett from the home tour campaign</figcaption>
+          </figure>
+          <div>
+            <h3 id="barrett-profile" className="font-display text-2xl font-semibold">Andre Barrett, The Barrett Group</h3>
             <p className="mt-1 text-sm text-[#b5c0b6]">South Florida real estate</p>
-            <p className="mt-3 max-w-[53ch] leading-relaxed">Two campaign flyers for homebuyers, one promoting new-construction tours and one introducing the Hometown Heroes program.</p>
+            <p className="mt-3 max-w-[55ch] leading-relaxed">Two campaign flyers for homebuyers, one promoting new-construction tours and one introducing the Hometown Heroes program.</p>
             <details className="mt-3">
               <summary className="w-fit cursor-pointer rounded-sm py-2 text-sm font-semibold text-[#a3e5ad] focus-visible:outline-2 focus-visible:outline-offset-4">View real estate campaign flyers</summary>
               <div className="mt-4 grid items-start gap-5 sm:grid-cols-2">
@@ -56,8 +77,8 @@ export function ClientProfiles() {
                 <CampaignImage file="barrett-hometown-heroes.webp" label="Hometown Heroes campaign artwork" alt="Hometown Heroes campaign flyer designed for first-time homebuyers." width={733} height={1100} />
               </div>
             </details>
-          </article>
-        </div>
+          </div>
+        </article>
       </Container>
     </section>
   );
