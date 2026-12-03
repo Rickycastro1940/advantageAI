@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ServicesHero } from "@/components/ServicesHero";
 import type { Metadata } from "next";
 import { Button, Container, CtaBand, SectionHeading } from "@/components/ui";
@@ -43,7 +44,7 @@ export default function ServicesPage() {
       <ServicesHero />
 
       <section className="section-space">
-        <Container className="grid gap-5 md:grid-cols-2">
+        <Container className="grid items-start gap-5 md:grid-cols-2">
           <article id="custom-apps" className="scroll-mt-32 rounded-2xl border border-line bg-surface p-7">
             <h2 className="text-2xl font-semibold text-ink">Custom app development</h2>
             <p className="mt-3 leading-relaxed text-ink-soft">Build a customer portal, quote tool, booking app, dashboard, or internal tool. We can start with a focused prototype and agree on what the first release should do.</p>
@@ -51,6 +52,18 @@ export default function ServicesPage() {
           </article>
           <article id="real-estate-financing" className="scroll-mt-32 rounded-2xl border border-line bg-surface p-7">
             <h2 className="text-2xl font-semibold text-ink">Real estate loan brokerage</h2>
+            <figure className="mt-5">
+              <div className="relative aspect-[2/1] overflow-hidden rounded-lg bg-canvas">
+                <Image
+                  src="/images/south-florida-commercial-property.png"
+                  alt="One-story South Florida retail plaza with shaded storefronts and palm trees"
+                  fill
+                  sizes="(min-width: 1280px) 520px, (min-width: 768px) 44vw, 90vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-2 text-xs text-muted">Illustrative commercial property in South Florida</figcaption>
+            </figure>
             <p className="mt-3 leading-relaxed text-ink-soft">We broker loans for investment property purchases, renovations, and refinances. We also offer referrals to lending partners. Tell us about your project and the funding you need.</p>
             <p className="mt-3 text-sm text-muted">Lending partners make credit decisions and set loan terms. Please leave financial documents and account numbers out of the inquiry form.</p>
             <div className="mt-6"><Button href="/contact/financing">Ask about financing</Button></div>
