@@ -21,7 +21,7 @@ const topics = [
     matches: (message: string) =>
       /\b(?:listing videos?|showing requests?|realtors?|real[ -]estate agents?)\b/i.test(message) &&
       /\b(?:follow[ -]?up|inquir(?:y|ies)|showing requests?|video|leads?)\b/i.test(message),
-    answer: "Advantage helps Miramar realtors turn listing footage into short videos and set up a way to capture showing requests in one place. In the homepage example, the buyer’s request goes to the agent, who confirms the showing time. You can request a consultation to talk through the tools your team uses.",
+    answer: "Advantage helps realtors turn listing footage into short videos and set up a way to capture showing requests in one place. In the homepage example, the buyer’s request goes to the agent, who confirms the showing time. You can request a consultation to talk through the tools your team uses.",
     sources: [
       { title: "Listing workflow example", path: "/#listing-example" },
       { title: "Request an AI Consultation", path: "/contact" },

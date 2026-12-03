@@ -6,7 +6,7 @@ import { LogoMark } from "@/components/Logo";
 
 const CHAT_URL = "/api/ask-advantage";
 const suggestions = [
-  { label: "Realtor follow-up", question: "Can you help a Miramar realtor follow up on showing requests from a listing video?" },
+  { label: "Realtor follow-up", question: "Can you help a realtor follow up on showing requests from a listing video?" },
   { label: "Client work", question: "Can I see examples of your client work?" },
   { label: "Commercial financing", question: "Can I ask about financing a commercial property?" },
   { label: "Document extraction", question: "Can you extract data from invoices?" },

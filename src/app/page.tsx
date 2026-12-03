@@ -65,7 +65,7 @@ export default function Home() {
               Give your next listing a follow-up plan.
             </h1>
             <div>
-              <p className="max-w-[43ch] text-base leading-relaxed text-[#d2dcd3] sm:text-lg">We help Miramar realtors turn listing footage into short videos and capture showing requests in one place, so the agent can follow up.</p>
+              <p className="max-w-[43ch] text-base leading-relaxed text-[#d2dcd3] sm:text-lg">We help realtors turn listing footage into short videos and capture showing requests in one place, so the agent can follow up.</p>
               <Link className={`${action} mt-5`} href="/contact">{consultation}</Link>
             </div>
           </div>
