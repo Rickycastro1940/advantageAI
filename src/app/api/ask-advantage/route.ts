@@ -1,3 +1,5 @@
+import { answerFromWebsite } from "./website-answers";
+
 const assistantUrl = "https://advantage-ai-solutions-api.vercel.app/chat";
 
 export async function POST(request: Request) {
@@ -7,6 +9,11 @@ export async function POST(request: Request) {
 
   if (message.length < 3 || message.length > 1000) {
     return Response.json({ error: "Enter a question between 3 and 1,000 characters." }, { status: 400 });
+  }
+
+  const websiteAnswer = answerFromWebsite(message);
+  if (websiteAnswer) {
+    return Response.json(websiteAnswer, { headers: { "Cache-Control": "no-store" } });
   }
 
   try {
