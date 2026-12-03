@@ -21,7 +21,7 @@ const rule = "border-[#35443a]";
 
 function ListingReplay() {
   return (
-    <figure className="mt-12 lg:mt-16" aria-labelledby="listing-example">
+    <figure className="mt-8" aria-labelledby="listing-example">
       <figcaption id="listing-example" className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#45594a] pb-3">
         <h2 className="font-display text-lg font-semibold">From listing video to showing request</h2>
         <span className="text-sm text-[#b5c0b6]">Illustrative example</span>
@@ -29,7 +29,7 @@ function ListingReplay() {
       <ol aria-label="Listing workflow" className="mt-3 grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
         <li className="flex min-w-0 flex-col overflow-hidden rounded-sm bg-[#22372b]">
           <div className="relative min-h-44 flex-1 overflow-hidden bg-[#e0ded1]">
-            <Image src="/images/miramar-listing.png" alt="Illustrative South Florida home with a shaded front porch and palms" fill sizes="(min-width: 1280px) 470px, (min-width: 768px) 40vw, 100vw" className="object-cover object-center" preload />
+            <Image src="/images/miramar-listing.png" alt="Illustrative South Florida home with a shaded front porch and palms" fill sizes="(min-width: 1280px) 470px, (min-width: 768px) 40vw, 100vw" className="object-cover object-center" />
           </div>
           <h3 className="flex gap-2 px-4 py-3 text-sm font-semibold"><span className="text-[#a3e5ad]">01</span> Listing video</h3>
         </li>
@@ -58,49 +58,43 @@ function ListingReplay() {
 export default function Home() {
   return (
     <div className="bg-[#141816] text-[#f1f2ea] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#a3e5ad]">
-      <section aria-labelledby="home-title">
-        <Container className="py-12 sm:py-16 lg:py-20">
-          <div className="grid items-end gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-            <h1 id="home-title" className="max-w-[13ch] font-display text-[clamp(2.55rem,6.4vw,5.55rem)] font-semibold leading-[1.02] tracking-[-.066em]">
-              Give your next listing a follow-up plan.
+      <section aria-labelledby="home-title" className="border-b border-[#35443a]">
+        <Container className="grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+          <div>
+            <h1 id="home-title" className="max-w-[16ch] font-display text-[clamp(2.5rem,5.1vw,4.75rem)] font-semibold leading-[1.03] tracking-[-.06em]">
+              AI consulting for South Florida businesses.
             </h1>
-            <div>
-              <p className="max-w-[43ch] text-base leading-relaxed text-[#d2dcd3] sm:text-lg">We help realtors turn listing footage into short videos and capture showing requests in one place, so the agent can follow up.</p>
-              <Link className={`${action} mt-5`} href="/contact">{consultation}</Link>
-              <nav aria-label="Explore Advantage" className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-                <a href="#client-work" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">Client work</a>
-                <a href="#commercial-real-estate" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">Commercial real estate</a>
-              </nav>
-            </div>
+            <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-[#d2dcd3] sm:text-lg">We build AI workflows that capture inquiries, process documents, and connect the tools your team already uses.</p>
+            <Link className={`${action} mt-6`} href="/contact">{consultation}</Link>
+            <nav aria-label="Explore Advantage" className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              <a href="#capabilities" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">AI Consulting</a>
+              <a href="#commercial-real-estate" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">Commercial real estate</a>
+              <a href="#realtors" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">For realtors</a>
+              <a href="#client-work" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">Client work</a>
+            </nav>
           </div>
-          <ListingReplay />
-        </Container>
-      </section>
-
-      <section aria-label="About Advantage AI Solutions" className={`border-y ${rule} bg-[#22372b]`}>
-        <Container className="grid gap-4 py-8 md:grid-cols-[1.4fr_1fr] md:items-baseline md:gap-14">
-          <h2 className="max-w-[29ch] font-display text-xl font-semibold leading-snug sm:text-2xl">20+ years in advertising, radio, and media production. AI engineering for the work that follows.</h2>
-          <p className="max-w-[42ch] text-[#d2dcd3]">Based in Miramar, we help South Florida businesses make the video or radio spot, then build the forms and follow-up their team needs to handle the response.</p>
+          <figure>
+            <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-[#22372b]">
+              <Image
+                src="/images/production-and-ai-workflow.png"
+                alt="Broadcast microphone beside a workstation showing the steps of an automation workflow"
+                fill
+                sizes="(min-width: 1280px) 550px, (min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+                preload
+              />
+            </div>
+            <figcaption className="mt-2 text-sm text-[#b5c0b6]">Illustrative production and workflow setup</figcaption>
+          </figure>
         </Container>
       </section>
 
       <section id="capabilities" aria-labelledby="consulting-title" className="scroll-mt-32">
         <Container className="grid gap-8 py-14 sm:py-20 md:grid-cols-[.65fr_1.35fr] md:gap-14">
           <div>
-            <h2 id="consulting-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">AI Consulting</h2>
+            <h2 id="consulting-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">What we build</h2>
             <p className="mt-4 max-w-[35ch] leading-relaxed text-[#b5c0b6]">Start with a job your team does by hand. We’ll map what software can handle and where a person should make the call.</p>
-            <figure className="mt-6">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-[#22372b]">
-                <Image
-                  src="/images/production-and-ai-workflow.png"
-                  alt="Broadcast microphone beside a workstation showing the steps of an automation workflow"
-                  fill
-                  sizes="(min-width: 1280px) 360px, (min-width: 768px) 33vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-2 text-sm text-[#b5c0b6]">Illustrative production and workflow setup</figcaption>
-            </figure>
+            <p className="mt-4 max-w-[35ch] leading-relaxed text-[#b5c0b6]">Based in Miramar, we pair AI engineering with 20+ years in advertising, radio, and media production.</p>
           </div>
           <ul className={`border-t ${rule}`}>
             {services.map(({ title, description, href }) => (
@@ -115,7 +109,6 @@ export default function Home() {
         </Container>
       </section>
 
-      <ClientProfiles />
       <section id="commercial-real-estate" aria-labelledby="commercial-title" className="scroll-mt-32 border-b border-[#35443a] bg-[#22372b]">
         <Container className="grid items-center gap-7 py-12 sm:py-16 md:grid-cols-[1fr_1.05fr] md:gap-12">
           <div>
@@ -141,6 +134,20 @@ export default function Home() {
           </figure>
         </Container>
       </section>
+      <section id="realtors" aria-labelledby="realtors-title" className="scroll-mt-32">
+        <Container className="py-12 sm:py-16">
+          <div className="grid items-end gap-4 md:grid-cols-[1fr_.85fr] md:gap-10">
+            <div>
+              <h2 id="realtors-title" className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Give your next listing a follow-up plan.</h2>
+              <p className="mt-2 text-sm font-semibold text-[#a3e5ad]">For realtors</p>
+            </div>
+            <p className="max-w-[52ch] leading-relaxed text-[#d2dcd3]">We turn listing footage into short videos and set up a way to capture showing requests in one place, so the agent can follow up.</p>
+          </div>
+          <ListingReplay />
+        </Container>
+      </section>
+
+      <ClientProfiles />
       <div className="[&_.assistant-showcase]:bg-none [&_.assistant-showcase]:bg-[#141816] [&_.assistant-showcase]:before:hidden [&_.assistant-card]:before:hidden [&_.assistant-card-heading]:bg-none [&_.assistant-card-heading]:bg-[#22372b]">
         <ServiceAssistant />
       </div>
