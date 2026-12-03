@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui";
 import { ServiceAssistant } from "@/components/ServiceAssistant";
 import { ClientProfiles } from "@/components/ClientProfiles";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const consultation = "Request an AI Consultation";
 const services = [
