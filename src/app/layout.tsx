@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { site } from "@/lib/site";
 
+export const viewport: Viewport = { themeColor: "#141816" };
+
 export const metadata: Metadata = {
+  appleWebApp: { capable: true, title: site.shortName },
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} | AI Engineering & Media Production`,
