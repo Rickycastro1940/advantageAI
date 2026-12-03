@@ -1,65 +1,51 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui";
 import { ServiceAssistant } from "@/components/ServiceAssistant";
-import styles from "./invoice-home.module.css";
+import { ClientProfiles } from "@/components/ClientProfiles";
 
 const consultation = "Request an AI Consultation";
-
 const services = [
-  { title: "Automated Document Parsing", description: "Extract and validate fields from invoices, purchase orders, contracts, and forms.", href: "/services#document-parsing" },
-  { title: "Pipeline Orchestration", description: "Automate handoffs with review queues, retries, and a record of what happened.", href: "/services#pipeline-orchestration" },
-  { title: "Systems Integration", description: "Connect your accounting, CRM, and operations tools so records move between them.", href: "/services#integrations" },
-  { title: "Custom Forecasting Models", description: "Use your own operating data to anticipate demand, inventory, and resource needs.", href: "/services#forecasting" },
-  { title: "Custom App Development", description: "Build a focused internal tool, dashboard, or customer portal around the way your team works.", href: "/services#custom-apps" },
+  { title: "Automated Document Parsing", description: "Pull the details you need from invoices, contracts, and forms. Send exceptions to a person for review.", href: "/services#document-parsing" },
+  { title: "Pipeline Orchestration", description: "Pass new inquiries, orders, and tasks to the right person, with a record of each handoff.", href: "/services#pipeline-orchestration" },
+  { title: "Systems Integration", description: "Connect the tools you use for sales, scheduling, and accounting so your team enters information once.", href: "/services#integrations" },
+  { title: "Custom Forecasting Models", description: "Use your sales and operating history to plan for busy weeks, inventory, and staffing.", href: "/services#forecasting" },
+  { title: "Custom App Development", description: "Build a customer portal, booking tool, or dashboard around the work your team does every day.", href: "/services#custom-apps" },
 ];
 
-function InvoiceWorkflow() {
+const action = "inline-flex min-h-12 items-center justify-center rounded-sm bg-[#a3e5ad] px-5 py-3 text-center text-sm font-bold text-[#14231a] hover:bg-[#c1f2c9]";
+const rule = "border-[#35443a]";
+
+function ListingReplay() {
   return (
-    <figure id="invoice-workflow" className={styles.workflow}>
-      <figcaption className={styles.workflowHead}>
-        <h2>Follow the invoice</h2>
-        <span>Example · Synthetic data</span>
+    <figure className="mt-12 lg:mt-16" aria-labelledby="listing-example">
+      <figcaption id="listing-example" className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#45594a] pb-3">
+        <h2 className="font-display text-lg font-semibold">From listing video to showing request</h2>
+        <span className="text-sm text-[#b5c0b6]">Illustrative example</span>
       </figcaption>
-      <ol className={styles.stages} aria-label="Invoice workflow">
-        <li className={styles.capture}>
-          <h3><span>01</span> Invoice received</h3>
-          <div className={styles.invoice}>
-            <div className={styles.invoiceTop}><strong>INVOICE</strong><span>INV-1042</span></div>
-            <p><strong>Aster Office Supply</strong><br />Bill to Harbor Studio</p>
-            <dl>
-              <div><dt>Invoice date</dt><dd>Dec 1, 2026</dd></div>
-              <div><dt>Purchase order</dt><dd>PO-0387</dd></div>
+      <ol aria-label="Listing workflow" className="mt-3 grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
+        <li className="flex min-w-0 flex-col overflow-hidden rounded-sm bg-[#22372b]">
+          <div className="relative min-h-44 flex-1 overflow-hidden bg-[#e0ded1]">
+            <Image src="/images/miramar-listing.png" alt="Illustrative South Florida home with a shaded front porch and palms" fill sizes="(min-width: 1280px) 470px, (min-width: 768px) 40vw, 100vw" className="object-cover object-center" preload />
+          </div>
+          <h3 className="flex gap-2 px-4 py-3 text-sm font-semibold"><span className="text-[#a3e5ad]">01</span> Listing video</h3>
+        </li>
+        <li className="flex min-w-0 flex-col rounded-sm border border-[#405448] bg-[#202a23]">
+          <div className="flex flex-1 flex-col justify-center gap-2 px-5 py-6 sm:px-6">
+            <p className="text-sm text-[#b5c0b6]">Message from a buyer</p>
+            <blockquote className="font-display text-xl font-medium leading-snug">“Can I see it Saturday?”</blockquote>
+          </div>
+          <h3 className="flex gap-2 border-t border-[#405448] px-4 py-3 text-sm font-semibold"><span className="text-[#a3e5ad]">02</span> Buyer inquiry</h3>
+        </li>
+        <li className="flex min-w-0 flex-col rounded-sm bg-[#dcebdc] text-[#14231a]">
+          <div className="flex flex-1 flex-col justify-center px-5 py-6 sm:px-6">
+            <p className="font-display text-xl font-semibold leading-snug">Showing request saved</p>
+            <dl className="mt-3 space-y-1 text-sm text-[#345341]">
+              <div className="flex flex-wrap gap-x-2"><dt className="font-bold">Requested</dt><dd>Saturday</dd></div>
+              <div className="flex flex-wrap gap-x-2"><dt className="font-bold">Next step</dt><dd>Agent confirms time</dd></div>
             </dl>
-            <table>
-              <thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
-              <tbody><tr><td>Office supplies</td><td>$480.00</td></tr></tbody>
-            </table>
-            <div className={styles.total}><strong>Total due</strong><strong>$480.00</strong></div>
           </div>
-        </li>
-        <li className={styles.extract}>
-          <h3><span>02</span> Fields extracted</h3>
-          <dl className={styles.fields}>
-            <div><dt>Vendor</dt><dd>Aster Office Supply</dd></div>
-            <div><dt>Invoice</dt><dd>INV-1042</dd></div>
-            <div><dt>Total</dt><dd>$480.00</dd></div>
-            <div><dt>PO</dt><dd>PO-0381</dd></div>
-          </dl>
-        </li>
-        <li className={styles.review}>
-          <h3><span>03</span> Human review</h3>
-          <div className={styles.exception}>
-            <strong><span aria-hidden="true">!</span> PO mismatch flagged</strong>
-            <p>Accounts payable checks the invoice and corrects the PO to <b>PO-0387</b>.</p>
-          </div>
-        </li>
-        <li className={styles.post}>
-          <h3><span>04</span> Posted to accounting</h3>
-          <div className={styles.record}>
-            <span className={styles.check} aria-hidden="true">✓</span>
-            <div><strong>Vendor bill validated</strong><p>INV-1042 · PO-0387</p></div>
-            <strong className={styles.amount}>$480.00</strong>
-          </div>
+          <h3 className="flex gap-2 border-t border-[#a9bead] px-4 py-3 text-sm font-semibold"><span>03</span> Agent follow-up</h3>
         </li>
       </ol>
     </figure>
@@ -68,32 +54,41 @@ function InvoiceWorkflow() {
 
 export default function Home() {
   return (
-    <div className={styles.home}>
+    <div className="bg-[#141816] text-[#f1f2ea] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#a3e5ad]">
       <section aria-labelledby="home-title">
-        <Container className={styles.hero}>
-          <div className={styles.pitch}>
-            <p className={styles.kicker}>AI consulting &amp; automation</p>
-            <h1 id="home-title">Less manual work.<br /><em>Fewer errors.</em></h1>
-            <p>We build AI workflows that move documents into the systems you already use and bring in your team when something needs a closer look.</p>
-            <Link className={styles.cta} href="/contact">{consultation} <span aria-hidden="true">↗</span></Link>
-            <a className={styles.jump} href="#capabilities">Explore AI consulting <span aria-hidden="true">↓</span></a>
+        <Container className="py-12 sm:py-16 lg:py-20">
+          <div className="grid items-end gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+            <h1 id="home-title" className="max-w-[13ch] font-display text-[clamp(2.55rem,6.4vw,5.55rem)] font-semibold leading-[1.02] tracking-[-.066em]">
+              Give your next listing a follow-up plan.
+            </h1>
+            <div>
+              <p className="max-w-[43ch] text-base leading-relaxed text-[#d2dcd3] sm:text-lg">We help Miramar realtors turn listing footage into short videos and capture showing requests in one place, so the agent can follow up.</p>
+              <Link className={`${action} mt-5`} href="/contact">{consultation}</Link>
+            </div>
           </div>
-          <InvoiceWorkflow />
+          <ListingReplay />
         </Container>
       </section>
 
-      <section id="capabilities" className={styles.consulting} aria-labelledby="consulting-title">
-        <Container className={styles.editorial}>
+      <section aria-label="About Advantage AI Solutions" className={`border-y ${rule} bg-[#22372b]`}>
+        <Container className="grid gap-4 py-8 md:grid-cols-[1.4fr_1fr] md:items-baseline md:gap-14">
+          <h2 className="max-w-[29ch] font-display text-xl font-semibold leading-snug sm:text-2xl">20+ years in advertising, radio, and media production. AI engineering for the work that follows.</h2>
+          <p className="max-w-[42ch] text-[#d2dcd3]">Based in Miramar, we help South Florida businesses make the video or radio spot, then build the forms and follow-up their team needs to handle the response.</p>
+        </Container>
+      </section>
+
+      <section id="capabilities" aria-labelledby="consulting-title" className="scroll-mt-32">
+        <Container className="grid gap-8 py-14 sm:py-20 md:grid-cols-[.65fr_1.35fr] md:gap-14">
           <div>
-            <h2 id="consulting-title">AI Consulting</h2>
-            <p>Start with one workflow that slows your team down. We’ll map what can be automated and where a person should review the work.</p>
+            <h2 id="consulting-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">AI Consulting</h2>
+            <p className="mt-4 max-w-[35ch] leading-relaxed text-[#b5c0b6]">Start with a job your team does by hand. We’ll map what software can handle and where a person should make the call.</p>
           </div>
-          <ul className={styles.services}>
+          <ul className={`border-t ${rule}`}>
             {services.map(({ title, description, href }) => (
-              <li key={title}>
-                <Link href={href}>
-                  <div><h3>{title}</h3><p>{description}</p></div>
-                  <span aria-hidden="true">↗</span>
+              <li key={title} className={`border-b ${rule}`}>
+                <Link href={href} className="block py-5 hover:text-[#a3e5ad]">
+                  <h3 className="font-display text-lg font-semibold underline decoration-[#607265] underline-offset-4">{title}</h3>
+                  <p className="mt-1 max-w-[60ch] leading-relaxed text-[#b5c0b6]">{description}</p>
                 </Link>
               </li>
             ))}
@@ -101,20 +96,23 @@ export default function Home() {
         </Container>
       </section>
 
-      <ServiceAssistant />
+      <ClientProfiles />
+      <div className="[&_.assistant-showcase]:bg-none [&_.assistant-showcase]:bg-[#141816] [&_.assistant-showcase]:before:hidden [&_.assistant-card]:before:hidden [&_.assistant-card-heading]:bg-none [&_.assistant-card-heading]:bg-[#22372b]">
+        <ServiceAssistant />
+      </div>
 
-      <section className={styles.contact} aria-labelledby="consultation-title">
-        <Container className={styles.contactInner}>
+      <section aria-labelledby="consultation-title" className={`border-y ${rule} bg-[#22372b]`}>
+        <Container className="flex flex-wrap items-center justify-between gap-5 py-10">
           <div>
-            <h2 id="consultation-title">Which handoff would you automate first?</h2>
-            <p>Tell us what arrives, who handles it, and where it needs to go.</p>
+            <h2 id="consultation-title" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">What happens after someone reaches out?</h2>
+            <p className="mt-2 text-[#d2dcd3]">Tell us where inquiries come in and where follow-up gets stuck.</p>
           </div>
-          <Link className={styles.cta} href="/contact">{consultation} <span aria-hidden="true">↗</span></Link>
+          <Link className={action} href="/contact">{consultation}</Link>
         </Container>
       </section>
-      <Container className={styles.related}>
+      <Container className="flex flex-wrap gap-x-5 gap-y-1 py-5 text-sm text-[#b5c0b6]">
         <span>Also from Advantage</span>
-        <Link href="/services#real-estate-financing">Real estate loan brokerage <span aria-hidden="true">↗</span></Link>
+        <Link href="/services#real-estate-financing" className="text-[#a3e5ad] underline underline-offset-4">Real estate loan brokerage</Link>
       </Container>
     </div>
   );

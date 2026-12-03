@@ -83,7 +83,7 @@ export function ServiceAssistant() {
       <div className="assistant-intro">
         <Eyebrow>Ask Advantage</Eyebrow>
         <h2 id="assistant-heading" className="mt-4 text-3xl font-semibold text-ink sm:text-4xl">See where automation<br className="hidden sm:block" /> fits your work.</h2>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-soft">Could the invoice example work with your documents or accounting tools? Ask how it might fit your workflow and get links to the relevant services.</p>
+        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-soft">Ask about intake forms, follow-up, or connecting the tools you already use. Answers include links to the relevant services.</p>
       </div>
       <div className="assistant-card min-w-0 overflow-hidden rounded-2xl border border-line bg-white">
         <div className="assistant-card-heading flex items-center gap-3 border-b border-line px-5 py-5 sm:px-7">
@@ -97,7 +97,7 @@ export function ServiceAssistant() {
         <form onSubmit={submit} className="p-5 sm:px-7" aria-busy={pending}>
           <label htmlFor="advantage-question" className="mb-2 block text-sm font-semibold text-ink">What would you like to know?</label>
           <textarea id="advantage-question" name="message" rows={3} minLength={3} maxLength={1000} required value={message} onChange={event => setMessage(event.target.value)} aria-describedby="assistant-privacy" placeholder="e.g. Can you connect our CRM and accounting tools?" className="block min-h-28 w-full resize-y rounded-lg border border-line bg-canvas p-3 text-base leading-relaxed text-ink placeholder:text-muted focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand" />
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3"><p id="assistant-privacy" className="max-w-xs text-xs leading-relaxed text-muted">Please leave out confidential details. Questions aren’t saved by this application.</p><button type="submit" disabled={pending} className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-deep disabled:cursor-wait disabled:opacity-60">{pending ? "Finding an answer…" : "Ask Advantage"}<span aria-hidden="true">↗</span></button></div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3"><p id="assistant-privacy" className="max-w-xs text-xs leading-relaxed text-muted">Please leave out confidential details. Questions aren’t saved by this application.</p><button type="submit" disabled={pending} className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-deep disabled:cursor-wait disabled:opacity-60">{pending ? "Finding an answer…" : "Ask Advantage"}</button></div>
         </form>
         <div role="status" aria-live="polite" aria-atomic="true" className="border-t border-line bg-canvas/60 p-5 sm:px-7">
           {pending ? <p className="text-sm text-muted">Looking up Advantage’s service information…</p> : error ? <p className="text-sm leading-relaxed text-ink-soft">{error} <a className="font-semibold text-brand underline underline-offset-4" href="/contact">Contact Advantage</a></p> : answer ? <>
