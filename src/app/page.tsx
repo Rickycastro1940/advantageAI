@@ -17,6 +17,14 @@ const capabilities = [
   { number: "02", tag: "Workflow automation", title: "Let the handoffs handle themselves.", body: "Connect repetitive tasks with event-driven pipelines, clear exception handling and a record of what happened.", path: "Trigger → Process → Human review", href: "/services#pipeline-orchestration" },
   { number: "03", tag: "Systems integration", title: "Make your existing tools work together.", body: "Move information between your CRM, accounting software and databases, without replacing the systems your team knows.", path: "CRM ↔ Operations ↔ Reporting", href: "/services#integrations" },
 ];
+const consultingServices = [
+  { title: "AI Strategy & Readiness", body: "Assess your data, systems, and team readiness. Prioritize AI projects by business value and feasibility." },
+  { title: "Business Process Automation", body: "Reduce manual work in intake, approvals, and reporting. Keep people in charge of exceptions." },
+  { title: "Custom AI Solutions", body: "Design AI tools around your workflows and connect them to the systems your team uses." },
+  { title: "Digital Transformation", body: "Plan how to modernize legacy processes and roll out changes in manageable stages." },
+  { title: "AI Training & Implementation", body: "Train your team on the tools they’ll use and put review and support practices in place." },
+];
+
 const steps = [
   { title: "Find the right workflow", body: "Review the manual work, software dependencies and business value. Start with one clearly defined problem." },
   { title: "Design the handoffs", body: "Map your data, validation rules and human checkpoints before building the integration." },
@@ -67,6 +75,25 @@ export default function Home() {
       <Container>
         <div className="section-intro"><SectionHeading eyebrow="What we build" title={<>Practical systems.<br />A clearer way to work.</>} /><p>Start where the friction is. We connect AI to a specific business process, with the validation, visibility and human oversight it needs.</p></div>
         <div className="capability-grid">{capabilities.map(c=><article className="capability-card" key={c.number}><div className="capability-top"><span>{c.number}</span><span>{c.tag}</span></div><h3>{c.title}</h3><p>{c.body}</p><div className="capability-path">{c.path}</div><a href={c.href} className="text-link">Explore service <span aria-hidden="true">↗</span></a></article>)}</div>
+      </Container>
+    </section>
+
+    <section id="ai-consulting" aria-labelledby="ai-consulting-heading" className="section-space">
+      <Container>
+        <h2 id="ai-consulting-heading" className="max-w-2xl text-3xl font-semibold text-ink sm:text-4xl">
+          AI Consulting. Smarter Business. Better Results.
+        </h2>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {consultingServices.map(({ title, body }) => (
+            <li key={title} className="rounded-2xl border border-line bg-surface p-7">
+              <h3 className="text-lg font-semibold text-ink">{title}</h3>
+              <p className="mt-3 leading-relaxed text-ink-soft">{body}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8">
+          <Button href="/contact">Request an AI Consultation</Button>
+        </div>
       </Container>
     </section>
 
