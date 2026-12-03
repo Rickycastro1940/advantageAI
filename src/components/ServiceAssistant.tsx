@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button, Container, Eyebrow } from "@/components/ui";
 import { LogoMark } from "@/components/Logo";
 
-const CHAT_URL = "https://advantage-ai-solutions-api.vercel.app/chat";
+const CHAT_URL = "/api/advantage-chat";
 const suggestions = [
   { label: "Document extraction", question: "Can you extract data from invoices?" },
   { label: "Connect my tools", question: "Can you connect our CRM and accounting tools?" },
