@@ -60,7 +60,7 @@ export function ServiceAssistant() {
     try {
       const response = await fetch(CHAT_URL, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        credentials: "omit", body: JSON.stringify({ message: text }), signal: controller.signal,
+        credentials: "same-origin", body: JSON.stringify({ message: text }), signal: controller.signal,
       });
       if (!response.ok) throw new Error("Service request failed");
       setAnswer(readAnswer(await response.json()));
