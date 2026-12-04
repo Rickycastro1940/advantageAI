@@ -50,7 +50,7 @@
 }
 
 .hero {
-  border-bottom: 1px solid #425247;
+  border-bottom: 1px solid #c6d3c9;
 }
 
 .heroGrid {
@@ -71,14 +71,14 @@
 .cueSheet {
   margin: 0;
   min-width: 0;
-  color: #f1f2ea;
-  background: #22372b;
-  border: 1px solid #4b6353;
+  color: #f5f6ee;
+  background: #174633;
+  border: 1px solid #174633;
 }
 
 .cueTitle {
   padding: 13px clamp(16px, 3vw, 32px);
-  border-bottom: 1px solid #587062;
+  border-bottom: 1px solid #c6d3c9;
   font-size: 14px;
   font-weight: 700;
 }
@@ -88,7 +88,7 @@
 }
 
 .cueRow + .cueRow {
-  border-top: 1px solid #587062;
+  border-top: 1px solid #c6d3c9;
 }
 
 .cueRow dt {
@@ -106,7 +106,7 @@
 
 .cueNext {
   color: #17201b;
-  background: #a3e5ad;
+  background: #e2b76d;
 }
 
 @media (min-width: 860px) {
@@ -150,8 +150,8 @@
 
 .listingStrip {
   gap: 1px;
-  border: 1px solid #587062;
-  background: #587062;
+  border: 1px solid #c6d3c9;
+  background: #c6d3c9;
 }
 
 @media (min-width: 768px) {
@@ -169,4 +169,43 @@
     grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
     align-items: baseline;
   }
+}
+
+.home :is(a, button, summary, textarea):focus-visible {
+  outline: 2px solid #174633;
+  outline-offset: 4px;
+}
+
+.financing {
+  color: #f5f6ee;
+  background: #174633;
+}
+
+.home .inverseAction {
+  color: #17201b;
+  background: #f5f6ee;
+}
+
+.home .inverseAction:hover {
+  background: #c6d3c9;
+}
+
+.home .financing :focus-visible,
+.home :global(#ask-advantage) :focus-visible {
+  outline-color: #e2b76d;
+}
+
+:global(body):has(.home) :global(.site-header) {
+  background: #17201b;
+  backdrop-filter: none;
+}
+
+.home :global(.assistant-showcase),
+.home :global(.assistant-card-heading) {
+  background-image: none;
+}
+
+.home :global(.assistant-showcase)::before,
+.home :global(.assistant-card)::before {
+  display: none;
 }
