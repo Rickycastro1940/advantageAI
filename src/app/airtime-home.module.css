@@ -220,3 +220,31 @@
   from { background-color: #c6d3c9; }
   to { background-color: #e2b76d; }
 }
+
+.illustratedService {
+  display: grid;
+  align-items: center;
+  gap: 15px 28px;
+  padding-block: 23px;
+}
+
+.illustratedService:hover h3 {
+  text-decoration-thickness: 2px;
+}
+
+.serviceImage {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  border: 1px solid #174633;
+}
+
+@media (min-width: 768px) {
+  .illustratedService:has(.serviceImage) {
+    grid-template-columns: minmax(0, 1fr) minmax(112px, 31%);
+  }
+
+  .serviceImage {
+    width: 100%;
+  }
+}

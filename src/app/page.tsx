@@ -10,10 +10,10 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const consultation = "Request an AI Consultation";
 const services = [
-  { title: "Automated Document Parsing", description: "Pull the details you need from invoices, contracts, and forms. Send exceptions to a person for review.", href: "/services#document-parsing" },
-  { title: "Pipeline Orchestration", description: "Pass new inquiries, orders, and tasks to the right person, with a record of each handoff.", href: "/services#pipeline-orchestration" },
-  { title: "Systems Integration", description: "Connect the tools you use for sales, scheduling, and accounting so your team enters information once.", href: "/services#integrations" },
-  { title: "Custom Forecasting Models", description: "Use your sales and operating history to plan for busy weeks, inventory, and staffing.", href: "/services#forecasting" },
+  { title: "Automated Document Parsing", description: "Pull the details you need from invoices, contracts, and forms. Send exceptions to a person for review.", href: "/services#document-parsing", illustration: "document" },
+  { title: "Pipeline Orchestration", description: "Pass new inquiries, orders, and tasks to the right person, with a record of each handoff.", href: "/services#pipeline-orchestration", illustration: "pipeline" },
+  { title: "Systems Integration", description: "Connect the tools you use for sales, scheduling, and accounting so your team enters information once.", href: "/services#integrations", illustration: "integration" },
+  { title: "Custom Forecasting Models", description: "Use your sales and operating history to plan for busy weeks, inventory, and staffing.", href: "/services#forecasting", illustration: "forecast" },
   { title: "Custom App Development", description: "Build a customer portal, booking tool, or dashboard around the work your team does every day.", href: "/services#custom-apps" },
 ];
 
@@ -94,11 +94,23 @@ export default function Home() {
             <p className="mt-4 max-w-[35ch] leading-relaxed text-[#17201b]">Based in Miramar, we pair AI engineering with 20+ years in advertising, radio, and media production.</p>
           </div>
           <ul className={`border-t ${rule}`}>
-            {services.map(({ title, description, href }) => (
+            {services.map(({ title, description, href, illustration }) => (
               <li key={title} className={`border-b ${rule}`}>
-                <Link href={href} className={styles.serviceRow}>
-                  <h3 className={`${styles.serviceName} underline decoration-[#174633] underline-offset-4`}>{title}</h3>
-                  <p className="mt-1 max-w-[60ch] leading-relaxed text-[#17201b]">{description}</p>
+                <Link href={href} className={styles.illustratedService}>
+                  <div>
+                    <h3 className={`${styles.serviceName} underline decoration-[#174633] underline-offset-4`}>{title}</h3>
+                    <p className="mt-1 max-w-[60ch] leading-relaxed text-[#17201b]">{description}</p>
+                  </div>
+                  {illustration && (
+                    <Image
+                      src={`/images/services/${illustration}.webp`}
+                      width={480}
+                      height={260}
+                      sizes="(min-width: 768px) 220px, 100vw"
+                      alt=""
+                      className={styles.serviceImage}
+                    />
+                  )}
                 </Link>
               </li>
             ))}
@@ -149,7 +161,7 @@ export default function Home() {
         <ServiceAssistant />
       </div>
 
-      <section aria-labelledby="consultation-title" className={`${styles.closing} border-y ${rule} bg-[#c6d3c9]`}>
+      <section aria-labelledby="consultation-title" className={`border-y ${rule} bg-[#c6d3c9]`}>
         <Container className="flex flex-wrap items-center justify-between gap-5 py-10">
           <div>
             <h2 id="consultation-title" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">What happens after someone reaches out?</h2>
