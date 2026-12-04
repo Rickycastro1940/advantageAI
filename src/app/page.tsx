@@ -88,10 +88,12 @@ export default function Home() {
 
       <section id="capabilities" aria-labelledby="consulting-title" className="scroll-mt-32">
         <Container className={styles.consulting}>
-          <div>
+          <div className={styles.consultingIntro}>
             <h2 id="consulting-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">What we build</h2>
-            <p className="mt-4 max-w-[35ch] leading-relaxed text-[#17201b]">Start with a job your team does by hand. We’ll map what software can handle and where a person should make the call.</p>
-            <p className="mt-4 max-w-[35ch] leading-relaxed text-[#17201b]">Based in Miramar, we pair AI engineering with 20+ years in advertising, radio, and media production.</p>
+            <div>
+              <p>Start with a job your team does by hand. We’ll map what software can handle and where a person should make the call.</p>
+              <p>Based in Miramar, we pair AI engineering with 20+ years in advertising, radio, and media production.</p>
+            </div>
           </div>
           <ul className={`border-t ${rule}`}>
             {services.map(({ title, description, href, illustration }) => (
@@ -106,7 +108,7 @@ export default function Home() {
                       src={`/images/services/${illustration}.webp`}
                       width={480}
                       height={260}
-                      sizes="(min-width: 768px) 220px, 100vw"
+                      sizes="(min-width: 1024px) 280px, (min-width: 768px) 200px, 100vw"
                       alt=""
                       className={styles.serviceImage}
                     />
