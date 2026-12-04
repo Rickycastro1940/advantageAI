@@ -266,3 +266,106 @@
   font-weight: 400;
   line-height: 1.45;
 }
+
+.systems, .closingPanel {
+  color: #f5f6ee;
+  background: #11291f;
+}
+
+.systems {
+  border-block: 1px solid #476656;
+}
+
+.systems .consultingIntro p,
+.systems .illustratedService p {
+  color: #d2e2d5;
+}
+
+.systems .consultingIntro h2::before,
+.closingPanel h2::before {
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin-bottom: 14px;
+  background-color: #e2b76d;
+  content: "";
+}
+
+.serviceRail {
+  margin-top: 6px;
+  border-top: 1px solid #618373;
+}
+
+.serviceRail > li {
+  position: relative;
+  border-bottom: 1px solid #618373;
+}
+
+.serviceRail > li::before {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #a1d1ab;
+  background-color: #11291f;
+  content: "";
+  pointer-events: none;
+}
+
+.serviceRail .serviceName {
+  text-decoration-color: #9dc7ae;
+}
+
+.serviceRail .serviceImage {
+  border-color: #6a927c;
+}
+
+.serviceRail a:hover h3 {
+  color: #e2b76d;
+}
+
+.home .systems :focus-visible,
+.home .closingPanel :focus-visible {
+  outline-color: #e2b76d;
+}
+
+.realtors .listingStrip {
+  border-color: #476656;
+  background-color: #476656;
+}
+
+.realtors .listingStrip li:last-child {
+  color: #f5f6ee;
+  background-color: #174633;
+}
+
+.realtors .listingStrip li:last-child dl {
+  color: #d2e2d5;
+}
+
+.realtors .listingStrip li:last-child h3 {
+  border-color: #6a927c;
+}
+
+.realtors .listingStrip li:last-child h3 span {
+  color: #e2b76d;
+}
+
+.closingPanel {
+  border-top: 1px solid #476656;
+}
+
+@media (min-width: 768px) {
+  .serviceRail {
+    border-left: 1px solid #618373;
+  }
+
+  .serviceRail .illustratedService {
+    padding-inline: 26px 0;
+  }
+
+  .serviceRail > li::before {
+    left: -3px;
+  }
+}

@@ -105,7 +105,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="capabilities" aria-labelledby="consulting-title" className="scroll-mt-32">
+      <section id="capabilities" aria-labelledby="consulting-title" className={`${styles.systems} scroll-mt-32`}>
         <Container className={styles.consulting}>
           <div className={styles.consultingIntro}>
             <h2 id="consulting-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">What we build</h2>
@@ -114,9 +114,9 @@ export default function Home() {
               <p>Based in Miramar, we pair AI engineering with 20+ years in advertising, radio, and media production.</p>
             </div>
           </div>
-          <ul className={`border-t ${rule}`}>
+          <ul className={styles.serviceRail}>
             {services.map(({ title, description, href, illustration }) => (
-              <li key={title} className={`border-b ${rule}`}>
+              <li key={title}>
                 <Link href={href} className={styles.illustratedService}>
                   <div>
                     <h3 className={`${styles.serviceName} underline decoration-[#174633] underline-offset-4`}>{title}</h3>
@@ -164,7 +164,7 @@ export default function Home() {
           </figure>
         </Container>
       </section>
-      <section id="realtors" aria-labelledby="realtors-title" className="scroll-mt-32">
+      <section id="realtors" aria-labelledby="realtors-title" className={`${styles.realtors} scroll-mt-32`}>
         <Container className="py-12 sm:py-16">
           <div className="grid items-end gap-4 md:grid-cols-[1fr_.85fr] md:gap-10">
             <div>
@@ -182,13 +182,13 @@ export default function Home() {
         <ServiceAssistant />
       </div>
 
-      <section aria-labelledby="consultation-title" className={`border-y ${rule} bg-[#c6d3c9]`}>
+      <section aria-labelledby="consultation-title" className={styles.closingPanel}>
         <Container className="flex flex-wrap items-center justify-between gap-5 py-10">
           <div>
             <h2 id="consultation-title" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">What happens after someone reaches out?</h2>
-            <p className="mt-2 text-[#17201b]">Tell us where inquiries come in and where follow-up gets stuck.</p>
+            <p className="mt-2 text-[#c6d3c9]">Tell us where inquiries come in and where follow-up gets stuck.</p>
           </div>
-          <Link className={action} href="/contact">{consultation}</Link>
+          <Link className={`${action} ${styles.inverseAction}`} href="/contact">{consultation}</Link>
         </Container>
       </section>
     </div>
