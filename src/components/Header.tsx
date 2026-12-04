@@ -33,12 +33,14 @@ export function Header() {
             );
           })}
           <Link href="/#ask-advantage" className="text-sm font-medium text-brand transition-colors hover:text-brand-deep">Ask Advantage</Link>
-          <Link
-            href="/contact"
-            className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-deep"
-          >
-            {pathname === "/" ? "Request an AI Consultation" : "Request an Evaluation"}
-          </Link>
+          {pathname !== "/" && (
+            <Link
+              href="/contact"
+              className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-deep"
+            >
+              Request an Evaluation
+            </Link>
+          )}
         </nav>
 
         <button

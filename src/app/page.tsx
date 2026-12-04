@@ -59,33 +59,29 @@ function ListingReplay() {
 export default function Home() {
   return (
     <div className={`${styles.home} bg-[#141816] text-[#f1f2ea] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#a3e5ad]`}>
-      <section aria-labelledby="home-title" className="border-b border-[#35443a]">
-        <Container className="grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+      <section aria-labelledby="home-title" className={styles.hero}>
+        <Container className={styles.heroGrid}>
           <div>
-            <h1 id="home-title" className="max-w-[16ch]">
-              AI consulting for businesses
-            </h1>
-            <p className={`${styles.heroCopy} mt-5 text-[#d2dcd3]`}>We build AI workflows that capture inquiries, process documents, and connect the tools your team already uses.</p>
-            <Link className={`${action} mt-6`} href="/contact">{consultation}</Link>
-            <nav aria-label="Explore Advantage" className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-              <a href="#capabilities" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">AI Consulting</a>
-              <a href="#commercial-real-estate" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">Commercial real estate</a>
-              <a href="#realtors" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">For realtors</a>
-              <a href="#client-work" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">Client work</a>
-            </nav>
+            <h1 id="home-title" className={styles.heroTitle}>AI consulting for businesses</h1>
+            <p className={styles.heroCopy}>We produce ads and build the AI workflows that capture inquiries and route them to your team.</p>
+            <Link className={action} href="/contact">{consultation}</Link>
           </div>
-          <figure>
-            <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-[#22372b]">
-              <Image
-                src="/images/production-and-ai-workflow.png"
-                alt="Broadcast microphone beside a workstation showing the steps of an automation workflow"
-                fill
-                sizes="(min-width: 1280px) 550px, (min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-                preload
-              />
-            </div>
-            <figcaption className="mt-2 text-sm text-[#b5c0b6]">Illustrative production and workflow setup</figcaption>
+          <figure aria-labelledby="cue-title" className={styles.cueSheet}>
+            <figcaption id="cue-title" className={styles.cueTitle}>Example: Catering inquiry</figcaption>
+            <dl>
+              <div className={styles.cueRow}>
+                <dt>On air</dt>
+                <dd>“Feeding a crowd on Friday?”</dd>
+              </div>
+              <div className={styles.cueRow}>
+                <dt>Inquiry received</dt>
+                <dd>Friday lunch, 24 guests</dd>
+              </div>
+              <div className={`${styles.cueRow} ${styles.cueNext}`}>
+                <dt>Next step</dt>
+                <dd>Restaurant team calls back</dd>
+              </div>
+            </dl>
           </figure>
         </Container>
       </section>
