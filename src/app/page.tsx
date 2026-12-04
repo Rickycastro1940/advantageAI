@@ -63,31 +63,31 @@ export default function Home() {
         <Container className={styles.heroGrid}>
           <div>
             <h1 id="home-title" className={styles.heroTitle}>AI consulting for businesses</h1>
-            <p className={styles.heroCopy}>We produce ads and build the AI workflows that capture inquiries and route them to your team.</p>
+            <p className={styles.heroCopy}>Advantage AI Solutions is an independent AI consulting company. We build AI agents and workflows that cut manual work and get requests to the right people faster.</p>
             <Link className={action} href="/contact">{consultation}</Link>
           </div>
           <figure aria-labelledby="cue-title" className={styles.cueSheet}>
-            <figcaption id="cue-title" className={styles.cueTitle}>Example: From radio ad to catering callback</figcaption>
+            <figcaption id="cue-title" className={styles.cueTitle}>Example: AI agent handles a catering inquiry</figcaption>
             <dl>
               <div className={styles.cueRow}>
-                <dt>Radio ad</dt>
+                <dt>AI agent</dt>
                 <dd>
-                  <strong>“Feeding a crowd on Friday?”</strong>
-                  <span>The ad sends listeners to the restaurant’s catering form.</span>
+                  <strong>“What date and how many guests?”</strong>
+                  <span>The AI agent asks a website visitor for the details needed to handle the request.</span>
                 </dd>
               </div>
               <div className={styles.cueRow}>
                 <dt>Inquiry received</dt>
                 <dd>
                   <strong>Friday lunch, 24 guests</strong>
-                  <span>The form collects the date, headcount, and callback number.</span>
+                  <span>The agent records the requested date, headcount, and callback number in one place.</span>
                 </dd>
               </div>
               <div className={`${styles.cueRow} ${styles.cueNext}`}>
                 <dt>Next step</dt>
                 <dd>
                   <strong>Restaurant team calls back</strong>
-                  <span>The workflow sends the request to the catering team to confirm availability.</span>
+                  <span>The agent routes the request to the catering team, which calls the customer to confirm availability.</span>
                 </dd>
               </div>
             </dl>
