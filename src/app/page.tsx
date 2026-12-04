@@ -64,7 +64,7 @@ export default function Home() {
           <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,.97fr)_minmax(0,1.03fr)] lg:gap-14">
             <div>
               <h1 id="home-title" className={styles.headline}>
-                AI consulting for <em>South Florida</em> businesses.
+                AI consulting for <em>Businesses</em>
               </h1>
               <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-[#445248] sm:text-lg">We build AI workflows that capture inquiries, process documents, and connect the tools your team already uses.</p>
               <Link className={`${action} mt-6`} href="/contact">{consultation}</Link>
