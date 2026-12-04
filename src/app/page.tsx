@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import styles from "./airtime-home.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui";
@@ -57,14 +58,14 @@ function ListingReplay() {
 
 export default function Home() {
   return (
-    <div className="bg-[#141816] text-[#f1f2ea] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#a3e5ad]">
+    <div className={`${styles.home} bg-[#141816] text-[#f1f2ea] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#a3e5ad]`}>
       <section aria-labelledby="home-title" className="border-b border-[#35443a]">
         <Container className="grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
           <div>
-            <h1 id="home-title" className="max-w-[16ch] font-display text-[clamp(2.5rem,5.1vw,4.75rem)] font-semibold leading-[1.03] tracking-[-.06em]">
-              AI consulting for South Florida businesses.
+            <h1 id="home-title" className="max-w-[16ch]">
+              AI consulting for businesses
             </h1>
-            <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-[#d2dcd3] sm:text-lg">We build AI workflows that capture inquiries, process documents, and connect the tools your team already uses.</p>
+            <p className={`${styles.heroCopy} mt-5 text-[#d2dcd3]`}>We build AI workflows that capture inquiries, process documents, and connect the tools your team already uses.</p>
             <Link className={`${action} mt-6`} href="/contact">{consultation}</Link>
             <nav aria-label="Explore Advantage" className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
               <a href="#capabilities" className="py-2 text-sm font-semibold text-[#a3e5ad] underline underline-offset-4">AI Consulting</a>
@@ -100,7 +101,7 @@ export default function Home() {
             {services.map(({ title, description, href }) => (
               <li key={title} className={`border-b ${rule}`}>
                 <Link href={href} className="block py-5 hover:text-[#a3e5ad]">
-                  <h3 className="font-display text-lg font-semibold underline decoration-[#607265] underline-offset-4">{title}</h3>
+                  <h3 className={`${styles.serviceName} underline decoration-[#607265] underline-offset-4`}>{title}</h3>
                   <p className="mt-1 max-w-[60ch] leading-relaxed text-[#b5c0b6]">{description}</p>
                 </Link>
               </li>
