@@ -1,0 +1,67 @@
+.home {
+  --editorial-serif: Georgia, "Times New Roman", serif;
+}
+
+.hero {
+  background-color: #f5f1e5;
+}
+
+.headline {
+  max-width: 14ch;
+  color: #16261c;
+  font-family: var(--editorial-serif);
+  font-size: clamp(2.9rem, 5.8vw, 5.65rem);
+  font-weight: 400;
+  letter-spacing: -.078em;
+  line-height: .96;
+  text-wrap: balance;
+}
+
+.headline em {
+  color: #28603d;
+  font-weight: 400;
+}
+
+.photoPlate {
+  position: relative;
+  min-width: 0;
+  padding: clamp(10px, 1.65vw, 24px);
+  background: #183728;
+  border-top: 6px solid #86a567;
+}
+
+.sectionNav {
+  border-top: 3px double #819483;
+}
+
+.home h2 {
+  font-family: var(--editorial-serif);
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+.home section[id="client-work"] article h3 {
+  font-family: var(--editorial-serif);
+  font-weight: 400;
+  letter-spacing: -.02em;
+}
+
+.financing a:focus-visible {
+  outline-color: #d8eab9;
+}
+
+.financeAction {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  color: #17251c;
+  background: #d8eab9;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.financeAction:hover {
+  background: #edf5da;
+}

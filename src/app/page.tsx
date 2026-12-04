@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import styles from "./editorial-home.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui";
@@ -57,19 +58,19 @@ function ListingReplay() {
 
 export default function Home() {
   return (
-    <div className="bg-[#faf9f3] text-[#17251c] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#397c55]">
-      <section aria-labelledby="home-title" className="border-b border-[#b8c4b8] bg-[#f3f1e7]">
+    <div className={`${styles.home} bg-[#faf9f3] text-[#17251c] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#397c55]`}>
+      <section aria-labelledby="home-title" className={`${styles.hero} border-b border-[#b8c4b8] bg-[#f3f1e7]`}>
         <Container className="py-10 sm:py-14 lg:py-16">
-          <div className="grid items-center gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-12">
+          <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,.97fr)_minmax(0,1.03fr)] lg:gap-14">
             <div>
-              <h1 id="home-title" className="max-w-[13ch] font-display text-[clamp(2.6rem,5.1vw,4.9rem)] font-semibold leading-[1.02] tracking-[-.068em]">
-                AI consulting for South Florida businesses.
+              <h1 id="home-title" className={styles.headline}>
+                AI consulting for <em>South Florida</em> businesses.
               </h1>
               <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-[#445248] sm:text-lg">We build AI workflows that capture inquiries, process documents, and connect the tools your team already uses.</p>
               <Link className={`${action} mt-6`} href="/contact">{consultation}</Link>
             </div>
-            <figure className="bg-[#dce6d8] p-2.5 sm:p-3">
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#c5d2c3]">
+            <figure className={styles.photoPlate}>
+              <div className="relative aspect-[5/4] overflow-hidden bg-[#c5d2c3] sm:aspect-[4/3]">
                 <Image
                   src="/images/production-and-ai-workflow.png"
                   alt="Broadcast microphone beside a workstation showing the steps of an automation workflow"
@@ -79,12 +80,12 @@ export default function Home() {
                   preload
                 />
               </div>
-              <figcaption className="flex justify-between gap-3 px-1 pt-2.5 pb-1 text-sm text-[#34473a]">
+              <figcaption className="px-1 pt-3 pb-1 text-sm leading-snug text-[#dce6d8]">
                 <span>Illustrative production and workflow setup</span>
               </figcaption>
             </figure>
           </div>
-          <nav aria-label="Explore Advantage" className="mt-8 flex flex-wrap gap-x-6 gap-y-1 border-t border-[#b8c4b8] pt-3 lg:mt-12">
+          <nav aria-label="Explore Advantage" className={`${styles.sectionNav} mt-9 flex flex-wrap gap-x-6 gap-y-1 pt-3 lg:mt-12`}>
             <a href="#capabilities" className="py-2 text-sm font-semibold text-[#235d3b] underline underline-offset-4">AI Consulting</a>
             <a href="#commercial-real-estate" className="py-2 text-sm font-semibold text-[#235d3b] underline underline-offset-4">Commercial real estate</a>
             <a href="#realtors" className="py-2 text-sm font-semibold text-[#235d3b] underline underline-offset-4">For realtors</a>
@@ -113,16 +114,16 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="commercial-real-estate" aria-labelledby="commercial-title" className="scroll-mt-32 border-y border-[#b8c4b8] bg-[#dce6d8]">
+      <section id="commercial-real-estate" aria-labelledby="commercial-title" className={`${styles.financing} scroll-mt-32 border-y border-[#b8c4b8] bg-[#183728] text-[#f3f1e7]`}>
         <Container className="grid items-center gap-7 py-12 sm:py-16 md:grid-cols-[1fr_1.05fr] md:gap-12">
           <div>
             <h2 id="commercial-title" className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Commercial real estate investment financing</h2>
-            <p className="mt-4 max-w-[50ch] leading-relaxed text-[#445248]">Buying, renovating, or refinancing an investment property? Tell us about the property and the funding you need. We can follow up about loan brokerage or a referral to a lending partner.</p>
+            <p className="mt-4 max-w-[50ch] leading-relaxed text-[#dae7d7]">Buying, renovating, or refinancing an investment property? Tell us about the property and the funding you need. We can follow up about loan brokerage or a referral to a lending partner.</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <Link className={action} href="/contact/financing">Ask about financing</Link>
-              <Link href="/services#real-estate-financing" className="text-sm font-semibold text-[#235d3b] underline underline-offset-4">About loan brokerage</Link>
+              <Link className={styles.financeAction} href="/contact/financing">Ask about financing</Link>
+              <Link href="/services#real-estate-financing" className="text-sm font-semibold text-[#d8eab9] underline underline-offset-4">About loan brokerage</Link>
             </div>
-            <p className="mt-4 text-sm text-[#4b5d50]">Lending partners determine eligibility and terms.</p>
+            <p className="mt-4 text-sm text-[#c5d9c5]">Lending partners determine eligibility and terms.</p>
           </div>
           <figure>
             <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-[#141816]">
@@ -134,7 +135,7 @@ export default function Home() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="mt-2 text-sm text-[#4b5d50]">Illustrative commercial property in South Florida</figcaption>
+            <figcaption className="mt-2 text-sm text-[#c5d9c5]">Illustrative commercial property in South Florida</figcaption>
           </figure>
         </Container>
       </section>
