@@ -478,3 +478,37 @@
     width: clamp(48px, 18vw, 78px);
   }
 }
+
+.hero {
+  color: #f5f6ee;
+  background: #17201b;
+  border-bottom-color: #476656;
+}
+
+.hero .heroCopy {
+  color: #d2e2d5;
+}
+
+.hero .cueSheet {
+  border-color: #618373;
+}
+
+.realtors {
+  color: #f5f6ee;
+  background: #17201b;
+  border-block: 1px solid #476656;
+}
+
+.realtors > div > div p,
+.realtors figcaption > span {
+  color: #d2e2d5;
+}
+
+.realtors .listingStrip li:not(:last-child) {
+  color: #17201b;
+}
+
+.home .hero :focus-visible,
+.home .realtors :focus-visible {
+  outline-color: #e2b76d;
+}

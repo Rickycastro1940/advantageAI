@@ -23,7 +23,7 @@ function CampaignImage({ file, alt, label, width, height }: {
 
 export function ClientProfiles() {
   return (
-    <section id="client-work" aria-labelledby="clients-title" className="scroll-mt-32 border-y border-[#c6d3c9] bg-[#f5f6ee]">
+    <section id="client-work" aria-labelledby="clients-title" className="scroll-mt-32 border-y border-[#a4b8aa] bg-[#dce6da]">
       <Container className="py-14 sm:py-20">
         <h2 id="clients-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Client work</h2>
         <p className="mt-3 max-w-[48ch] leading-relaxed text-[#17201b]">A Lauderhill auto shop’s oil-change campaign and a South Florida agent’s homebuyer flyers.</p>

@@ -64,7 +64,7 @@ export default function Home() {
           <div>
             <h1 id="home-title" className={styles.heroTitle}>AI consulting for businesses</h1>
             <p className={styles.heroCopy}>Advantage AI Solutions is an independent AI consulting company. We build AI agents and workflows that cut manual work and get requests to the right people faster.</p>
-            <Link className={action} href="/contact">{consultation}</Link>
+            <Link className={`${action} ${styles.inverseAction}`} href="/contact">{consultation}</Link>
           </div>
           <figure aria-labelledby="cue-title" className={styles.cueSheet}>
             <div className="relative aspect-[12/5] overflow-hidden border-b border-[#c6d3c9]/40 bg-[#17201b]">
