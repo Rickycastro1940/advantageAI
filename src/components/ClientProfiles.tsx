@@ -24,11 +24,11 @@ function CampaignImage({ file, alt, label, width, height }: {
 export function ClientProfiles() {
   return (
     <section id="client-work" aria-labelledby="clients-title" className="scroll-mt-32 border-y border-[#35443a] bg-[#1c2821]">
-      <Container className="py-12 sm:py-16">
+      <Container className="py-14 sm:py-20">
         <h2 id="clients-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Client work</h2>
-        <p className="mt-3 max-w-[48ch] leading-relaxed text-[#b5c0b6]">Campaigns for a Lauderhill auto shop and a South Florida real estate team.</p>
+        <p className="mt-3 max-w-[48ch] leading-relaxed text-[#b5c0b6]">A Lauderhill auto shop’s oil-change campaign and a South Florida agent’s homebuyer flyers.</p>
 
-        <article aria-labelledby="mobil1-profile" className="mt-8 grid items-center gap-6 border-t border-[#485c4e] py-8 md:grid-cols-[1.15fr_.85fr] md:gap-10">
+        <article aria-labelledby="mobil1-profile" className="mt-8 grid items-center gap-6 border-t border-[#485c4e] py-8 md:grid-cols-[1.3fr_.7fr] md:gap-12">
           <figure>
             <Image
               src={`${mediaPath}/mobil1-campaign.webp`}
@@ -54,8 +54,8 @@ export function ClientProfiles() {
           </div>
         </article>
 
-        <article aria-labelledby="barrett-profile" className="grid items-start gap-6 border-t border-[#485c4e] pt-8 md:grid-cols-[.72fr_1.28fr] md:items-center md:gap-10">
-          <figure className="w-full max-w-[300px] md:justify-self-center">
+        <article aria-labelledby="barrett-profile" className="grid items-start gap-6 border-t border-[#485c4e] pt-8 md:grid-cols-[1fr_.72fr] md:items-center md:gap-12">
+          <figure className="w-full max-w-[300px] md:col-start-2 md:row-start-1 md:justify-self-center">
             <Image
               src={`${mediaPath}/andre-barrett-portrait.webp`}
               alt="Andre Barrett in a blue suit, from his new-construction home tours campaign"
@@ -66,7 +66,7 @@ export function ClientProfiles() {
             />
             <figcaption className="mt-2 text-sm text-[#b5c0b6]">Andre Barrett from the home tour campaign</figcaption>
           </figure>
-          <div>
+          <div className="md:col-start-1 md:row-start-1">
             <h3 id="barrett-profile" className="font-display text-2xl font-semibold">Andre Barrett, The Barrett Group</h3>
             <p className="mt-1 text-sm text-[#b5c0b6]">South Florida real estate</p>
             <p className="mt-3 max-w-[55ch] leading-relaxed">Two campaign flyers for homebuyers, one promoting new-construction tours and one introducing the Hometown Heroes program.</p>

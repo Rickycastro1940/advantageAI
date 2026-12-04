@@ -123,3 +123,50 @@
     margin-top: 0;
   }
 }
+
+.consulting, .propertyFeature {
+  display: grid;
+  gap: clamp(26px, 5vw, 76px);
+  padding-block: clamp(46px, 7vw, 104px);
+}
+
+.propertyFeature {
+  align-items: center;
+}
+
+.serviceRow {
+  display: grid;
+  gap: 4px 22px;
+  padding-block: 19px;
+}
+
+.serviceRow p {
+  max-width: 52ch;
+}
+
+.serviceRow:hover h3 {
+  text-decoration-thickness: 2px;
+}
+
+.listingStrip {
+  gap: 1px;
+  border: 1px solid #587062;
+  background: #587062;
+}
+
+@media (min-width: 768px) {
+  .consulting {
+    grid-template-columns: minmax(0, .73fr) minmax(0, 1.27fr);
+  }
+
+  .propertyFeature {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .serviceRow {
+    grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+    align-items: baseline;
+  }
+}

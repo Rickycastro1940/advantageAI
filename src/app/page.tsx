@@ -27,21 +27,21 @@ function ListingReplay() {
         <h2 className="font-display text-lg font-semibold">From listing video to showing request</h2>
         <span className="text-sm text-[#b5c0b6]">Illustrative example</span>
       </figcaption>
-      <ol aria-label="Listing workflow" className="mt-3 grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
-        <li className="flex min-w-0 flex-col overflow-hidden rounded-sm bg-[#22372b]">
+      <ol aria-label="Listing workflow" className={`${styles.listingStrip} mt-3 grid md:grid-cols-[1.4fr_1fr_1fr]`}>
+        <li className="flex min-w-0 flex-col overflow-hidden bg-[#22372b]">
           <div className="relative min-h-44 flex-1 overflow-hidden bg-[#e0ded1]">
             <Image src="/images/miramar-listing.png" alt="Illustrative South Florida home with a shaded front porch and palms" fill sizes="(min-width: 1280px) 470px, (min-width: 768px) 40vw, 100vw" className="object-cover object-center" />
           </div>
           <h3 className="flex gap-2 px-4 py-3 text-sm font-semibold"><span className="text-[#a3e5ad]">01</span> Listing video</h3>
         </li>
-        <li className="flex min-w-0 flex-col rounded-sm border border-[#405448] bg-[#202a23]">
+        <li className="flex min-w-0 flex-col bg-[#202a23]">
           <div className="flex flex-1 flex-col justify-center gap-2 px-5 py-6 sm:px-6">
             <p className="text-sm text-[#b5c0b6]">Message from a buyer</p>
             <blockquote className="font-display text-xl font-medium leading-snug">“Can I see it Saturday?”</blockquote>
           </div>
           <h3 className="flex gap-2 border-t border-[#405448] px-4 py-3 text-sm font-semibold"><span className="text-[#a3e5ad]">02</span> Buyer inquiry</h3>
         </li>
-        <li className="flex min-w-0 flex-col rounded-sm bg-[#dcebdc] text-[#14231a]">
+        <li className="flex min-w-0 flex-col bg-[#dcebdc] text-[#14231a]">
           <div className="flex flex-1 flex-col justify-center px-5 py-6 sm:px-6">
             <p className="font-display text-xl font-semibold leading-snug">Showing request saved</p>
             <dl className="mt-3 space-y-1 text-sm text-[#345341]">
@@ -87,7 +87,7 @@ export default function Home() {
       </section>
 
       <section id="capabilities" aria-labelledby="consulting-title" className="scroll-mt-32">
-        <Container className="grid gap-8 py-14 sm:py-20 md:grid-cols-[.65fr_1.35fr] md:gap-14">
+        <Container className={styles.consulting}>
           <div>
             <h2 id="consulting-title" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">What we build</h2>
             <p className="mt-4 max-w-[35ch] leading-relaxed text-[#b5c0b6]">Start with a job your team does by hand. We’ll map what software can handle and where a person should make the call.</p>
@@ -96,7 +96,7 @@ export default function Home() {
           <ul className={`border-t ${rule}`}>
             {services.map(({ title, description, href }) => (
               <li key={title} className={`border-b ${rule}`}>
-                <Link href={href} className="block py-5 hover:text-[#a3e5ad]">
+                <Link href={href} className={styles.serviceRow}>
                   <h3 className={`${styles.serviceName} underline decoration-[#607265] underline-offset-4`}>{title}</h3>
                   <p className="mt-1 max-w-[60ch] leading-relaxed text-[#b5c0b6]">{description}</p>
                 </Link>
@@ -106,8 +106,8 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="commercial-real-estate" aria-labelledby="commercial-title" className="scroll-mt-32 border-b border-[#35443a] bg-[#22372b]">
-        <Container className="grid items-center gap-7 py-12 sm:py-16 md:grid-cols-[1fr_1.05fr] md:gap-12">
+      <section id="commercial-real-estate" aria-labelledby="commercial-title" className={`${styles.financing} scroll-mt-32 border-b border-[#35443a] bg-[#22372b]`}>
+        <Container className={styles.propertyFeature}>
           <div>
             <h2 id="commercial-title" className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Commercial real estate investment financing</h2>
             <p className="mt-4 max-w-[50ch] leading-relaxed text-[#d2dcd3]">Buying, renovating, or refinancing an investment property? Tell us about the property and the funding you need. We can follow up about loan brokerage or a referral to a lending partner.</p>
@@ -118,7 +118,7 @@ export default function Home() {
             <p className="mt-4 text-sm text-[#b5c0b6]">Lending partners determine eligibility and terms.</p>
           </div>
           <figure>
-            <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-[#141816]">
+            <div className="relative aspect-[3/2] overflow-hidden bg-[#141816]">
               <Image
                 src="/images/south-florida-commercial-property.png"
                 alt="One-story South Florida retail plaza with shaded storefronts and palm trees"
@@ -149,7 +149,7 @@ export default function Home() {
         <ServiceAssistant />
       </div>
 
-      <section aria-labelledby="consultation-title" className={`border-y ${rule} bg-[#22372b]`}>
+      <section aria-labelledby="consultation-title" className={`${styles.closing} border-y ${rule} bg-[#22372b]`}>
         <Container className="flex flex-wrap items-center justify-between gap-5 py-10">
           <div>
             <h2 id="consultation-title" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">What happens after someone reaches out?</h2>
