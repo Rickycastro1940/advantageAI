@@ -415,17 +415,36 @@
   color: #f5f6ee;
 }
 
-.orbitMark {
+.orbitBrand {
   position: absolute;
   top: 50%;
-  left: 19%;
+  left: 20%;
   display: grid;
-  width: clamp(58px, 9vw, 126px);
+  width: 36%;
+  justify-items: center;
+  gap: 4px;
+  color: #f5f6ee;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbitBrand span {
+  font-family: var(--home-display);
+  font-size: clamp(14px, 2.05vw, 26px);
+  font-weight: 600;
+  line-height: 1.02;
+  text-shadow: 0 2px 6px #091b14;
+}
+
+.orbitMark {
+  position: relative;
+  display: grid;
+  width: clamp(54px, 8.2vw, 112px);
+  max-width: 100%;
   aspect-ratio: 1;
   place-items: center;
   color: #a1d1ab;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 
 .orbitMark::before {
@@ -456,7 +475,6 @@
 
 @media (max-width: 480px) {
   .orbitMark {
-    left: 20%;
-    width: clamp(62px, 21vw, 100px);
+    width: clamp(48px, 18vw, 78px);
   }
 }

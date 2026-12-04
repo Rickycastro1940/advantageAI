@@ -76,8 +76,11 @@ export default function Home() {
                 className="object-cover object-[center_37%]"
                 preload
               />
-              <div className={styles.orbitMark} aria-hidden="true">
-                <LogoMark className={styles.orbitLogo} />
+              <div className={styles.orbitBrand}>
+                <div className={styles.orbitMark} aria-hidden="true">
+                  <LogoMark className={styles.orbitLogo} />
+                </div>
+                <span>Advantage AI<br /> Solutions</span>
               </div>
             </div>
             <figcaption id="cue-title" className={styles.cueTitle}>Example: AI agent handles a catering inquiry</figcaption>
