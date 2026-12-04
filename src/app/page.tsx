@@ -18,7 +18,6 @@ const services = [
 ];
 
 const action = "inline-flex min-h-12 items-center justify-center bg-[#174633] px-5 py-3 text-center text-sm font-bold text-[#f5f6ee] hover:bg-[#17201b]";
-const rule = "border-[#c6d3c9]";
 
 function ListingReplay() {
   return (
