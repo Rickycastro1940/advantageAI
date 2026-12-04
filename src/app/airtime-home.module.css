@@ -369,3 +369,48 @@
     left: -3px;
   }
 }
+
+.handoff {
+  border-top: 1px solid #c6d3c9;
+}
+
+.handoff summary {
+  min-height: 48px;
+  padding: 13px clamp(16px, 3vw, 32px);
+  color: #f5f6ee;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.handoff summary::marker {
+  color: #e2b76d;
+}
+
+.home .handoff summary:focus-visible {
+  outline-color: #e2b76d;
+  outline-offset: -4px;
+}
+
+.handoffBody {
+  padding: 4px clamp(16px, 3vw, 32px) 17px;
+  color: #d2e2d5;
+  font-size: 14px;
+}
+
+.handoffBody p {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.handoffBody dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 12px;
+  padding-block: 5px;
+  border-top: 1px solid #618373;
+}
+
+.handoffBody dd {
+  color: #f5f6ee;
+}

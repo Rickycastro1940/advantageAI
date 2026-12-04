@@ -100,6 +100,19 @@ export default function Home() {
                 </dd>
               </div>
             </dl>
+            <details className={styles.handoff}>
+              <summary>See what the catering team receives</summary>
+              <div className={styles.handoffBody}>
+                <p>Sample request</p>
+                <dl>
+                  <div><dt>Service</dt><dd>Friday lunch catering</dd></div>
+                  <div><dt>Guest count</dt><dd>24</dd></div>
+                  <div><dt>Callback number</dt><dd>Captured in the inquiry</dd></div>
+                  <div><dt>Assigned to</dt><dd>Catering team</dd></div>
+                  <div><dt>Status</dt><dd>Availability needs confirmation</dd></div>
+                </dl>
+              </div>
+            </details>
           </figure>
         </Container>
       </section>
