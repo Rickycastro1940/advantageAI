@@ -3,6 +3,7 @@ import styles from "./airtime-home.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui";
+import { LogoMark } from "@/components/Logo";
 import { ServiceAssistant } from "@/components/ServiceAssistant";
 import { ClientProfiles } from "@/components/ClientProfiles";
 
@@ -75,6 +76,9 @@ export default function Home() {
                 className="object-cover object-[center_37%]"
                 preload
               />
+              <div className={styles.orbitMark} aria-hidden="true">
+                <LogoMark className={styles.orbitLogo} />
+              </div>
             </div>
             <figcaption id="cue-title" className={styles.cueTitle}>Example: AI agent handles a catering inquiry</figcaption>
             <dl>
