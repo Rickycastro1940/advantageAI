@@ -253,3 +253,16 @@
     grid-template-columns: minmax(0, 1fr) minmax(160px, 25%);
   }
 }
+
+.cueRow dd strong {
+  font-weight: inherit;
+}
+
+.cueRow dd span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+}

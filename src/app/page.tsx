@@ -67,19 +67,28 @@ export default function Home() {
             <Link className={action} href="/contact">{consultation}</Link>
           </div>
           <figure aria-labelledby="cue-title" className={styles.cueSheet}>
-            <figcaption id="cue-title" className={styles.cueTitle}>Example: Catering inquiry</figcaption>
+            <figcaption id="cue-title" className={styles.cueTitle}>Example: From radio ad to catering callback</figcaption>
             <dl>
               <div className={styles.cueRow}>
-                <dt>On air</dt>
-                <dd>“Feeding a crowd on Friday?”</dd>
+                <dt>Radio ad</dt>
+                <dd>
+                  <strong>“Feeding a crowd on Friday?”</strong>
+                  <span>The ad sends listeners to the restaurant’s catering form.</span>
+                </dd>
               </div>
               <div className={styles.cueRow}>
                 <dt>Inquiry received</dt>
-                <dd>Friday lunch, 24 guests</dd>
+                <dd>
+                  <strong>Friday lunch, 24 guests</strong>
+                  <span>The form collects the date, headcount, and callback number.</span>
+                </dd>
               </div>
               <div className={`${styles.cueRow} ${styles.cueNext}`}>
                 <dt>Next step</dt>
-                <dd>Restaurant team calls back</dd>
+                <dd>
+                  <strong>Restaurant team calls back</strong>
+                  <span>The workflow sends the request to the catering team to confirm availability.</span>
+                </dd>
               </div>
             </dl>
           </figure>
