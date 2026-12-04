@@ -67,6 +67,16 @@ export default function Home() {
             <Link className={action} href="/contact">{consultation}</Link>
           </div>
           <figure aria-labelledby="cue-title" className={styles.cueSheet}>
+            <div className="relative aspect-[12/5] overflow-hidden border-b border-[#c6d3c9]/40 bg-[#17201b]">
+              <Image
+                src="/images/ai-agent-wireframe.webp"
+                alt=""
+                fill
+                sizes="(min-width: 1280px) 560px, (min-width: 860px) 46vw, 100vw"
+                className="object-cover object-[center_37%]"
+                preload
+              />
+            </div>
             <figcaption id="cue-title" className={styles.cueTitle}>Example: AI agent handles a catering inquiry</figcaption>
             <dl>
               <div className={styles.cueRow}>
