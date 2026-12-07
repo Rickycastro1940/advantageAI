@@ -197,6 +197,40 @@ export default function Home() {
       </section>
 
       <ClientProfiles />
+      <section id="website-partnership" aria-labelledby="website-title" className="scroll-mt-32 bg-[#17201b] text-[#f5f6ee]">
+        <Container className="grid gap-8 py-12 md:grid-cols-[4fr_5fr] md:gap-16 md:py-20">
+          <div>
+            <h2 id="website-title" className="max-w-[17ch]">Turn website visits into booked calls.</h2>
+            <p className="mt-4 max-w-[42ch]">When a buyer asks about a listing, your site can capture the inquiry, offer a showing time, and tell your team who needs a call.</p>
+            <Link href="/contact" className={`${action} ${styles.inverseAction} mt-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4`}>Request a strategy call</Link>
+          </div>
+          <div>
+            <dl className="divide-y divide-[#52675b] border-y border-[#52675b]">
+              {[
+                ["Build", "Give visitors a fast mobile site with one clear next step."],
+                ["Maintain", "We handle hosting, backups, security updates, and site edits."],
+                ["Market", "Reach local buyers through search, email, and campaign pages."],
+                ["Make it money", "Connect forms, booking, and your CRM so each lead gets a follow-up."],
+              ].map(([title, description]) => (
+                <div key={title} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-5">
+                  <dt className="text-lg font-semibold text-[#c1e9ca]">{title}</dt>
+                  <dd>{description}</dd>
+                </div>
+              ))}
+            </dl>
+            <details className="border-b border-[#52675b]">
+              <summary className="cursor-pointer py-4 font-semibold focus-visible:outline focus-visible:outline-2">How does the partnership work?</summary>
+              <p className="pb-5">We map the path to a sale, build and connect your tools, then launch and track inquiries. A one-time build covers setup. Monthly care covers updates, campaigns, and conversion reporting.</p>
+            </details>
+            <details className="border-b border-[#52675b]">
+              <summary className="cursor-pointer py-4 font-semibold focus-visible:outline focus-visible:outline-2">Can we use our current site?</summary>
+              <p className="pb-5">Often, yes. We review what you have first. If you need a new site, most builds take two to four weeks, depending on the integrations.</p>
+            </details>
+          </div>
+        </Container>
+      </section>
+
+
       <div className="[&_.assistant-showcase]:bg-none [&_.assistant-showcase]:!bg-[#17201b] [&_.assistant-showcase]:before:hidden [&_.assistant-card]:before:hidden [&_.assistant-card-heading]:bg-none [&_.assistant-card-heading]:!bg-[#174633]">
         <ServiceAssistant />
       </div>
