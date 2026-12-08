@@ -79,10 +79,10 @@ document.querySelector("#count").textContent = pending;
                 value = response.json()[spec["field"]]
                 if declared["type"] != spec["type"] or type(value) is not int:
                     raise ValueError("Response did not match the UI contract")
-                event = await call("publish", stage="verified", payload={
+                await call("publish", stage="verified", payload={
                     "status": response.status_code, "pending": value, "schema": declared["type"]
                 })
-                print(json.dumps(event))
+
 
 
 if __name__ == "__main__":

@@ -1,0 +1,20 @@
+name: Agent handoff container
+on:
+  push:
+    paths:
+      - 'examples/agent-handoff/**'
+      - '.github/workflows/agent-handoff.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the workers
+        run: docker build -t agent-handoff examples/agent-handoff
+      - name: Verify the contract in an isolated container
+        run: |
+          docker run --rm --network none agent-handoff > receipt.json
+          jq -e 'map(.stage) == ["contract","endpoint","verified"] and .[2].payload == {"status":200,"pending":3,"schema":"integer"}' receipt.json

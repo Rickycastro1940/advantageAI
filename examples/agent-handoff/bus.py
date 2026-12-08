@@ -1,9 +1,11 @@
 """Ephemeral event log shared by three local worker processes."""
 import asyncio
+from time import monotonic
 
 from mcp.server.fastmcp import FastMCP
 
 bus = FastMCP("Advantage handoff", stateless_http=True, json_response=True)
+started = monotonic()
 events = []
 changed = asyncio.Condition()
 
@@ -20,7 +22,7 @@ async def publish(stage: str, payload: dict) -> dict:
                 return event
         if len(events) >= len(stages) or stage != stages[len(events)]:
             raise ValueError("Unexpected stage")
-        event = {"sequence": len(events) + 1, "stage": stage, "payload": payload}
+        event = {"sequence": len(events) + 1, "stage": stage, "elapsed_ms": round((monotonic() - started) * 1000), "payload": payload}
         events.append(event)
         changed.notify_all()
         return event
