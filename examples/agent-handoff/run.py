@@ -21,9 +21,10 @@ with ExitStack() as cleanup, socket.socket() as sock:
     server = launch("-m", "uvicorn", "bus:app", "--fd", str(sock.fileno()),
                     "--log-level", "warning", pass_fds=(sock.fileno(),))
     url = f"http://127.0.0.1:{port}/mcp"
+    observer = launch("observe.py", url, stdout=subprocess.PIPE, text=True)
     workers = [launch("worker.py", role, url, stdout=subprocess.PIPE, text=True)
                for role in ["devops", "backend", "frontend"]]
-    for worker in workers:
+    for worker in [*workers, observer]:
         out, _ = worker.communicate(timeout=35)
         if worker.returncode:
             raise RuntimeError("Worker failed")

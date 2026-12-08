@@ -1,9 +1,30 @@
-{
-  "sequence": 3,
-  "stage": "verified",
-  "payload": {
-    "status": 200,
-    "pending": 3,
-    "schema": "integer"
+[
+  {
+    "sequence": 1,
+    "stage": "contract",
+    "elapsed_ms": 57,
+    "payload": {
+      "path": "/queue",
+      "field": "pending",
+      "type": "integer"
+    }
+  },
+  {
+    "sequence": 2,
+    "stage": "endpoint",
+    "elapsed_ms": 100,
+    "payload": {
+      "port": 60260
+    }
+  },
+  {
+    "sequence": 3,
+    "stage": "verified",
+    "elapsed_ms": 110,
+    "payload": {
+      "status": 200,
+      "pending": 3,
+      "schema": "integer"
+    }
   }
-}
+]
