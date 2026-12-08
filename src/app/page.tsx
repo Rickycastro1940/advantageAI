@@ -131,6 +131,7 @@ export default function Home() {
             <div>
               <p>Start with a job your team does by hand. We’ll map what software can handle and where a person should make the call.</p>
               <p>Based in Miramar, we pair AI engineering with 20+ years in advertising, radio, and media production.</p>
+              <Link href="/agent-lab" className="mt-4 inline-block font-semibold underline underline-offset-4">Explore two agent workflows</Link>
             </div>
           </div>
           <ul className={styles.serviceRail}>

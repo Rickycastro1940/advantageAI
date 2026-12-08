@@ -1,0 +1,9 @@
+{
+  "sequence": 3,
+  "stage": "verified",
+  "payload": {
+    "status": 200,
+    "pending": 3,
+    "schema": "integer"
+  }
+}
