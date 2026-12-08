@@ -10,6 +10,26 @@ const primary = "min-h-11 bg-[#174633] px-4 py-2 font-semibold text-white";
 type Phase = "idle" | "review" | "applied" | "declined";
 type Plan = { version: number; from: number; to: number };
 
+function LookupResults({ before, after, applied }: { before: number; after: number; applied?: boolean }) {
+  return <details className="my-4 border-y border-[#abb9ad]">
+    <summary className="cursor-pointer py-3 font-semibold">{applied ? "Inspect replay results" : "Compare the six lookups"}</summary>
+    <table className="mb-4 w-full table-fixed text-left text-sm tabular-nums">
+      <caption className="pb-3 text-left">{applied ? "Synthetic replay" : "Projected outcomes"} · A lookup finishing exactly at the limit succeeds.</caption>
+      <thead><tr className="border-b border-[#abb9ad]">
+        <th scope="col" className="py-2">Lookup</th>
+        <th scope="col">Duration</th><th scope="col">At {before}s</th><th scope="col">At {after}s</th>
+      </tr></thead>
+      <tbody>{sample.map((seconds, i) => <tr key={i} className="border-b border-[#d6ddd5]">
+        <th scope="row" className="py-2 font-normal">#{i + 1}</th><td>{seconds}s</td>
+        <td>{seconds <= before ? "Finished" : "Timed out"}</td>
+        <td className={seconds > before && seconds <= after ? "font-semibold text-[#174633]" : ""}>
+          {seconds <= after ? "Finished" : "Timed out"}
+        </td>
+      </tr>)}</tbody>
+    </table>
+  </details>;
+}
+
 export function Approval() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [active, setActive] = useState(baseline);
@@ -63,7 +83,7 @@ export function Approval() {
       <p className="border-b border-[#abb9ad] pb-3 font-semibold" role="status">Active booking timeout · {active} seconds</p>
       {phase === "idle" && <button className={primary + " mt-4"} onClick={start}>Read logs and draft a patch</button>}
       {phase === "review" && <>
-        <p className="my-4">Lookups took {sample.join(", ")} seconds. With the current limit, {remaining} of {sample.length} time out.</p>
+        <p className="my-4">With the current limit, {remaining} of {sample.length} lookups time out.</p>
         <label className="block font-semibold" htmlFor="timeout">Proposed timeout</label>
         <select id="timeout" className="mt-1 min-h-11 border bg-white px-3 text-[#17201b]" value={draft} onChange={e => setDraft(Number(e.target.value))}>
           {defaults.filter(n => n > active).map(n => <option key={n} value={n}>{n} seconds</option>)}
@@ -73,6 +93,7 @@ export function Approval() {
           <pre className="my-3 whitespace-pre-wrap text-sm">{`− booking_timeout: ${plan.from}s\n+ booking_timeout: ${draft}s`}</pre>
           <p>{draft >= 7 ? "Higher" : "Moderate"} wait-time risk. A stalled lookup could hold a customer for {draft - active} extra seconds. Projected timeouts fall from {remaining} to {misses(draft)} in this sample.</p>
         </div>
+        <LookupResults before={plan.from} after={draft} />
         <div className="flex flex-wrap items-center gap-4">
           {revised ? <button className={primary} onClick={() => review(draft)}>Review revised plan</button>
             : <button className={primary} onClick={() => decide(true)}>Approve plan {plan.version} and replay</button>}
@@ -83,6 +104,7 @@ export function Approval() {
         <h3 className="text-xl font-semibold">{phase === "applied" ? "Replay complete" : "Change declined"}</h3>
         <p className="mt-1">{phase === "declined" ? `Execution stopped. The active limit is ${active} seconds.`
           : `Plan ${plan.version} ran at ${active} seconds. ${sample.length - remaining} of six lookups finished within the limit.`}</p>
+        {phase === "applied" && <LookupResults before={plan.from} after={active} applied />}
         {phase === "applied" && remaining > 0 && <div className="mt-4 border-l-2 border-[#598868] pl-4">
           <p>The slowest lookup took {Math.max(...sample)} seconds. The workflow can draft a follow-up using that limit.</p>
           <button className="min-h-11 font-semibold underline" onClick={() => review(Math.max(...sample))}>Draft follow-up plan</button>
