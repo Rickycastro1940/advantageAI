@@ -7,20 +7,23 @@ const intents = ["report", "chart", "investigate"] as const;
 type Intent = typeof intents[number];
 
 const classify = unstable_cache(async (index: number): Promise<Intent> => {
-  const token = process.env.AI_GATEWAY_API_KEY || await getVercelOidcToken();
+  const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || await getVercelOidcToken();
   const response = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: "openai/gpt-4o-mini", max_tokens: 12, temperature: 0,
+      model: "recursive/flint-v1.1", max_tokens: 300, temperature: 0,
       messages: [
         { role: "system", content: "Return one word. report for a written summary, chart for a plot, investigate for identifying an anomalous hour." },
         { role: "user", content: questions[index] },
       ],
     }),
-    signal: AbortSignal.timeout(6500),
+    signal: AbortSignal.timeout(15000),
   });
-  if (!response.ok) throw new Error("Router unavailable");
+  if (!response.ok) {
+    console.warn("Agent lab gateway status", response.status);
+    throw new Error("Router unavailable");
+  }
   const choice = (await response.json()).choices?.[0]?.message?.content?.trim().toLowerCase();
   if (!intents.includes(choice)) throw new Error("Unknown route");
   return choice;
