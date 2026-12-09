@@ -6,9 +6,9 @@ export const site = {
   name: "Advantage AI Solutions",
   shortName: "Advantage AI",
   url: "https://advantageaisolutions.pro",
-  tagline: "AI engineering and media production in South Florida.",
+  tagline: "Marketing and media for AI companies, plus AI consulting for South Florida businesses.",
   description:
-    "Advantage AI Solutions pairs 20+ years in advertising, radio, and media production with AI engineering for South Florida businesses and real estate.",
+    "Marketing and media for AI companies, plus AI consulting for South Florida businesses. Based in Miramar, Florida.",
 
   email: "info@advantageaisolutions.pro",
   phone: "+1 (954) 931-3745" as string,

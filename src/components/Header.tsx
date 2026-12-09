@@ -13,7 +13,7 @@ export function Header() {
 
   return (
     <header className="site-header border-b border-line/80 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
         <Logo />
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
@@ -24,15 +24,15 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`text-sm font-medium transition-colors ${
-                  active ? "text-ink" : "text-muted hover:text-ink"
+                className={`text-[15px] font-medium transition-colors ${
+                  active ? "text-ink" : "text-[#b9cdbf] hover:text-ink"
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
-          <Link href="/#ask-advantage" className="text-sm font-medium text-brand transition-colors hover:text-brand-deep">Ask Advantage</Link>
+          <Link href="/#ask-advantage" className="text-[15px] font-medium text-brand transition-colors hover:text-brand-deep">Ask Advantage</Link>
           {pathname !== "/" && (
             <Link
               href="/contact"

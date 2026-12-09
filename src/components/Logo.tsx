@@ -9,15 +9,11 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   );
 }
 
-export function Logo({ inverted = false }: { inverted?: boolean }) {
+export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Advantage AI Solutions home">
-      <LogoMark />
-      <span
-        className={`font-display text-[15px] font-bold leading-[1.05] ${
-          inverted ? "text-white" : "text-brand-deep"
-        }`}
-      >
+    <Link href="/" className="flex items-center gap-3" aria-label="Advantage AI Solutions home">
+      <LogoMark className="h-10 w-10" />
+      <span className="font-display text-base font-bold leading-[1.05] text-brand">
         Advantage
         <br />
         AI Solutions
