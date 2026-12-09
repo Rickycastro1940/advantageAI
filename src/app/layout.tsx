@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { site } from "@/lib/site";
 
-export const viewport: Viewport = { themeColor: "#141816" };
+export const viewport: Viewport = { themeColor: "#070b09" };
 
 export const metadata: Metadata = {
   appleWebApp: { capable: true, title: site.shortName },

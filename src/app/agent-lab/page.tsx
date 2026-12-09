@@ -9,7 +9,7 @@ export const metadata = { title: "Agent workflow demos", alternates: { canonical
 export default function AgentLab() {
   return <div className="bg-[#f5f6ee] text-[#17201b]">
     <header className="bg-[#17201b] py-12 text-[#f5f6ee] md:py-20"><Container>
-      <Link href="/#capabilities" className="underline underline-offset-4">AI consulting</Link>
+      <Link href="/#consulting" className="underline underline-offset-4">AI consulting</Link>
       <h1 className="mt-6 max-w-[18ch] font-display text-4xl font-semibold leading-tight md:text-6xl">See how agents share the work.</h1>
       <p className="mt-4 max-w-prose">Follow a booking error from first signal to report. Inspect a shared work queue, then decide whether to approve a booking change.</p>
     </Container></header>

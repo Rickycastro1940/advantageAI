@@ -14,7 +14,7 @@ const topics = [
   {
     matches: (message: string) =>
       /\b(?:client (?:work|profiles?|campaigns?)|campaign examples?|mobil\s*1|lube express|andre barrett|barrett group)\b/i.test(message),
-    answer: "The Client Work section shows two examples: a still ad and a short motion spot for Mobil 1 Lube Express in Lauderhill, and two homebuyer campaign flyers for Andre Barrett of The Barrett Group. The homepage shows the client images, with the motion spot and full real estate flyers available in each profile.",
+    answer: "The Client Work section describes two South Florida examples. Mobil 1 Lube Express in Lauderhill has a still ad and a vertical motion spot for the shop’s oil-change service. Andre Barrett of The Barrett Group has two homebuyer campaign flyers, one for new-construction tours and one for the Hometown Heroes program. These are local-business projects, not AI-company work.",
     sources: [{ title: "Client work", path: "/#client-work" }],
   },
   {
@@ -24,6 +24,30 @@ const topics = [
     answer: "Advantage helps realtors turn listing footage into short videos and set up a way to capture showing requests in one place. In the homepage example, the buyer’s request goes to the agent, who confirms the showing time. You can request a consultation to talk through the tools your team uses.",
     sources: [
       { title: "Listing workflow example", path: "/#listing-example" },
+      { title: "Request an AI Consultation", path: "/contact" },
+    ],
+  },
+  {
+    matches: (message: string) =>
+      /\b(?:outdoor(?: advertising)?|billboards?|bus benches|building displays?|liaison)\b/i.test(message),
+    answer: "Advantage AI is the liaison between you and the outdoor advertising company for billboards, bus benches, and building displays. Advantage helps plan the placement, prepare the creative, and coordinate the booking. The media company provides the signs, benches, and walls. Advantage AI does not own or operate outdoor media. Availability, specs, approvals, and pricing come from the outdoor advertising company and are set per project.",
+    sources: [{ title: "Outdoor advertising", path: "/#outdoor" }],
+  },
+  {
+    matches: (message: string) =>
+      /\b(?:creative kits?|launch kit|pitch deck|swag|merch|booth visuals?|lanyards?)\b/i.test(message),
+    answer: "Advantage AI makes creative kits for AI companies: a Launch Kit, a Pitch + Story Deck, an Event Kit, a Swag Kit, and a monthly creative retainer. Pick one kit for a launch or an event, or keep a steady flow of assets going each month. Scope is agreed up front. Pricing is set per project.",
+    sources: [
+      { title: "Creative kits", path: "/#offer" },
+      { title: "Request an AI Consultation", path: "/contact" },
+    ],
+  },
+  {
+    matches: (message: string) =>
+      /\b(?:pric(?:e|es|ing)|cost|how much does)\b/i.test(message),
+    answer: "Pricing is set per project. Tell Advantage what you are launching and the team will scope it. Advantage does not publish package prices. For outdoor placements, availability, specs, approvals, and pricing come from the outdoor advertising company.",
+    sources: [
+      { title: "Creative kits", path: "/#offer" },
       { title: "Request an AI Consultation", path: "/contact" },
     ],
   },
