@@ -150,12 +150,12 @@ const robotaxiChannels = [
 const robotaxiConcepts = [
   {
     src: "/images/robotaxi/wrap-concept.png",
-    alt: "Concept illustration of a generic sedan with a sample door wrap. Not a Tesla, Waymo, or Uber vehicle.",
+    alt: "Concept mockup of an Advantage AI vehicle wrap on a dark green sedan on a Brickell street. Not a Tesla, Waymo, or Uber vehicle.",
     caption: "Vehicle wrap",
   },
   {
     src: "/images/robotaxi/cabin-screen-concept.png",
-    alt: "Concept illustration of a sample advertisement on a seatback tablet. Not a Tesla, Waymo, or Uber screen.",
+    alt: "Concept mockup of an in-cabin screen ad reading Meet your AI teammate. Not a Tesla, Waymo, or Uber screen.",
     caption: "In-cabin screen",
   },
 ];
@@ -342,7 +342,7 @@ export default function Home() {
             <div className={styles.concepts} role="group" aria-describedby="robotaxi-disclaimer">
               {robotaxiConcepts.map((item) => (
                 <figure key={item.src}>
-                  <Image src={item.src} alt={item.alt} width={1600} height={1000} sizes="(min-width: 860px) 560px, 100vw" className={styles.conceptImage} />
+                  <Image src={item.src} alt={item.alt} width={1280} height={720} sizes="(min-width: 860px) 560px, min(100vw, 1280px)" className={styles.conceptImage} />
                   <figcaption>{item.caption}</figcaption>
                 </figure>
               ))}
