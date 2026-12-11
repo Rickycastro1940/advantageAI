@@ -124,6 +124,42 @@ const outdoorTies = [
   "Matching social posts and web page",
 ];
 
+const robotaxiChannels = [
+  {
+    n: "01",
+    title: "Digital car-top screens",
+    body: "Screens on rideshare vehicles, visible to people on the street. The media company provides the screens. We plan the message and prepare the creative.",
+  },
+  {
+    n: "02",
+    title: "In-car tablet screens",
+    body: "Tablet screens inside rideshare vehicles, in front of the rider during the trip. We design the ad to the screen specs.",
+  },
+  {
+    n: "03",
+    title: "Uber in-app Journey Ads",
+    body: "Placements inside the Uber app during a ride. Uber sells the placement. We help shape the message and prepare the creative.",
+  },
+  {
+    n: "04",
+    title: "Outdoor near pickup areas",
+    body: "Billboards, bus benches and building displays near robotaxi pickup areas in Brickell, Wynwood, Downtown and South Beach.",
+  },
+];
+
+const robotaxiConcepts = [
+  {
+    src: "/images/robotaxi/wrap-concept.png",
+    alt: "Concept illustration of a generic sedan with a sample door wrap. Not a Tesla, Waymo, or Uber vehicle.",
+    caption: "Vehicle wrap",
+  },
+  {
+    src: "/images/robotaxi/cabin-screen-concept.png",
+    alt: "Concept illustration of a sample advertisement on a seatback tablet. Not a Tesla, Waymo, or Uber screen.",
+    caption: "In-cabin screen",
+  },
+];
+
 const reasons = [
   {
     title: "AI engineering in-house",
@@ -282,6 +318,40 @@ export default function Home() {
             <div className={`${styles.callout} ${styles.calloutSolid}`}>
               <p><strong>You deal with us. We deal with the media company.</strong> Availability, specs, approvals and pricing come from the outdoor advertising company and are set per project. Advantage AI is an independent liaison and does not own or operate outdoor media.</p>
               <a className={styles.btn} href={outdoorMail}>Ask about outdoor advertising</a>
+            </div>
+          </Container>
+        </section>
+
+        <section id="robotaxi" aria-labelledby="robotaxi-title" className={`${styles.section} ${styles.alt}`}>
+          <Container>
+            <p className={styles.tag}>Robotaxi and Cybercab</p>
+            <h2 id="robotaxi-title">Reach riders near <em>Miami robotaxis.</em></h2>
+            <p className={styles.intro}>Tesla Cybercab rides launched in Miami on December 10, 2026, and Waymo also runs in Miami. Tesla has no public advertising program for Cybercab or Robotaxi yet. Advantage AI can help AI companies reach riders now through rideshare media. We act as the liaison and handle strategy and creative.</p>
+            <div className={`${styles.cards} ${styles.cols2}`}>
+              {robotaxiChannels.map((channel) => (
+                <article key={channel.n} className={styles.card}>
+                  <p className={styles.num}>{channel.n}</p>
+                  <h3>{channel.title}</h3>
+                  <p>{channel.body}</p>
+                </article>
+              ))}
+            </div>
+
+            <h3 className={styles.blockTitle}>Concept mockups</h3>
+            <p className={styles.tiesCopy}>A vehicle wrap and an in-cabin screen ad. Campaign art is designed to the specs for each placement.</p>
+            <div className={styles.concepts} role="group" aria-describedby="robotaxi-disclaimer">
+              {robotaxiConcepts.map((item) => (
+                <figure key={item.src}>
+                  <Image src={item.src} alt={item.alt} width={1600} height={1000} sizes="(min-width: 860px) 560px, 100vw" className={styles.conceptImage} />
+                  <figcaption>{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p id="robotaxi-disclaimer" className={styles.disclaimer}>Concept visuals. Not affiliated with or endorsed by Tesla, Waymo or Uber.</p>
+
+            <div className={`${styles.callout} ${styles.calloutSolid}`}>
+              <p><strong>You deal with us. We deal with the media companies.</strong> These plans use rideshare screens, Uber in-app Journey Ads and outdoor placements. Advantage AI does not sell advertising on Tesla or Waymo vehicles. Availability, specs, approvals and pricing come from each media company and are set per project.</p>
+              <Link className={styles.btn} href="/contact">Request a robotaxi media plan</Link>
             </div>
           </Container>
         </section>

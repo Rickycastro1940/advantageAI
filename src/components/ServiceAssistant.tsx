@@ -8,6 +8,7 @@ const CHAT_URL = "/api/ask-advantage";
 const suggestions = [
   { label: "Creative kits", question: "What creative kits do you make for AI companies?" },
   { label: "Outdoor advertising", question: "Can you help with billboards, bus benches, or building displays?" },
+  { label: "Robotaxi media", question: "Can you help an AI company reach riders near Miami robotaxis?" },
   { label: "Realtor follow-up", question: "Can you help a realtor follow up on showing requests from a listing video?" },
   { label: "Client work", question: "Can I see examples of your client work?" },
   { label: "Commercial financing", question: "Can I ask about financing a commercial property?" },
@@ -88,7 +89,7 @@ export function ServiceAssistant() {
       <div className="assistant-intro">
   
         <h2 id="assistant-heading" className="mt-4 text-3xl font-semibold text-ink sm:text-4xl">Ask Advantage</h2>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-soft">Ask about creative kits, outdoor advertising, realtor follow-up, client campaigns, financing, or the tools your team uses. Answers link to the relevant pages.</p>
+        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-soft">Ask about creative kits, outdoor advertising, robotaxi media, realtor follow-up, client campaigns, financing, or the tools your team uses. Answers link to the relevant pages.</p>
       </div>
       <div className="assistant-card min-w-0 overflow-hidden rounded-2xl border border-line bg-white">
         <div className="assistant-card-heading flex items-center gap-3 border-b border-line px-5 py-5 sm:px-7">

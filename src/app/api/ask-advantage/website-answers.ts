@@ -29,6 +29,15 @@ const topics = [
   },
   {
     matches: (message: string) =>
+      /\b(?:robotaxis?|cybercabs?|rideshare|journey ads|car-tops?|in-car tablets?|in-cabin|vehicle wraps?)\b/i.test(message),
+    answer: "Tesla Cybercab rides launched in Miami on December 10, 2026, and Waymo also runs in Miami. Tesla has no public advertising program for Cybercab or Robotaxi yet. Advantage AI can help AI companies reach riders now through rideshare media: digital car-top screens, in-car tablet screens, Uber in-app Journey Ads, and outdoor placements near robotaxi pickup areas in Brickell, Wynwood, Downtown and South Beach. Advantage acts as the liaison and handles strategy and creative. Advantage is not affiliated with or endorsed by Tesla, Waymo or Uber, and does not sell advertising on Tesla or Waymo vehicles. Pricing is set per project.",
+    sources: [
+      { title: "Robotaxi and Cybercab", path: "/#robotaxi" },
+      { title: "Request a robotaxi media plan", path: "/contact" },
+    ],
+  },
+  {
+    matches: (message: string) =>
       /\b(?:outdoor(?: advertising)?|billboards?|bus benches|building displays?|liaison)\b/i.test(message),
     answer: "Advantage AI is the liaison between you and the outdoor advertising company for billboards, bus benches, and building displays. Advantage helps plan the placement, prepare the creative, and coordinate the booking. The media company provides the signs, benches, and walls. Advantage AI does not own or operate outdoor media. Availability, specs, approvals, and pricing come from the outdoor advertising company and are set per project.",
     sources: [{ title: "Outdoor advertising", path: "/#outdoor" }],
