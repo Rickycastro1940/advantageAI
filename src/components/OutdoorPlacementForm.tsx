@@ -8,6 +8,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 const areas = [
   "I-95",
+  "Florida's Turnpike",
   "I-595",
   "US-1",
   "Fort Lauderdale",

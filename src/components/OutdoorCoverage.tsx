@@ -27,6 +27,15 @@ const places: Place[] = [
     labelSide: "left",
   },
   {
+    id: "turnpike",
+    name: "Florida's Turnpike",
+    county: "Both counties",
+    note: "The Turnpike through Broward and Miami-Dade, west of I-95. A billboard corridor for a short line people read at speed.",
+    x: 112,
+    y: 360,
+    labelSide: "left",
+  },
+  {
     id: "i-595",
     name: "I-595",
     county: "Broward",
@@ -138,7 +147,7 @@ const places: Place[] = [
     name: "Coral Gables",
     county: "Miami-Dade",
     note: "Miracle Mile and the streets around it, west of the coast.",
-    x: 124,
+    x: 140,
     y: 496,
     labelSide: "left",
   },
@@ -226,10 +235,12 @@ export function OutdoorCoverage() {
               strokeOpacity="0.5"
             />
 
+            <path d="M112 58v470" stroke={road("turnpike")} strokeWidth={roadWidth("turnpike")} strokeDasharray="2 7" fill="none" />
             <path d="M150 58v460" stroke={road("i-95")} strokeWidth={roadWidth("i-95")} strokeDasharray="6 5" fill="none" />
             <path d="M112 168H300" stroke={road("i-595")} strokeWidth={roadWidth("i-595")} fill="none" />
             <path d="M210 58c8 70 14 150 8 240-4 70-8 130-18 190" stroke={road("us-1")} strokeWidth={roadWidth("us-1")} fill="none" />
             <path d="M220 404h110" stroke="#4ade80" strokeOpacity="0.55" fill="none" />
+            <text x="40" y="210" textAnchor="middle" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700" transform="rotate(-90 40 210)">Turnpike</text>
             <text x="108" y="90" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700">I-95</text>
             <text x="112" y="160" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700">I-595</text>
             <text x="236" y="78" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700">US-1</text>
