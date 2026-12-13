@@ -193,7 +193,7 @@ function Groups({
 export function OutdoorCoverage() {
   const [active, setActive] = useState("fort-lauderdale");
   const place = places.find((item) => item.id === active) ?? places[0];
-  const road = (id: string) => (active === id ? "#eef7f0" : "rgba(74, 222, 128, 0.8)");
+  const road = (id: string) => (active === id ? "#cfe960" : "rgba(207, 233, 96, 0.72)");
   const roadWidth = (id: string) => (active === id ? 4 : 2);
 
   return (
@@ -209,29 +209,29 @@ export function OutdoorCoverage() {
             <path
               d="M100 44h150c18 16 28 48 26 84l6 48c4 28-10 52-22 70H108l-10-78 2-90z"
               fill="#163628"
-              stroke="#4ade80"
+              stroke="#cfe960"
               strokeOpacity="0.5"
             />
             <path
               d="M98 246h162c14 36 18 78 6 124l-16 70c-16 40-40 72-70 96l-48 10-16-70-8-110 10-80z"
               fill="#10281c"
-              stroke="#4ade80"
+              stroke="#cfe960"
               strokeOpacity="0.5"
             />
-            <path d="M98 246h162" stroke="#86efac" strokeDasharray="4 5" />
-            <text x="168" y="64" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700" letterSpacing="1.4">BROWARD</text>
-            <text x="112" y="268" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700" letterSpacing="1.4">MIAMI-DADE</text>
+            <path d="M98 246h162" stroke="#cfe960" strokeDasharray="4 5" />
+            <text x="168" y="64" fill="#cfe960" fontFamily={face} fontSize="11" fontWeight="700" letterSpacing="1.4">BROWARD</text>
+            <text x="112" y="268" fill="#cfe960" fontFamily={face} fontSize="11" fontWeight="700" letterSpacing="1.4">MIAMI-DADE</text>
 
             <path
               d="M308 70c20-8 42 8 44 36 2 34-8 62-14 78-12 10-30 4-36-12-8-24-4-74 6-102z"
               fill="#163628"
-              stroke="#4ade80"
+              stroke="#cfe960"
               strokeOpacity="0.5"
             />
             <path
               d="M318 300c22-6 40 18 38 52-2 40-10 78-18 108-12 18-34 12-42-8-6-30 0-100 22-152z"
               fill="#10281c"
-              stroke="#4ade80"
+              stroke="#cfe960"
               strokeOpacity="0.5"
             />
 
@@ -239,12 +239,12 @@ export function OutdoorCoverage() {
             <path d="M150 58v460" stroke={road("i-95")} strokeWidth={roadWidth("i-95")} strokeDasharray="6 5" fill="none" />
             <path d="M112 168H300" stroke={road("i-595")} strokeWidth={roadWidth("i-595")} fill="none" />
             <path d="M210 58c8 70 14 150 8 240-4 70-8 130-18 190" stroke={road("us-1")} strokeWidth={roadWidth("us-1")} fill="none" />
-            <path d="M220 404h110" stroke="#4ade80" strokeOpacity="0.55" fill="none" />
-            <text x="40" y="210" textAnchor="middle" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700" transform="rotate(-90 40 210)">Turnpike</text>
-            <text x="108" y="90" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700">I-95</text>
-            <text x="112" y="160" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700">I-595</text>
-            <text x="236" y="78" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700">US-1</text>
-            <text x="332" y="68" fill="#86efac" fontFamily={face} fontSize="11" fontWeight="700">A1A</text>
+            <path d="M220 404h110" stroke="#cfe960" strokeOpacity="0.55" fill="none" />
+            <text x="40" y="210" textAnchor="middle" fill="#cfe960" fontFamily={face} fontSize="11" fontWeight="700" transform="rotate(-90 40 210)">Turnpike</text>
+            <text x="108" y="90" fill="#cfe960" fontFamily={face} fontSize="11" fontWeight="700">I-95</text>
+            <text x="112" y="160" fill="#cfe960" fontFamily={face} fontSize="11" fontWeight="700">I-595</text>
+            <text x="236" y="78" fill="#cfe960" fontFamily={face} fontSize="11" fontWeight="700">US-1</text>
+            <text x="332" y="68" fill="#cfe960" fontFamily={face} fontSize="11" fontWeight="700">A1A</text>
             <text x="292" y="246" fill="#8fa596" fontFamily={face} fontSize="11">Biscayne Bay</text>
           </svg>
 
