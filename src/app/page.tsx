@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BillboardDrawing, BuildingDrawing, BusBenchDrawing } from "@/components/OutdoorDrawings";
+import { OutdoorCoverageMap } from "@/components/OutdoorCoverageMap";
+import { OutdoorPlacementForm } from "@/components/OutdoorPlacementForm";
 import { ServiceAssistant } from "@/components/ServiceAssistant";
 import { Container } from "@/components/ui";
 import { site, telHref } from "@/lib/site";
@@ -79,34 +80,37 @@ const formats = [
   {
     n: "01",
     title: "Billboard",
-    Drawing: BillboardDrawing,
-    body: "Big, simple messages for people on the road. Billboards may be static or digital, depending on what the media company offers in your area.",
-    fit: "awareness, openings, events and launches.",
+    src: "/images/outdoor/billboard-lumenwell.jpg",
+    alt: "Concept mockup of a highway billboard for Lumenwell, a fictional AI brand, beside a South Florida highway. Not a real placement.",
+    body: "A large message beside a South Florida highway. Static or digital, depending on what the media company offers. Few words, readable at speed.",
+    fit: "a launch, a conference week, or a city opening.",
   },
   {
     n: "02",
     title: "Bus bench",
-    Drawing: BusBenchDrawing,
-    body: "Everyday presence at street level, close to where people live, wait and shop. A fit for businesses that serve one neighborhood.",
-    fit: "local businesses and repeat visibility.",
+    src: "/images/outdoor/bench-lumenwell.jpg",
+    alt: "Concept mockup of a bus bench ad for Lumenwell, a fictional AI brand, on a Brickell sidewalk. Not a real placement.",
+    body: "Street-level presence where people wait, including corridors such as Brickell. A short line and a way to reach the product.",
+    fit: "repeat visibility in one neighborhood.",
   },
   {
     n: "03",
     title: "Building",
-    Drawing: BuildingDrawing,
-    body: "Large displays on building walls and sides, where a landmark becomes your canvas. Size, approvals and lead time come from the media company and the property.",
-    fit: "big brand moments in a busy area.",
+    src: "/images/outdoor/building-lumenwell.jpg",
+    alt: "Concept mockup of a building-wall display for Lumenwell, a fictional AI brand, on a Miami street. Not a real placement.",
+    body: "A wall display in a busy district, where the building carries the message for people on foot.",
+    fit: "a brand moment in a dense area.",
   },
 ];
 
 const liaisonSteps = [
   {
     title: "Choose the format",
-    body: "We talk through your goal, area and budget, then narrow to billboard, bus bench, building, or a mix.",
+    body: "We talk through the launch, the area and the budget, then narrow to billboard, bus bench, building, or a mix.",
   },
   {
     title: "Match the place to the audience",
-    body: "We help you think through who passes by, when, and how long they see the message, then request options from the media company.",
+    body: "We look at who passes by: commuters, conference traffic, or people near pickup areas. Then we request options from the media company.",
   },
   {
     title: "Prepare the creative",
@@ -119,10 +123,14 @@ const liaisonSteps = [
 ];
 
 const outdoorTies = [
-  "A QR code or short web address on the art",
+  "QR code scans",
+  "A custom short web address",
+  "Impression figures, when the media company provides them",
   "Digital messages that change by time of day",
   "Matching social posts and web page",
 ];
+
+const coverageAreas = ["I-95", "Brickell", "Wynwood", "Downtown Miami", "South Beach", "Fort Lauderdale"];
 
 const robotaxiChannels = [
   {
@@ -209,8 +217,6 @@ const clients = [
   },
 ];
 
-const outdoorMail = `mailto:${site.email}?subject=${encodeURIComponent("Outdoor advertising inquiry")}`;
-
 export default function Home() {
   return (
     <>
@@ -280,13 +286,25 @@ export default function Home() {
           <Container>
             <p className={styles.tag}>Outdoor advertising</p>
             <h2 id="outdoor-title">Billboards, bus benches and buildings, <em>through one contact.</em></h2>
-            <p className={styles.intro}>Advantage AI is the liaison between you and the outdoor advertising company. We help you plan the placement, prepare the creative and coordinate the booking. The media company provides the signs, benches and walls. We do not own them.</p>
+            <p className={styles.intro}>Outdoor puts an AI product in a real place. A billboard, a bus bench or a building wall makes software feel local. It shows up near a launch, a conference or a robotaxi pickup area, where people already are.</p>
+            <p className={styles.intro}>Advantage AI plans the placement, prepares the creative and coordinates the booking with the outdoor advertising company.</p>
+            <div className={styles.ctas}>
+              <a className={styles.btn} href="#placement-options">Get placement options</a>
+            </div>
             <div className={`${styles.cards} ${styles.cols3}`}>
               {formats.map((format) => (
                 <article key={format.n} className={`${styles.card} ${styles.formatCard}`}>
-                  <div className={styles.art}>
-                    <format.Drawing />
-                  </div>
+                  <figure className={styles.art}>
+                    <Image
+                      src={format.src}
+                      alt={format.alt}
+                      width={1280}
+                      height={720}
+                      sizes="(min-width: 860px) 360px, 100vw"
+                      className={styles.formatImage}
+                    />
+                    <figcaption className={styles.mockBadge}>Concept mockup, not a real placement</figcaption>
+                  </figure>
                   <div className={styles.formatBody}>
                     <p className={styles.num}>{format.n}</p>
                     <h3>{format.title}</h3>
@@ -296,7 +314,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <p className={`${styles.note} ${styles.noteTight}`}>Schematic concept drawings, not real placements.</p>
+            <p className={`${styles.note} ${styles.noteTight}`}>Concept mockups of Lumenwell, a fictional AI brand. Not real placements.</p>
 
             <h3 className={styles.blockTitle}>How the liaison service works</h3>
             <ol className={styles.flowList}>
@@ -310,15 +328,31 @@ export default function Home() {
             </ol>
 
             <h3 className={`${styles.blockTitle} ${styles.tiesTitle}`}>Tie outdoor to your online presence</h3>
-            <p className={styles.tiesCopy}>Where the media company supports it, we can plan these with you:</p>
+            <p className={styles.tiesCopy}>Where the media company supports it, the art can point people to the product and give you something to measure.</p>
             <ul className={styles.chips}>
               {outdoorTies.map((item) => <li key={item}>{item}</li>)}
             </ul>
+            <p className={styles.measure}>We do not quote scan or impression numbers. A QR code or a custom short web address can be counted on your side. Impression figures are included when the media company provides them for that placement.</p>
 
-            <div className={`${styles.callout} ${styles.calloutSolid}`}>
-              <p><strong>You deal with us. We deal with the media company.</strong> Availability, specs, approvals and pricing come from the outdoor advertising company and are set per project. Advantage AI is an independent liaison and does not own or operate outdoor media.</p>
-              <a className={styles.btn} href={outdoorMail}>Ask about outdoor advertising</a>
+            <h3 className={styles.blockTitle}>Corridors we plan for</h3>
+            <p className={styles.tiesCopy}>Miami-Dade and Broward. We request options along these corridors.</p>
+            <div className={styles.coverage}>
+              <figure className={styles.coverageFigure}>
+                <OutdoorCoverageMap className={styles.coverageMap} />
+                <figcaption>Stylized map. Not to scale.</figcaption>
+              </figure>
+              <ul className={styles.chips} aria-label="Corridors">
+                {coverageAreas.map((area) => <li key={area}>{area}</li>)}
+              </ul>
             </div>
+
+            <div id="placement-options" className={styles.placement}>
+              <h3 className={styles.blockTitle}>Get placement options</h3>
+              <p className={styles.tiesCopy}>Tell us the area, a budget range and your target dates. An engineer replies within one business day.</p>
+              <OutdoorPlacementForm />
+            </div>
+
+            <p className={styles.disclaimer}>Advantage AI is an independent liaison. We do not own or operate outdoor media. Availability, specs, approvals and pricing come from the media company and are set per project.</p>
           </Container>
         </section>
 

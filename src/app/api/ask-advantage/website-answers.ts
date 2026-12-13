@@ -39,8 +39,11 @@ const topics = [
   {
     matches: (message: string) =>
       /\b(?:outdoor(?: advertising)?|billboards?|bus benches|building displays?|liaison)\b/i.test(message),
-    answer: "Advantage AI is the liaison between you and the outdoor advertising company for billboards, bus benches, and building displays. Advantage helps plan the placement, prepare the creative, and coordinate the booking. The media company provides the signs, benches, and walls. Advantage AI does not own or operate outdoor media. Availability, specs, approvals, and pricing come from the outdoor advertising company and are set per project.",
-    sources: [{ title: "Outdoor advertising", path: "/#outdoor" }],
+    answer: "Advantage AI helps AI companies with billboards, bus benches, and building displays in Miami-Dade and Broward, including the I-95, Brickell, Wynwood, Downtown Miami, South Beach, and Fort Lauderdale corridors. Outdoor can make a software product feel real and local, near a launch, a conference, or a robotaxi pickup area. Advantage plans the placement, prepares the creative, and coordinates the booking. Measurement can include QR code scans, a custom short web address, and impression figures when the media company provides them. Advantage AI is an independent liaison and does not own or operate outdoor media. Availability, specs, approvals, and pricing come from the media company and are set per project.",
+    sources: [
+      { title: "Outdoor advertising", path: "/#outdoor" },
+      { title: "Get placement options", path: "/#placement-options" },
+    ],
   },
   {
     matches: (message: string) =>
