@@ -80,24 +80,24 @@ const formats = [
   {
     n: "01",
     title: "Billboard",
-    src: "/images/outdoor/billboard-lumenwell.jpg",
-    alt: "Concept mockup of a highway billboard for Lumenwell, a fictional AI brand, beside a South Florida highway. Not a real placement.",
+    src: "/images/outdoor/billboard-advantage.jpg",
+    alt: "Concept mockup of a highway billboard for Advantage AI beside a South Florida highway. Not a real placement.",
     body: "A large message beside a South Florida highway. Static or digital, depending on what the media company offers. Few words, readable at speed.",
     fit: "a launch, a conference week, or a city opening.",
   },
   {
     n: "02",
     title: "Bus bench",
-    src: "/images/outdoor/bench-lumenwell.jpg",
-    alt: "Concept mockup of a bus bench ad for Lumenwell, a fictional AI brand, on a Brickell sidewalk. Not a real placement.",
+    src: "/images/outdoor/bench-advantage.jpg",
+    alt: "Concept mockup of a bus bench ad for Advantage AI on a Brickell sidewalk. Not a real placement.",
     body: "Street-level presence where people wait, including corridors such as Brickell. A short line and a way to reach the product.",
     fit: "repeat visibility in one neighborhood.",
   },
   {
     n: "03",
     title: "Building",
-    src: "/images/outdoor/building-lumenwell.jpg",
-    alt: "Concept mockup of a building-wall display for Lumenwell, a fictional AI brand, on a Miami street. Not a real placement.",
+    src: "/images/outdoor/building-advantage.jpg",
+    alt: "Concept mockup of a building-wall display for Advantage AI on a Miami street. Not a real placement.",
     body: "A wall display in a busy district, where the building carries the message for people on foot.",
     fit: "a brand moment in a dense area.",
   },
@@ -314,7 +314,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <p className={`${styles.note} ${styles.noteTight}`}>Concept mockups of Lumenwell, a fictional AI brand. Not real placements.</p>
+            <p className={`${styles.note} ${styles.noteTight}`}>Concept mockups for Advantage AI. Not real placements.</p>
 
             <h3 className={styles.blockTitle}>How the liaison service works</h3>
             <ol className={styles.flowList}>
