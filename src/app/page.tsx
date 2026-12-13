@@ -228,11 +228,15 @@ export default function Home() {
                 <strong>Advantage AI Solutions makes AI companies look as good as their product works.</strong>{" "}
                 Launch graphics, decks, booth visuals and swag.
               </p>
-              <p className={styles.sub}>Built by an AI engineer with 20+ years in advertising, radio and media production.</p>
+              <div className={styles.proof}>
+                <p>Built by an AI engineer.</p>
+                <p>20+ years in advertising, radio and media production.</p>
+              </div>
               <div className={styles.ctas}>
                 <Link className={styles.btn} href="/contact">Request an AI Consultation</Link>
                 <Link className={`${styles.btn} ${styles.btnOutline}`} href="#offer">See the creative kits</Link>
               </div>
+              <p className={styles.ctaNote}>An engineer replies within one business day.</p>
             </div>
             <div>
               <Image

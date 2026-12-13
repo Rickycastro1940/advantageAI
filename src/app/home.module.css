@@ -99,10 +99,36 @@
   font-weight: 600;
 }
 
-.sub {
-  max-width: 600px;
-  margin-top: 16px;
+.proof {
+  max-width: 560px;
+  margin-top: 18px;
+}
+
+.proof p {
+  margin: 0;
   font-size: 18px;
+  line-height: 1.45;
+  color: #d3e2d8;
+}
+
+.proof p + p {
+  margin-top: 4px;
+  color: #cfe960;
+  font-weight: 600;
+}
+
+.hero .btn:not(.btnOutline) {
+  background: #cfe960;
+}
+
+.hero .btn:not(.btnOutline):hover {
+  background: #e4f78a;
+  color: var(--deep);
+}
+
+.ctaNote {
+  margin-top: 14px;
+  font-size: 15px;
   color: #b9cdbf;
 }
 
@@ -878,7 +904,7 @@
     font-size: 19px;
   }
 
-  .sub {
+  .proof p {
     font-size: 16.5px;
   }
 
