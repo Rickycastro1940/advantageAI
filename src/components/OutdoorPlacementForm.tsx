@@ -7,12 +7,21 @@ import styles from "@/app/home.module.css";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const areas = [
-  "I-95 corridor",
-  "Brickell",
+  "I-95",
+  "I-595",
+  "US-1",
+  "Fort Lauderdale",
+  "Las Olas",
+  "Fort Lauderdale Beach",
+  "Hollywood",
+  "Aventura",
+  "Design District",
   "Wynwood",
   "Downtown Miami",
+  "Brickell",
   "South Beach",
-  "Fort Lauderdale",
+  "Coconut Grove",
+  "Coral Gables",
 ];
 
 function RequiredMark() {

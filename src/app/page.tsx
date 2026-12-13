@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { OutdoorCoverageMap } from "@/components/OutdoorCoverageMap";
+import { OutdoorCoverage } from "@/components/OutdoorCoverage";
 import { OutdoorPlacementForm } from "@/components/OutdoorPlacementForm";
 import { ServiceAssistant } from "@/components/ServiceAssistant";
 import { Container } from "@/components/ui";
@@ -123,14 +123,12 @@ const liaisonSteps = [
 ];
 
 const outdoorTies = [
-  "QR code scans",
-  "A custom short web address",
-  "Impression figures, when the media company provides them",
-  "Digital messages that change by time of day",
-  "Matching social posts and web page",
+  "A QR code on the art",
+  "A web address made for the campaign",
+  "Impression figures from the media company",
+  "Digital copy that changes by time of day",
+  "Social posts and a page that match the board",
 ];
-
-const coverageAreas = ["I-95", "Brickell", "Wynwood", "Downtown Miami", "South Beach", "Fort Lauderdale"];
 
 const robotaxiChannels = [
   {
@@ -328,23 +326,15 @@ export default function Home() {
             </ol>
 
             <h3 className={`${styles.blockTitle} ${styles.tiesTitle}`}>Tie outdoor to your online presence</h3>
-            <p className={styles.tiesCopy}>Where the media company supports it, the art can point people to the product and give you something to measure.</p>
+            <p className={styles.tiesCopy}>The board can send someone to the product. When the format allows it, we also plan a simple way to see whether they came.</p>
             <ul className={styles.chips}>
               {outdoorTies.map((item) => <li key={item}>{item}</li>)}
             </ul>
-            <p className={styles.measure}>We do not quote scan or impression numbers. A QR code or a custom short web address can be counted on your side. Impression figures are included when the media company provides them for that placement.</p>
+            <p className={styles.measure}>We do not publish scan or impression counts. Scans and visits come from the QR code or the campaign address. Impression figures are included only when the media company provides them.</p>
 
             <h3 className={styles.blockTitle}>Corridors we plan for</h3>
-            <p className={styles.tiesCopy}>Miami-Dade and Broward. We request options along these corridors.</p>
-            <div className={styles.coverage}>
-              <figure className={styles.coverageFigure}>
-                <OutdoorCoverageMap className={styles.coverageMap} />
-                <figcaption>Stylized map. Not to scale.</figcaption>
-              </figure>
-              <ul className={styles.chips} aria-label="Corridors">
-                {coverageAreas.map((area) => <li key={area}>{area}</li>)}
-              </ul>
-            </div>
+            <p className={styles.tiesCopy}>Broward and Miami-Dade, from the highway to the block. Select a place. We ask the media company what is open there for your dates.</p>
+            <OutdoorCoverage />
 
             <div id="placement-options" className={styles.placement}>
               <h3 className={styles.blockTitle}>Get placement options</h3>

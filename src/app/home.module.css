@@ -447,9 +447,9 @@
 
 .coverage {
   display: grid;
-  grid-template-columns: minmax(240px, 420px) 1fr;
+  grid-template-columns: minmax(260px, 440px) 1fr;
   gap: 28px;
-  align-items: center;
+  align-items: start;
   margin-top: 22px;
 }
 
@@ -457,10 +457,15 @@
   margin: 0;
 }
 
+.mapFrame {
+  position: relative;
+  aspect-ratio: 440 / 600;
+}
+
 .coverageMap {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   border-radius: 18px;
 }
 
@@ -468,6 +473,141 @@
   margin-top: 10px;
   font-size: 14px;
   color: #8fa596;
+}
+
+.pin {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px #07140f;
+  transform: translate(-50%, -50%);
+}
+
+.pinOn::after {
+  width: 14px;
+  height: 14px;
+  background: #eef7f0;
+  box-shadow: 0 0 0 4px #4ade80;
+}
+
+.pin:focus-visible {
+  outline: 3px solid #4ade80;
+  outline-offset: 2px;
+}
+
+.pinLabel {
+  position: absolute;
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: rgba(3, 18, 8, 0.88);
+  color: #eef7f0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(16px, -50%);
+}
+
+.pinLabelLeft {
+  transform: translate(calc(-100% - 16px), -50%);
+}
+
+.coveragePanel {
+  min-width: 0;
+}
+
+.placeDetail {
+  min-height: 148px;
+  padding: 18px 20px;
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.placeCounty {
+  margin: 0;
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.placeDetail h4 {
+  margin: 8px 0 0;
+  color: #eef7f0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.placeDetail p {
+  margin: 8px 0 0;
+  color: #b9cdbf;
+  font-size: 16px;
+}
+
+.countyLabel {
+  margin: 20px 0 0;
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chipBtn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--bd);
+  border-radius: 99px;
+  background: var(--surface);
+  color: #d3e2d8;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.chipBtn[aria-pressed="true"] {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.16);
+  color: #eef7f0;
+}
+
+.chipBtn:hover {
+  border-color: rgba(74, 222, 128, 0.7);
+}
+
+.chipBtn:focus-visible {
+  outline: 3px solid #4ade80;
+  outline-offset: 2px;
 }
 
 .placement {
