@@ -31,30 +31,37 @@ const kits = [
   {
     n: "01",
     title: "Launch Kit",
-    body: "Everything you need to announce a release.",
+    for: "A product release, a city opening, or the first time you say what the product does.",
+    body: "A small set of pieces that announce the same thing, in the same words, so the launch does not splinter across channels.",
     items: ["Announcement graphic set", "5 to 8 social posts", "One-page overview", "Email header"],
   },
   {
     n: "02",
     title: "Pitch + Story Deck",
-    body: "A clear story for investors, buyers or partners.",
+    for: "Investors, buyers, or partners who need the product explained before they are asked for anything.",
+    body: "A narrative first, then slides. We start from what the product actually does, then design the deck.",
     items: ["Narrative outline", "Slide design", "Two revision rounds"],
   },
   {
     n: "03",
     title: "Event Kit",
-    body: "Booth and conference visuals that read from across the hall.",
+    for: "A booth, a conference, or a room where people see you from across the hall.",
+    body: "Visuals with few words and one clear action. They can match a launch kit or a deck if you already have one.",
     items: ["Booth backdrop or banner", "Table signage and handouts", "Badge and lanyard design"],
   },
   {
     n: "04",
     title: "Swag Kit",
-    body: "Branded items people keep: stickers, shirts, notebooks, totes and lanyards. We design the artwork and coordinate with a print vendor.",
+    for: "A launch, a booth, or a team that wants something people keep.",
+    body: "We design the artwork and coordinate with a print vendor. We do not run a print shop.",
+    items: ["Stickers, shirts, notebooks, totes, and lanyards", "Artwork files for the printer", "Coordination with a print vendor"],
   },
   {
     n: "05",
     title: "Monthly creative retainer",
-    body: "A set number of graphics, deck pages or social assets each month, for teams that ship often.",
+    for: "Teams that ship often and do not want to start from zero each month.",
+    body: "A set number of graphics, deck pages, or social assets each month. The count and the kind of work are agreed before the month starts.",
+    items: ["Graphics, deck pages, or social assets", "A monthly count agreed up front", "Work that can follow a launch, a deck, or an event kit"],
   },
 ];
 
@@ -233,7 +240,7 @@ export default function Home() {
                 <p>20+ years in advertising, radio and media production.</p>
               </div>
               <div className={styles.ctas}>
-                <Link className={styles.btn} href="/contact">Request an AI Consultation</Link>
+                <Link className={styles.btn} href="/contact">Request quote</Link>
                 <Link className={`${styles.btn} ${styles.btnOutline}`} href="#offer">See the creative kits</Link>
               </div>
               <p className={styles.ctaNote}>An engineer replies within one business day.</p>
@@ -256,18 +263,17 @@ export default function Home() {
           <Container>
             <p className={styles.tag}>What we make</p>
             <h2 id="offer-title">Creative kits for <em>AI companies.</em></h2>
-            <p className={styles.intro}>Pick one kit for a launch or an event, or keep a steady flow of assets going each month. Scope is agreed up front.</p>
+            <p className={styles.intro}>This is the work we sell to AI companies. Pick one kit for a launch or an event, or keep a monthly retainer when you ship often. Scope is agreed up front. Pricing is set per project.</p>
             <div className={`${styles.cards} ${styles.kits}`}>
               {kits.map((kit) => (
                 <article key={kit.n} className={styles.card}>
                   <p className={styles.num}>{kit.n}</p>
                   <h3>{kit.title}</h3>
+                  <p className={styles.kitFor}><strong>For:</strong> {kit.for}</p>
                   <p>{kit.body}</p>
-                  {kit.items && (
-                    <ul>
-                      {kit.items.map((item) => <li key={item}>{item}</li>)}
-                    </ul>
-                  )}
+                  <ul>
+                    {kit.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
                 </article>
               ))}
             </div>
@@ -281,6 +287,9 @@ export default function Home() {
             </div>
             <p className={styles.note}>Concept mockups, not produced.</p>
             <p className={styles.note}>Pricing is set per project. Tell us what you are launching and we will scope it.</p>
+            <div className={styles.ctas}>
+              <Link className={styles.btn} href="/contact">Request quote</Link>
+            </div>
           </Container>
         </section>
 
@@ -466,7 +475,7 @@ export default function Home() {
             <h2 id="contact-title">Tell us what you are <em>launching.</em></h2>
             <p className={styles.intro}>A focused conversation with a real engineer. Tell us about your product, your timeline and where creative is stuck.</p>
             <div className={styles.ctas}>
-              <Link className={styles.btn} href="/contact">Request an AI Consultation</Link>
+              <Link className={styles.btn} href="/contact">Request quote</Link>
             </div>
             <p className={styles.contactLine}>
               <a href={`mailto:${site.email}`}>{site.email}</a>

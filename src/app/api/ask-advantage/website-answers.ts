@@ -24,7 +24,7 @@ const topics = [
     answer: "Advantage helps realtors turn listing footage into short videos and set up a way to capture showing requests in one place. In the homepage example, the buyer’s request goes to the agent, who confirms the showing time. You can request a consultation to talk through the tools your team uses.",
     sources: [
       { title: "Listing workflow example", path: "/#listing-example" },
-      { title: "Request an AI Consultation", path: "/contact" },
+      { title: "Request a quote", path: "/contact" },
     ],
   },
   {
@@ -51,7 +51,7 @@ const topics = [
     answer: "Advantage AI makes creative kits for AI companies: a Launch Kit, a Pitch + Story Deck, an Event Kit, a Swag Kit, and a monthly creative retainer. Pick one kit for a launch or an event, or keep a steady flow of assets going each month. Scope is agreed up front. Pricing is set per project.",
     sources: [
       { title: "Creative kits", path: "/#offer" },
-      { title: "Request an AI Consultation", path: "/contact" },
+      { title: "Request a quote", path: "/contact" },
     ],
   },
   {
@@ -60,7 +60,7 @@ const topics = [
     answer: "Pricing is set per project. Tell Advantage what you are launching and the team will scope it. Advantage does not publish package prices. For outdoor placements, availability, specs, approvals, and pricing come from the outdoor advertising company.",
     sources: [
       { title: "Creative kits", path: "/#offer" },
-      { title: "Request an AI Consultation", path: "/contact" },
+      { title: "Request a quote", path: "/contact" },
     ],
   },
 ];
