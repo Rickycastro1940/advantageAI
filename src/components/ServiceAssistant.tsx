@@ -116,7 +116,7 @@ export function ServiceAssistant() {
       </div>
       <div className="assistant-followthrough">
         <p className="mx-auto max-w-xl text-xs leading-relaxed text-muted">Answers are retrieved from Advantage’s reviewed public information. This assistant does not use a generative AI model.</p>
-        <div className="mt-7"><Button href="/contact" variant="secondary">Request an AI Consultation</Button></div>
+        <div className="mt-7"><Button href="/contact" variant="secondary">Request quote</Button></div>
         <p className="mt-3 text-xs text-muted">A real engineer. A focused conversation about your workflow.</p>
       </div>
     </Container>

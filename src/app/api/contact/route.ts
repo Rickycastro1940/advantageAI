@@ -36,6 +36,7 @@ export async function POST(req: Request) {
   if (clean(body.website, 200)) return NextResponse.json({ ok: true });
 
   const financing = body.inquiryType === "financing";
+  const outdoor = body.inquiryType === "outdoor";
   const name = clean(body.name, MAX.name);
   const email = clean(body.email, MAX.email);
   const phone = clean(body.phone, MAX.phone);
@@ -44,8 +45,16 @@ export async function POST(req: Request) {
   const loanAmount = clean(body.loanAmount, 80);
   const totalCapital = clean(body.totalCapital, 80);
   const message = clean(body.message, MAX.message);
+  const area = clean(body.area, 160);
+  const budgetRange = clean(body.budget, 120);
+  const targetDates = clean(body.dates, 160);
 
-  const lead: Record<string, string> = financing ? {
+  const lead: Record<string, string> = outdoor ? {
+    name, email,
+    Area: area,
+    "Budget range": budgetRange,
+    "Target dates": targetDates,
+  } : financing ? {
     name, email, phone,
     "Project to finance": project,
     "Requested loan (USD)": loanAmount,
@@ -56,7 +65,12 @@ export async function POST(req: Request) {
     message,
   };
 
-  if (!name || (financing ? !project : !message) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email);
+  if (outdoor) {
+    if (!name || !area || !targetDates || !emailOk) {
+      return NextResponse.json({ error: "Please add your name, a valid email, the area, and your target dates." }, { status: 422 });
+    }
+  } else if (!name || (financing ? !project : !message) || !emailOk) {
     return NextResponse.json({ error: financing ? "Please add your project, name and a valid email." : "Please add your name, a valid email and your workflow bottleneck." }, { status: 422 });
   }
 
@@ -83,7 +97,11 @@ export async function POST(req: Request) {
       from: CONTACT_FROM_EMAIL || `${site.name} <onboarding@resend.dev>`,
       to: CONTACT_TO_EMAIL.split(",").map((s) => s.trim()),
       reply_to: lead.email,
-      subject: financing ? `Real estate financing inquiry — ${name}` : `New operations review request — ${name}${company ? ` (${company})` : ""}`,
+      subject: outdoor
+        ? `Outdoor placement inquiry — ${name}`
+        : financing
+          ? `Real estate financing inquiry — ${name}`
+          : `New operations review request — ${name}${company ? ` (${company})` : ""}`,
       html: `<h2 style="font-family:sans-serif">New website inquiry</h2><table style="font-family:sans-serif;font-size:14px">${rows}</table>`,
     }),
     });

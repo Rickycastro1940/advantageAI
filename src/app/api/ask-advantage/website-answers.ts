@@ -24,7 +24,7 @@ const topics = [
     answer: "Advantage helps realtors turn listing footage into short videos and set up a way to capture showing requests in one place. In the homepage example, the buyer’s request goes to the agent, who confirms the showing time. You can request a consultation to talk through the tools your team uses.",
     sources: [
       { title: "Listing workflow example", path: "/#listing-example" },
-      { title: "Request an AI Consultation", path: "/contact" },
+      { title: "Request a quote", path: "/contact" },
     ],
   },
   {
@@ -39,8 +39,11 @@ const topics = [
   {
     matches: (message: string) =>
       /\b(?:outdoor(?: advertising)?|billboards?|bus benches|building displays?|liaison)\b/i.test(message),
-    answer: "Advantage AI is the liaison between you and the outdoor advertising company for billboards, bus benches, and building displays. Advantage helps plan the placement, prepare the creative, and coordinate the booking. The media company provides the signs, benches, and walls. Advantage AI does not own or operate outdoor media. Availability, specs, approvals, and pricing come from the outdoor advertising company and are set per project.",
-    sources: [{ title: "Outdoor advertising", path: "/#outdoor" }],
+    answer: "Advantage AI helps AI companies with billboards, bus benches, and building displays in Broward and Miami-Dade. The outdoor section has an interactive map of highways and neighborhoods, including I-95, Florida's Turnpike, I-595, US-1, Fort Lauderdale, Hollywood, Aventura, Wynwood, Downtown Miami, Brickell, and South Beach. The Turnpike is a billboard corridor through both Broward and Miami-Dade. Outdoor can make a software product feel real and local, near a launch, a conference, or a robotaxi pickup area. Advantage plans the placement, prepares the creative, and coordinates the booking. Measurement can include a QR code, a campaign web address, and impression figures when the media company provides them. Advantage does not publish scan or impression counts. Advantage AI is an independent liaison and does not own or operate outdoor media. Availability, specs, approvals, and pricing come from the media company and are set per project.",
+    sources: [
+      { title: "Outdoor advertising", path: "/#outdoor" },
+      { title: "Get placement options", path: "/#placement-options" },
+    ],
   },
   {
     matches: (message: string) =>
@@ -48,7 +51,7 @@ const topics = [
     answer: "Advantage AI makes creative kits for AI companies: a Launch Kit, a Pitch + Story Deck, an Event Kit, a Swag Kit, and a monthly creative retainer. Pick one kit for a launch or an event, or keep a steady flow of assets going each month. Scope is agreed up front. Pricing is set per project.",
     sources: [
       { title: "Creative kits", path: "/#offer" },
-      { title: "Request an AI Consultation", path: "/contact" },
+      { title: "Request a quote", path: "/contact" },
     ],
   },
   {
@@ -57,7 +60,7 @@ const topics = [
     answer: "Pricing is set per project. Tell Advantage what you are launching and the team will scope it. Advantage does not publish package prices. For outdoor placements, availability, specs, approvals, and pricing come from the outdoor advertising company.",
     sources: [
       { title: "Creative kits", path: "/#offer" },
-      { title: "Request an AI Consultation", path: "/contact" },
+      { title: "Request a quote", path: "/contact" },
     ],
   },
 ];

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BillboardDrawing, BuildingDrawing, BusBenchDrawing } from "@/components/OutdoorDrawings";
+import { OutdoorCoverage } from "@/components/OutdoorCoverage";
+import { OutdoorPlacementForm } from "@/components/OutdoorPlacementForm";
 import { ServiceAssistant } from "@/components/ServiceAssistant";
 import { Container } from "@/components/ui";
 import { site, telHref } from "@/lib/site";
@@ -30,30 +31,37 @@ const kits = [
   {
     n: "01",
     title: "Launch Kit",
-    body: "Everything you need to announce a release.",
+    for: "A product release, a city opening, or the first time you say what the product does.",
+    body: "A small set of pieces that announce the same thing, in the same words, so the launch does not splinter across channels.",
     items: ["Announcement graphic set", "5 to 8 social posts", "One-page overview", "Email header"],
   },
   {
     n: "02",
     title: "Pitch + Story Deck",
-    body: "A clear story for investors, buyers or partners.",
+    for: "Investors, buyers, or partners who need the product explained before they are asked for anything.",
+    body: "A narrative first, then slides. We start from what the product actually does, then design the deck.",
     items: ["Narrative outline", "Slide design", "Two revision rounds"],
   },
   {
     n: "03",
     title: "Event Kit",
-    body: "Booth and conference visuals that read from across the hall.",
+    for: "A booth, a conference, or a room where people see you from across the hall.",
+    body: "Visuals with few words and one clear action. They can match a launch kit or a deck if you already have one.",
     items: ["Booth backdrop or banner", "Table signage and handouts", "Badge and lanyard design"],
   },
   {
     n: "04",
     title: "Swag Kit",
-    body: "Branded items people keep: stickers, shirts, notebooks, totes and lanyards. We design the artwork and coordinate with a print vendor.",
+    for: "A launch, a booth, or a team that wants something people keep.",
+    body: "We design the artwork and coordinate with a print vendor. We do not run a print shop.",
+    items: ["Stickers, shirts, notebooks, totes, and lanyards", "Artwork files for the printer", "Coordination with a print vendor"],
   },
   {
     n: "05",
     title: "Monthly creative retainer",
-    body: "A set number of graphics, deck pages or social assets each month, for teams that ship often.",
+    for: "Teams that ship often and do not want to start from zero each month.",
+    body: "A set number of graphics, deck pages, or social assets each month. The count and the kind of work are agreed before the month starts.",
+    items: ["Graphics, deck pages, or social assets", "A monthly count agreed up front", "Work that can follow a launch, a deck, or an event kit"],
   },
 ];
 
@@ -79,34 +87,37 @@ const formats = [
   {
     n: "01",
     title: "Billboard",
-    Drawing: BillboardDrawing,
-    body: "Big, simple messages for people on the road. Billboards may be static or digital, depending on what the media company offers in your area.",
-    fit: "awareness, openings, events and launches.",
+    src: "/images/outdoor/billboard-advantage.jpg",
+    alt: "Concept mockup of a highway billboard for Advantage AI beside a South Florida highway. Not a real placement.",
+    body: "A large message beside a South Florida highway. Static or digital, depending on what the media company offers. Few words, readable at speed.",
+    fit: "a launch, a conference week, or a city opening.",
   },
   {
     n: "02",
     title: "Bus bench",
-    Drawing: BusBenchDrawing,
-    body: "Everyday presence at street level, close to where people live, wait and shop. A fit for businesses that serve one neighborhood.",
-    fit: "local businesses and repeat visibility.",
+    src: "/images/outdoor/bench-advantage.jpg",
+    alt: "Concept mockup of a bus bench ad for Advantage AI on a Brickell sidewalk. Not a real placement.",
+    body: "Street-level presence where people wait, including corridors such as Brickell. A short line and a way to reach the product.",
+    fit: "repeat visibility in one neighborhood.",
   },
   {
     n: "03",
     title: "Building",
-    Drawing: BuildingDrawing,
-    body: "Large displays on building walls and sides, where a landmark becomes your canvas. Size, approvals and lead time come from the media company and the property.",
-    fit: "big brand moments in a busy area.",
+    src: "/images/outdoor/building-advantage.jpg",
+    alt: "Concept mockup of a building-wall display for Advantage AI on a Miami street. Not a real placement.",
+    body: "A wall display in a busy district, where the building carries the message for people on foot.",
+    fit: "a brand moment in a dense area.",
   },
 ];
 
 const liaisonSteps = [
   {
     title: "Choose the format",
-    body: "We talk through your goal, area and budget, then narrow to billboard, bus bench, building, or a mix.",
+    body: "We talk through the launch, the area and the budget, then narrow to billboard, bus bench, building, or a mix.",
   },
   {
     title: "Match the place to the audience",
-    body: "We help you think through who passes by, when, and how long they see the message, then request options from the media company.",
+    body: "We look at who passes by: commuters, conference traffic, or people near pickup areas. Then we request options from the media company.",
   },
   {
     title: "Prepare the creative",
@@ -119,9 +130,11 @@ const liaisonSteps = [
 ];
 
 const outdoorTies = [
-  "A QR code or short web address on the art",
-  "Digital messages that change by time of day",
-  "Matching social posts and web page",
+  "A QR code on the art",
+  "A web address made for the campaign",
+  "Impression figures from the media company",
+  "Digital copy that changes by time of day",
+  "Social posts and a page that match the board",
 ];
 
 const robotaxiChannels = [
@@ -209,8 +222,6 @@ const clients = [
   },
 ];
 
-const outdoorMail = `mailto:${site.email}?subject=${encodeURIComponent("Outdoor advertising inquiry")}`;
-
 export default function Home() {
   return (
     <>
@@ -224,11 +235,15 @@ export default function Home() {
                 <strong>Advantage AI Solutions makes AI companies look as good as their product works.</strong>{" "}
                 Launch graphics, decks, booth visuals and swag.
               </p>
-              <p className={styles.sub}>Built by an AI engineer with 20+ years in advertising, radio and media production.</p>
+              <div className={styles.proof}>
+                <p>Built by an AI engineer.</p>
+                <p>20+ years in advertising, radio and media production.</p>
+              </div>
               <div className={styles.ctas}>
-                <Link className={styles.btn} href="/contact">Request an AI Consultation</Link>
+                <Link className={styles.btn} href="/contact">Request quote</Link>
                 <Link className={`${styles.btn} ${styles.btnOutline}`} href="#offer">See the creative kits</Link>
               </div>
+              <p className={styles.ctaNote}>An engineer replies within one business day.</p>
             </div>
             <div>
               <Image
@@ -248,18 +263,17 @@ export default function Home() {
           <Container>
             <p className={styles.tag}>What we make</p>
             <h2 id="offer-title">Creative kits for <em>AI companies.</em></h2>
-            <p className={styles.intro}>Pick one kit for a launch or an event, or keep a steady flow of assets going each month. Scope is agreed up front.</p>
+            <p className={styles.intro}>This is the work we sell to AI companies. Pick one kit for a launch or an event, or keep a monthly retainer when you ship often. Scope is agreed up front. Pricing is set per project.</p>
             <div className={`${styles.cards} ${styles.kits}`}>
               {kits.map((kit) => (
                 <article key={kit.n} className={styles.card}>
                   <p className={styles.num}>{kit.n}</p>
                   <h3>{kit.title}</h3>
+                  <p className={styles.kitFor}><strong>For:</strong> {kit.for}</p>
                   <p>{kit.body}</p>
-                  {kit.items && (
-                    <ul>
-                      {kit.items.map((item) => <li key={item}>{item}</li>)}
-                    </ul>
-                  )}
+                  <ul>
+                    {kit.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
                 </article>
               ))}
             </div>
@@ -273,6 +287,9 @@ export default function Home() {
             </div>
             <p className={styles.note}>Concept mockups, not produced.</p>
             <p className={styles.note}>Pricing is set per project. Tell us what you are launching and we will scope it.</p>
+            <div className={styles.ctas}>
+              <Link className={styles.btn} href="/contact">Request quote</Link>
+            </div>
           </Container>
         </section>
 
@@ -280,13 +297,25 @@ export default function Home() {
           <Container>
             <p className={styles.tag}>Outdoor advertising</p>
             <h2 id="outdoor-title">Billboards, bus benches and buildings, <em>through one contact.</em></h2>
-            <p className={styles.intro}>Advantage AI is the liaison between you and the outdoor advertising company. We help you plan the placement, prepare the creative and coordinate the booking. The media company provides the signs, benches and walls. We do not own them.</p>
+            <p className={styles.intro}>Outdoor puts an AI product in a real place. A billboard, a bus bench or a building wall makes software feel local. It shows up near a launch, a conference or a robotaxi pickup area, where people already are.</p>
+            <p className={styles.intro}>Advantage AI plans the placement, prepares the creative and coordinates the booking with the outdoor advertising company.</p>
+            <div className={styles.ctas}>
+              <a className={styles.btn} href="#placement-options">Get placement options</a>
+            </div>
             <div className={`${styles.cards} ${styles.cols3}`}>
               {formats.map((format) => (
                 <article key={format.n} className={`${styles.card} ${styles.formatCard}`}>
-                  <div className={styles.art}>
-                    <format.Drawing />
-                  </div>
+                  <figure className={styles.art}>
+                    <Image
+                      src={format.src}
+                      alt={format.alt}
+                      width={1280}
+                      height={720}
+                      sizes="(min-width: 860px) 360px, 100vw"
+                      className={styles.formatImage}
+                    />
+                    <figcaption className={styles.mockBadge}>Concept mockup, not a real placement</figcaption>
+                  </figure>
                   <div className={styles.formatBody}>
                     <p className={styles.num}>{format.n}</p>
                     <h3>{format.title}</h3>
@@ -296,7 +325,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <p className={`${styles.note} ${styles.noteTight}`}>Schematic concept drawings, not real placements.</p>
+            <p className={`${styles.note} ${styles.noteTight}`}>Concept mockups for Advantage AI. Not real placements.</p>
 
             <h3 className={styles.blockTitle}>How the liaison service works</h3>
             <ol className={styles.flowList}>
@@ -310,15 +339,23 @@ export default function Home() {
             </ol>
 
             <h3 className={`${styles.blockTitle} ${styles.tiesTitle}`}>Tie outdoor to your online presence</h3>
-            <p className={styles.tiesCopy}>Where the media company supports it, we can plan these with you:</p>
+            <p className={styles.tiesCopy}>The board can send someone to the product. When the format allows it, we also plan a simple way to see whether they came.</p>
             <ul className={styles.chips}>
               {outdoorTies.map((item) => <li key={item}>{item}</li>)}
             </ul>
+            <p className={styles.measure}>We do not publish scan or impression counts. Scans and visits come from the QR code or the campaign address. Impression figures are included only when the media company provides them.</p>
 
-            <div className={`${styles.callout} ${styles.calloutSolid}`}>
-              <p><strong>You deal with us. We deal with the media company.</strong> Availability, specs, approvals and pricing come from the outdoor advertising company and are set per project. Advantage AI is an independent liaison and does not own or operate outdoor media.</p>
-              <a className={styles.btn} href={outdoorMail}>Ask about outdoor advertising</a>
+            <h3 className={styles.blockTitle}>Corridors we plan for</h3>
+            <p className={styles.tiesCopy}>Broward and Miami-Dade, from the highway to the block. Select a place. We ask the media company what is open there for your dates.</p>
+            <OutdoorCoverage />
+
+            <div id="placement-options" className={styles.placement}>
+              <h3 className={styles.blockTitle}>Get placement options</h3>
+              <p className={styles.tiesCopy}>Tell us the area, a budget range and your target dates. An engineer replies within one business day.</p>
+              <OutdoorPlacementForm />
             </div>
+
+            <p className={styles.disclaimer}>Advantage AI is an independent liaison. We do not own or operate outdoor media. Availability, specs, approvals and pricing come from the media company and are set per project.</p>
           </Container>
         </section>
 
@@ -438,7 +475,7 @@ export default function Home() {
             <h2 id="contact-title">Tell us what you are <em>launching.</em></h2>
             <p className={styles.intro}>A focused conversation with a real engineer. Tell us about your product, your timeline and where creative is stuck.</p>
             <div className={styles.ctas}>
-              <Link className={styles.btn} href="/contact">Request an AI Consultation</Link>
+              <Link className={styles.btn} href="/contact">Request quote</Link>
             </div>
             <p className={styles.contactLine}>
               <a href={`mailto:${site.email}`}>{site.email}</a>

@@ -47,7 +47,12 @@ export default function ServicesPage() {
         <Container className="grid items-start gap-5 md:grid-cols-2">
           <article id="custom-apps" className="scroll-mt-32 rounded-2xl border border-line bg-surface p-7">
             <h2 className="text-2xl font-semibold text-ink">Custom app development</h2>
-            <p className="mt-3 leading-relaxed text-ink-soft">Build a customer portal, quote tool, booking app, dashboard, or internal tool. We can start with a focused prototype and agree on what the first release should do.</p>
+            <p className="mt-3 leading-relaxed text-ink-soft">A tool your customers or your team can use. We agree on the first release before we build past it, and the app can sit next to the software you already run.</p>
+            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-soft">
+              <li>Customer portal, quote tool, booking app, dashboard, or internal tool</li>
+              <li>A prototype first, then a first release with an agreed scope</li>
+              <li>Source, notes, and a way for your team to run what we ship</li>
+            </ul>
             <div className="mt-6"><Button href="/contact">Discuss your app</Button></div>
           </article>
           <article id="real-estate-financing" className="scroll-mt-32 rounded-2xl border border-line bg-surface p-7">
@@ -64,8 +69,13 @@ export default function ServicesPage() {
               </div>
               <figcaption className="mt-2 text-xs text-muted">Illustrative commercial property in South Florida</figcaption>
             </figure>
-            <p className="mt-3 leading-relaxed text-ink-soft">We broker loans for investment property purchases, renovations, and refinances. We also offer referrals to lending partners. Tell us about your project and the funding you need.</p>
-            <p className="mt-3 text-sm text-muted">Lending partners make credit decisions and set loan terms. Please leave financial documents and account numbers out of the inquiry form.</p>
+            <p className="mt-3 leading-relaxed text-ink-soft">For people buying, renovating, or refinancing an investment property in South Florida. We broker the loan or refer you to a lending partner. We do not set the rate or approve the loan.</p>
+            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-soft">
+              <li>Purchases, renovations, and refinances</li>
+              <li>Loan brokerage, or a referral to a lending partner</li>
+              <li>Tell us the project and the funding you need. Leave account numbers and financial documents off the form</li>
+            </ul>
+            <p className="mt-3 text-sm text-muted">Lending partners make credit decisions and set loan terms.</p>
             <div className="mt-6"><Button href="/contact/financing">Ask about financing</Button></div>
           </article>
         </Container>

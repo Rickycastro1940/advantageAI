@@ -99,10 +99,47 @@
   font-weight: 600;
 }
 
-.sub {
-  max-width: 600px;
-  margin-top: 16px;
+.proof {
+  max-width: 560px;
+  margin-top: 18px;
+}
+
+.proof p {
+  margin: 0;
   font-size: 18px;
+  line-height: 1.45;
+  color: #d3e2d8;
+}
+
+.proof p + p {
+  margin-top: 4px;
+  color: #cfe960;
+  font-weight: 600;
+}
+
+.home .btn:not(.btnOutline) {
+  color: #000;
+}
+
+.home .btn:not(.btnOutline):hover {
+  color: #000;
+}
+
+.hero .btn:not(.btnOutline),
+:global(#offer) .btn:not(.btnOutline) {
+  background: #cfe960;
+  color: #000;
+}
+
+.hero .btn:not(.btnOutline):hover,
+:global(#offer) .btn:not(.btnOutline):hover {
+  background: #e4f78a;
+  color: #000;
+}
+
+.ctaNote {
+  margin-top: 14px;
+  font-size: 15px;
   color: #b9cdbf;
 }
 
@@ -246,6 +283,17 @@
   color: var(--g);
 }
 
+.kitFor {
+  margin-top: 12px;
+  font-size: 15.5px;
+  color: #d3e2d8;
+}
+
+.kitFor strong {
+  color: #cfe960;
+  font-weight: 600;
+}
+
 .card ul {
   margin-top: 14px;
   padding: 0;
@@ -320,6 +368,8 @@
 }
 
 .art {
+  position: relative;
+  margin: 0;
   border-bottom: 1px solid var(--bd);
 }
 
@@ -327,6 +377,31 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.formatImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.mockBadge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  border-radius: 99px;
+  background: rgba(3, 18, 8, 0.9);
+  color: #eef7f0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
 }
 
 .formatBody {
@@ -409,6 +484,266 @@
   margin-top: 8px;
   font-size: 17px;
   color: #b9cdbf;
+}
+
+.measure {
+  max-width: 680px;
+  margin-top: 16px;
+  font-size: 16px;
+  color: #b9cdbf;
+}
+
+.coverage {
+  --lime: #cfe960;
+  display: grid;
+  grid-template-columns: minmax(260px, 440px) 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-top: 22px;
+}
+
+.coverageFigure {
+  margin: 0;
+}
+
+.mapFrame {
+  position: relative;
+  aspect-ratio: 440 / 600;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px rgba(207, 233, 96, 0.45);
+}
+
+.coverageMap {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+}
+
+.coverageFigure figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #8fa596;
+}
+
+.pin {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 3px #07140f;
+  transform: translate(-50%, -50%);
+}
+
+.pinOn::after {
+  width: 16px;
+  height: 16px;
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(207, 233, 96, 0.35), 0 0 0 8px #07140f;
+}
+
+.pin:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.pinLabel {
+  position: absolute;
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 99px;
+  border: 1px solid rgba(207, 233, 96, 0.55);
+  background: rgba(3, 18, 8, 0.88);
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(16px, -50%);
+}
+
+.pinLabelLeft {
+  transform: translate(calc(-100% - 16px), -50%);
+}
+
+.coveragePanel {
+  min-width: 0;
+}
+
+.placeDetail {
+  min-height: 148px;
+  padding: 18px 20px;
+  border: 1px solid rgba(207, 233, 96, 0.45);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.placeCounty {
+  margin: 0;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.placeDetail h4 {
+  margin: 8px 0 0;
+  color: #eef7f0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.placeDetail p {
+  margin: 8px 0 0;
+  color: #b9cdbf;
+  font-size: 16px;
+}
+
+.countyLabel {
+  margin: 20px 0 0;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chipBtn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--bd);
+  border-radius: 99px;
+  background: var(--surface);
+  color: #d3e2d8;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.chipBtn[aria-pressed="true"] {
+  border-color: var(--lime);
+  background: rgba(207, 233, 96, 0.18);
+  color: var(--lime);
+}
+
+.chipBtn:hover {
+  border-color: rgba(207, 233, 96, 0.75);
+}
+
+.chipBtn:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.placement {
+  padding-top: 56px;
+}
+
+.placement h3 {
+  margin-top: 0;
+}
+
+.placementForm {
+  margin-top: 22px;
+  padding: 26px;
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #eef7f0;
+}
+
+.fieldWide {
+  grid-column: 1 / -1;
+}
+
+.field input {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  border-radius: 12px;
+  background: #070b09;
+  color: #eef7f0;
+  font: inherit;
+  font-weight: 500;
+}
+
+.field input::placeholder {
+  color: #8fa596;
+  font-weight: 500;
+}
+
+.field input:focus-visible {
+  outline: 3px solid #4ade80;
+  outline-offset: 2px;
+}
+
+.placementForm .btn {
+  margin-top: 18px;
+}
+
+.formStatus {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  border-radius: 16px;
+  background: var(--surface);
+  color: #eef7f0;
+  font-size: 16.5px;
+}
+
+.formError {
+  margin-top: 16px;
+  color: #fecaca;
+  font-size: 15px;
+}
+
+.formError a {
+  color: #eef7f0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .chips {
@@ -591,7 +926,7 @@
     font-size: 19px;
   }
 
-  .sub {
+  .proof p {
     font-size: 16.5px;
   }
 
@@ -618,8 +953,14 @@
   .why,
   .flowList,
   .merch,
-  .concepts {
+  .concepts,
+  .coverage,
+  .formGrid {
     grid-template-columns: 1fr;
+  }
+
+  .fieldWide {
+    grid-column: auto;
   }
 
   .kits > *,
