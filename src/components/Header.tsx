@@ -80,7 +80,7 @@ export function Header() {
             <li><Link href="/#ask-advantage" onClick={close} className="block py-3 text-base font-medium text-brand">Ask Advantage</Link></li>
           </ul>
           <Link
-            href="/contact"
+            href={pathname === "/" ? "/contact/creative-kit" : "/contact"}
             onClick={close}
             className="block rounded-lg bg-ink px-4 py-3 text-center text-sm font-medium text-white"
           >

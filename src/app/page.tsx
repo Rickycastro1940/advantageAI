@@ -240,7 +240,7 @@ export default function Home() {
                 <p>20+ years in advertising, radio and media production.</p>
               </div>
               <div className={styles.ctas}>
-                <Link className={styles.btn} href="/contact">Request quote</Link>
+                <Link className={styles.btn} href="/contact/creative-kit">Request quote</Link>
                 <Link className={`${styles.btn} ${styles.btnOutline}`} href="#offer">See the creative kits</Link>
               </div>
               <p className={styles.ctaNote}>An engineer replies within one business day.</p>
@@ -288,7 +288,7 @@ export default function Home() {
             <p className={styles.note}>Concept mockups, not produced.</p>
             <p className={styles.note}>Pricing is set per project. Tell us what you are launching and we will scope it.</p>
             <div className={styles.ctas}>
-              <Link className={styles.btn} href="/contact">Request quote</Link>
+              <Link className={styles.btn} href="/contact/creative-kit">Request quote</Link>
             </div>
           </Container>
         </section>
@@ -475,7 +475,7 @@ export default function Home() {
             <h2 id="contact-title">Tell us what you are <em>launching.</em></h2>
             <p className={styles.intro}>A focused conversation with a real engineer. Tell us about your product, your timeline and where creative is stuck.</p>
             <div className={styles.ctas}>
-              <Link className={styles.btn} href="/contact">Request quote</Link>
+              <Link className={styles.btn} href="/contact/creative-kit">Request quote</Link>
             </div>
             <p className={styles.contactLine}>
               <a href={`mailto:${site.email}`}>{site.email}</a>
