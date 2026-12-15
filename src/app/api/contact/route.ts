@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/site";
+import { creativeKits } from "@/lib/creative-kits";
 
 /**
  * Contact form handler.
@@ -37,6 +38,9 @@ export async function POST(req: Request) {
 
   const financing = body.inquiryType === "financing";
   const outdoor = body.inquiryType === "outdoor";
+  const creative = body.inquiryType === "creative-kit";
+  const kit = creativeKits.find((option) => option === body.kit);
+  const timeline = clean(body.timeline, 160);
   const name = clean(body.name, MAX.name);
   const email = clean(body.email, MAX.email);
   const phone = clean(body.phone, MAX.phone);
@@ -54,6 +58,11 @@ export async function POST(req: Request) {
     Area: area,
     "Budget range": budgetRange,
     "Target dates": targetDates,
+  } : creative ? {
+    name, email,
+    "Creative kit": kit ?? "",
+    "Requested timeline": timeline,
+    "Project details": clean(body.message, 2000),
   } : financing ? {
     name, email, phone,
     "Project to finance": project,
@@ -69,6 +78,10 @@ export async function POST(req: Request) {
   if (outdoor) {
     if (!name || !area || !targetDates || !emailOk) {
       return NextResponse.json({ error: "Please add your name, a valid email, the area, and your target dates." }, { status: 422 });
+    }
+  } else if (creative) {
+    if (!name || !emailOk || !kit || !timeline) {
+      return NextResponse.json({ error: "Please add your name, a valid email, a creative kit and your timeline." }, { status: 422 });
     }
   } else if (!name || (financing ? !project : !message) || !emailOk) {
     return NextResponse.json({ error: financing ? "Please add your project, name and a valid email." : "Please add your name, a valid email and your workflow bottleneck." }, { status: 422 });
@@ -101,7 +114,9 @@ export async function POST(req: Request) {
         ? `Outdoor placement inquiry — ${name}`
         : financing
           ? `Real estate financing inquiry — ${name}`
-          : `New operations review request — ${name}${company ? ` (${company})` : ""}`,
+          : creative
+            ? `Creative kit quote request — ${kit}`
+            : `New operations review request — ${name}${company ? ` (${company})` : ""}`,
       html: `<h2 style="font-family:sans-serif">New website inquiry</h2><table style="font-family:sans-serif;font-size:14px">${rows}</table>`,
     }),
     });

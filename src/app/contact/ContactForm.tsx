@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
+import { creativeKits } from "@/lib/creative-kits";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -51,7 +52,29 @@ function WorkflowFields() {
   );
 }
 
-export function ContactForm({ financing = false }: { financing?: boolean }) {
+function CreativeKitFields() {
+  return (
+    <>
+      <label className="block text-sm font-medium text-ink">
+        Which kit are you interested in? <span className="text-sky">*</span>
+        <select name="kit" className={input} required defaultValue="">
+          <option value="" disabled>Select a kit</option>
+          {creativeKits.map((kit) => <option key={kit} value={kit}>{kit}</option>)}
+        </select>
+      </label>
+      <label className="block text-sm font-medium text-ink">
+        When do you need it? <span className="text-sky">*</span>
+        <input name="timeline" className={input} required maxLength={160} placeholder="A date, a rough window, or Still deciding" />
+      </label>
+      <label className="block text-sm font-medium text-ink">
+        What are you launching or promoting? (optional)
+        <textarea name="message" className={input} maxLength={2000} rows={4} />
+      </label>
+    </>
+  );
+}
+
+export function ContactForm({ financing = false, creative = false }: { financing?: boolean; creative?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
@@ -80,9 +103,9 @@ export function ContactForm({ financing = false }: { financing?: boolean }) {
   if (status === "sent") {
     return (
       <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6" role="status">
-        <h3 className="text-lg font-semibold text-emerald-900">{financing ? "Your financing inquiry was sent" : "Your evaluation request is received"}</h3>
+        <h3 className="text-lg font-semibold text-emerald-900">{financing ? "Your financing inquiry was sent" : creative ? "Your quote request was sent" : "Your evaluation request is received"}</h3>
         <p className="mt-1 text-sm text-emerald-800">
-          {financing ? "Our team will follow up using the email you provided." : `Your request is with our team. An engineer will review it and reply ${site.responseTime.toLowerCase()}.`}
+          {financing || creative ? "Our team will follow up using the email you provided." : `Your request is with our team. An engineer will review it and reply ${site.responseTime.toLowerCase()}.`}
         </p>
       </div>
     );
@@ -112,7 +135,8 @@ export function ContactForm({ financing = false }: { financing?: boolean }) {
         )}
       </fieldset>
 
-      {!financing && <WorkflowFields />}
+      {creative && <input type="hidden" name="inquiryType" value="creative-kit" />}
+      {!financing && (creative ? <CreativeKitFields /> : <WorkflowFields />)}
 
       {/* Honeypot — hidden from people, catches bots */}
       <div className="hidden" aria-hidden="true">
@@ -137,7 +161,7 @@ export function ContactForm({ financing = false }: { financing?: boolean }) {
         disabled={status === "sending"}
         className="w-full rounded-lg bg-brand px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-deep disabled:opacity-60"
       >
-        {status === "sending" ? "Sending…" : financing ? "Send financing inquiry" : "Request a Systems Evaluation"}
+        {status === "sending" ? "Sending…" : financing ? "Send financing inquiry" : creative ? "Request a creative kit quote" : "Request a Systems Evaluation"}
       </button>
     </form>
   );
