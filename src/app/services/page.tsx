@@ -2,13 +2,14 @@ import Image from "next/image";
 import { ServicesHero } from "@/components/ServicesHero";
 import type { Metadata } from "next";
 import { Button, Container, CtaBand, SectionHeading } from "@/components/ui";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
     "Explore custom app development, real estate loan brokerage, referrals to lending partners, and automation for your existing business systems.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 const modules = [
   {

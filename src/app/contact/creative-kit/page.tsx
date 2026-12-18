@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, Eyebrow } from "@/components/ui";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { ContactForm } from "../ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Request a Creative Kit Quote",
   description: "Tell us which creative kit you need and your target timeline.",
-  alternates: { canonical: "/contact/creative-kit" },
-};
+  path: "/contact/creative-kit",
+});
 
 export default function CreativeKitQuotePage() {
   return (

@@ -5,27 +5,26 @@ import { OutdoorCoverage } from "@/components/OutdoorCoverage";
 import { OutdoorPlacementForm } from "@/components/OutdoorPlacementForm";
 import { ServiceAssistant } from "@/components/ServiceAssistant";
 import { Container } from "@/components/ui";
+import { pageMetadata } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
 import styles from "./home.module.css";
 
+const title = `${site.name} | Marketing and media for AI companies`;
 const description =
   "Advantage AI Solutions makes AI companies look as good as their product works. Launch graphics, decks, booth visuals and swag, plus AI consulting for businesses. Based in Miramar, Florida.";
 
-export const metadata: Metadata = {
-  title: { absolute: `${site.name} | Marketing and media for AI companies` },
+export const metadata: Metadata = pageMetadata({
+  title,
   description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: `${site.name} | Marketing and media for AI companies`,
-    description,
-    images: [
-      {
-        url: "/images/merch/shirt-redesign.jpg",
-        alt: "Concept mockup of a black Advantage AI t-shirt on a lime background.",
-      },
-    ],
+  path: "/",
+  absolute: true,
+  image: {
+    url: "/images/merch/shirt-redesign.jpg",
+    width: 1024,
+    height: 1024,
+    alt: "Concept mockup of a black Advantage AI t-shirt on a lime background.",
   },
-};
+});
 
 const kits = [
   {

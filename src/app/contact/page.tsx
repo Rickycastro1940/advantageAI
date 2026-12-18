@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { Container, Eyebrow } from "@/components/ui";
 import { ContactForm } from "./ContactForm";
+import { pageMetadata } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Request a Systems Evaluation", description: "Tell us about one workflow. An engineer will review your request and reply with clear next steps.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = pageMetadata({
+  title: "Request a Systems Evaluation",
+  description: "Tell us about one workflow. An engineer will review your request and reply with clear next steps.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return <section className="relative overflow-hidden">

@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { Container } from "@/components/ui";
+import { pageMetadata } from "@/lib/metadata";
 import { Telemetry } from "./Telemetry";
 import { Handoff } from "./Handoff";
 import { Approval } from "./Approval";
 
-export const metadata = { title: "Agent workflow demos", alternates: { canonical: "/agent-lab" } };
+export const metadata = pageMetadata({
+  title: "Agent workflow demos",
+  description:
+    "See how agents share the work. Follow a booking error from first signal to report, inspect a shared queue, and decide whether to approve a booking change.",
+  path: "/agent-lab",
+});
 
 export default function AgentLab() {
   return <div className="bg-[#f5f6ee] text-[#17201b]">
