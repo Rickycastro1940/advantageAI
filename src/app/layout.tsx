@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { shareImage } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 export const viewport: Viewport = { themeColor: "#070b09" };
@@ -21,9 +22,9 @@ export const metadata: Metadata = {
     url: site.url,
     title: `${site.name} | AI Engineering & Media Production`,
     description: site.description,
-    images: [{ url: "/images/miramar-listing.png", alt: "Illustrative South Florida home from the Advantage AI Solutions listing workflow" }],
+    images: [shareImage],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [shareImage] },
 };
 
 const jsonLd = {

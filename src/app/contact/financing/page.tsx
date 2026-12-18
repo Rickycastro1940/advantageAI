@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Container, Eyebrow } from "@/components/ui";
+import { pageMetadata } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
 import { ContactForm } from "../ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Real estate financing inquiry",
   description: "Contact Advantage AI Solutions about an investment property loan or a referral to a lending partner.",
-  alternates: { canonical: "/contact/financing" },
-};
+  path: "/contact/financing",
+});
 
 export default function FinancingContactPage() {
   return (
