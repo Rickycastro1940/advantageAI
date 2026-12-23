@@ -245,7 +245,8 @@
   grid-template-columns: repeat(3, 1fr);
 }
 
-.cols2 {
+.cols2,
+.cols4 {
   grid-template-columns: repeat(2, 1fr);
 }
 
@@ -950,6 +951,7 @@
   .kits,
   .cols3,
   .cols2,
+  .cols4,
   .why,
   .flowList,
   .merch,

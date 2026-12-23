@@ -7,7 +7,7 @@ import { LogoMark } from "@/components/Logo";
 const CHAT_URL = "/api/ask-advantage";
 const suggestions = [
   { label: "Creative kits", question: "What creative kits do you make for AI companies?" },
-  { label: "Outdoor advertising", question: "Can you help with billboards, bus benches, or building displays?" },
+  { label: "Outdoor advertising", question: "Can you help with billboards, bus benches, building displays, or mobile billboards?" },
   { label: "Robotaxi media", question: "Can you help an AI company reach riders near Miami robotaxis?" },
   { label: "Realtor follow-up", question: "Can you help a realtor follow up on showing requests from a listing video?" },
   { label: "Client work", question: "Can I see examples of your client work?" },
