@@ -107,12 +107,20 @@ const formats = [
     body: "A wall display in a busy district, where the building carries the message for people on foot.",
     fit: "a brand moment in a dense area.",
   },
+  {
+    n: "04",
+    title: "Mobile billboard",
+    src: "/images/outdoor/mobile-billboard-advantage.jpg",
+    alt: "Concept mockup of a mobile billboard truck for Advantage AI on a South Florida street. Not a real placement.",
+    body: "A truck or trailer carrying a billboard, driving a planned route through South Florida streets and event areas. Few words, readable from the curb.",
+    fit: "a conference week, a launch, or coverage that moves with the audience.",
+  },
 ];
 
 const liaisonSteps = [
   {
     title: "Choose the format",
-    body: "We talk through the launch, the area and the budget, then narrow to billboard, bus bench, building, or a mix.",
+    body: "We talk through the launch, the area and the budget, then narrow to billboard, bus bench, building, mobile billboard, or a mix.",
   },
   {
     title: "Match the place to the audience",
@@ -155,7 +163,7 @@ const robotaxiChannels = [
   {
     n: "04",
     title: "Outdoor near pickup areas",
-    body: "Billboards, bus benches and building displays near robotaxi pickup areas in Brickell, Wynwood, Downtown and South Beach.",
+    body: "Billboards, bus benches, building displays and mobile billboards near robotaxi pickup areas in Brickell, Wynwood, Downtown and South Beach.",
   },
 ];
 
@@ -295,13 +303,13 @@ export default function Home() {
         <section id="outdoor" aria-labelledby="outdoor-title" className={styles.section}>
           <Container>
             <p className={styles.tag}>Outdoor advertising</p>
-            <h2 id="outdoor-title">Billboards, bus benches and buildings, <em>through one contact.</em></h2>
-            <p className={styles.intro}>Outdoor puts an AI product in a real place. A billboard, a bus bench or a building wall makes software feel local. It shows up near a launch, a conference or a robotaxi pickup area, where people already are.</p>
+            <h2 id="outdoor-title">Billboards, bus benches, buildings and mobile billboards, <em>through one contact.</em></h2>
+            <p className={styles.intro}>Outdoor puts an AI product in a real place. A billboard, a bus bench, a building wall or a mobile billboard makes software feel local. It shows up near a launch, a conference or a robotaxi pickup area, where people already are.</p>
             <p className={styles.intro}>Advantage AI plans the placement, prepares the creative and coordinates the booking with the outdoor advertising company.</p>
             <div className={styles.ctas}>
               <a className={styles.btn} href="#placement-options">Get placement options</a>
             </div>
-            <div className={`${styles.cards} ${styles.cols3}`}>
+            <div className={`${styles.cards} ${styles.cols4}`}>
               {formats.map((format) => (
                 <article key={format.n} className={`${styles.card} ${styles.formatCard}`}>
                   <figure className={styles.art}>
@@ -310,7 +318,7 @@ export default function Home() {
                       alt={format.alt}
                       width={1280}
                       height={720}
-                      sizes="(min-width: 860px) 360px, 100vw"
+                      sizes="(min-width: 860px) 560px, 100vw"
                       className={styles.formatImage}
                     />
                     <figcaption className={styles.mockBadge}>Concept mockup, not a real placement</figcaption>
