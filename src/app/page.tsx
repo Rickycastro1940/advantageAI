@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { site, telHref } from "@/lib/site";
 import styles from "./home.module.css";
 
-const title = `${site.name} | Marketing and media for AI companies`;
+const title = `${site.name} | AI agents for local businesses`;
 const description =
   "Advantage AI Solutions makes AI companies look as good as their product works. Launch graphics, decks, booth visuals and swag, plus AI consulting for businesses. Based in Miramar, Florida.";
 
