@@ -21,7 +21,7 @@ export const site = {
   },
   responseTime: "Within one business day",
   founder: "Ricardo Chong",
-  linkedin: "https://www.linkedin.com/in/ricardo-chong-28279423",
+  linkedin: "https://www.linkedin.com/in/ricardo-chong-ai",
 
   nav: [
     { href: "/", label: "Home" },
